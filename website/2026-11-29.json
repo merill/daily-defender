@@ -1,0 +1,61 @@
+{
+  "newFiles": [],
+  "modifiedFiles": [
+    {
+      "filename": "exposure-management/mdash-foundry-integration.md",
+      "status": "modified",
+      "additions": 20,
+      "deletions": 3,
+      "changes": 23,
+      "patch": "diff --git a/exposure-management/mdash-foundry-integration.md b/exposure-management/mdash-foundry-integration.md\nindex 5748042..8017738 100644\n--- a/exposure-management/mdash-foundry-integration.md\n+++ b/exposure-management/mdash-foundry-integration.md\n@@ -127,10 +127,10 @@ The standard scan configuration requires three models. These models are also req\n | Model | Required |\r\n | --- | --- |\r\n | `gpt-5.4` | Yes |\r\n-| `gpt-5.3-codex` | No |\r\n+| `gpt-5.3-codex` | No (but recommended) |\r\n | `gpt-5.4-mini` | Yes |\r\n \r\n-1. Verify that all three model deployments are available in your Microsoft Foundry resource.\r\n+Verify that all three model deployments are available in your Microsoft Foundry resource.\r\n \r\n ### Automatic model fallback\r\n \r\n@@ -159,7 +159,7 @@ To enable this configuration, deploy the following models:\n | gpt-5.4 | Yes |\r\n | gpt-5.4-mini | Yes |\r\n | MAI-Cyber-1.1-Flash | Yes |\r\n-| gpt-5.3-codex | No |\r\n+| gpt-5.3-codex | No (but recommended) |\r\n \r\n If you've already completed Step 1, you only need to deploy MAI-Cyber-1.1-Flash. The model must be provisioned using Azure CLI (see below). Deployment through the Microsoft Foundry portal isn't currently supported.\r\n \r\n@@ -299,6 +299,23 @@ Codename MDASH needs to access your Microsoft Foundry endpoint to validate crede\n \r\n To allow Codename MDASH to access your Microsoft Foundry resource, you should run script to configure access:\r\n \r\n+### Check your current networking configuration\r\n+\r\n+1. Open the [Azure portal](https://portal.azure.com/) and select the **Microsoft Foundry resource used for MDASH**, not the project or model deployment.\r\n+2. In the resource’s left navigation menu, expand **Resource Management** and select **Networking**.\r\n+3. Select the **Firewalls and virtual networks** tab.\r\n+4. Under **Allow access from**, check the selected option:\r\n+\r\n+- **All networks:**No IP allowlisting is required for this resource firewall. Continue to the next setup step.\r\n+    - **Selected Networks and Private Endpoints:** Verify that the required MDASH IP addresses are allowed. If they are not, follow the prerequisites and run the script below to add them.\r\n+    - **Disabled:** Public endpoint access is disabled. Adding IP firewall rules alone will not enable access. Confirm the supported connectivity configuration with your network/security team before proceeding.\r\n+\r\n+1. After configuring the required access, return to the MDASH onboarding flow in Defender and retry Foundry connection validation.\r\n+\r\n+Note\r\n+\r\n+Checking the configuration does not require changing or saving settings. Do not switch to **All networks** solely to resolve onboarding issues without your organization’s security approval.\r\n+\r\n ### Run a script\r\n \r\n Run the following script to automatically add the required IP addresses to your Foundry resource.\r\n",
+      "baseCommitSha": "f9c9892d1b869a3b9dbecb833175f96fdcb2f23f",
+      "commitSha": "992bc14576eaaa910de4f733e612837fbab95a9c",
+      "commitMessage": "Mirror Learn: 1 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-11-29 09:01:18 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/exposure-management/mdash-foundry-integration.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/security-exposure-management/mdash-foundry-integration",
+      "eventId": "defender-docs:992bc14576eaaa910de4f733e612837fbab95a9c:modified:exposure-management/mdash-foundry-integration.md",
+      "firstSeenAt": "2026-11-29T10:20:48.189Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "MDASH Foundry setup documentation adds networking checks",
+        "summary": "The guide now marks gpt-5.3-codex as optional but recommended and explains how to check Microsoft Foundry networking settings, including IP allowlisting and disabled public access scenarios.",
+        "adminImpact": "Administrators can use these checks to troubleshoot Foundry connection validation and avoid changing network exposure without security approval.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    }
+  ],
+  "deletedFiles": [],
+  "messageCenterItems": [],
+  "summary": {
+    "totalCommits": 1,
+    "totalFiles": 1,
+    "authors": [
+      "github-actions[bot]"
+    ]
+  },
+  "englishSummary": {
+    "overview": "Today's report includes 0 new, 1 updated, and 0 removed Microsoft Defender documentation files across 1 documentation area.",
+    "groups": [
+      {
+        "category": "Doc update",
+        "title": "Exposure Management",
+        "summary": "The guide now marks gpt-5.3-codex as optional but recommended and explains how to check Microsoft Foundry networking settings, including IP allowlisting and disabled public access scenarios.",
+        "sourceFiles": [
+          "exposure-management/mdash-foundry-integration.md"
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "category": "Doc update",
+        "headline": "Exposure Management",
+        "detail": "The guide now marks gpt-5.3-codex as optional but recommended and explains how to check Microsoft Foundry networking settings, including IP allowlisting and disabled public access scenarios."
+      }
+    ],
+    "generatedBy": "fallback"
+  }
+}
