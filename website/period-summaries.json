@@ -9349,6 +9349,52 @@
         "outputTokens": 435,
         "costUsd": 0.000726
       }
+    },
+    "2026-12-01": {
+      "headline": "MAI Cyber guidance requires MAI-Cyber-1.1-Flash and Global Standard deployments",
+      "overview": "The period is led by operational guidance and reference changes. Mdash Foundry guidance now specifies MAI Cyber’s model, deployment, region, and fallback requirements. Sentinel references add Datadog setup detail while revising ESET and table mappings, and Defender for Office 365 documents preserving investigation context when moving from Threat Explorer or Campaigns into Advanced Hunting.",
+      "adminImpact": "Before enabling MAI Cyber, verify the required model, Global Standard deployment type, selected Foundry region, and residency requirements. Sentinel administrators integrating Datadog should review the API, DCR, regional-host, and table-mapping details; ESET setup content is no longer on the cited reference pages. Email-security investigators can use the documented Advanced Hunting handoff without rebuilding filters, entities, or scope.",
+      "keyChanges": [
+        {
+          "title": "Mdash Foundry adds precise MAI Cyber deployment constraints",
+          "detail": "The guide states that standard models should be deployed only once. MAI Cyber requires the MAI-Cyber-1.1-Flash model, is available only through Global Standard deployments, and depends on the selected Foundry region. If GPT-5.3-Codex is unavailable, it falls back to GPT-5.4; scans fail when GPT-5.4 is unavailable.",
+          "product": "Exposure Management",
+          "sourceId": "doc-2026-12-01-mdash-foundry-integration-02"
+        },
+        {
+          "title": "Sentinel documents Datadog Logs ingestion and removes ESET page content",
+          "detail": "The Data Connectors Reference adds Datadog Logs ingestion coverage, supported Log Analytics tables, DCR support, API prerequisites, regional API hosts, and setup guidance. The ESET Protect Platform connector entry and its setup details were removed from this reference page.",
+          "product": "Sentinel",
+          "sourceId": "doc-2026-12-01-data-connectors-reference-03"
+        },
+        {
+          "title": "Threat Explorer investigations can retain context in Advanced Hunting",
+          "detail": "The Defender for Office 365 December update documents moving investigations from Threat Explorer or Campaigns into Advanced Hunting while retaining their filters, entities, and scope.",
+          "product": "Office 365",
+          "sourceId": "doc-2026-12-01-defender-for-office-365-whats-new-01"
+        },
+        {
+          "title": "AI-assisted Sentinel connector creation gains a more automated workflow",
+          "detail": "The updated guide describes faster initial connector creation, a broader supported GitHub Copilot model choice in VS Code, and automated generation of schemas, DCRs, and polling configurations. It also calls out an updated model prerequisite for the workflow.",
+          "product": "Sentinel",
+          "sourceId": "doc-2026-12-01-build-custom-connectors-with-ai-in-microsoft-sentinel-microsoft-learn-04"
+        },
+        {
+          "title": "Sentinel table references revise Datadog, ESET, and support indicators",
+          "detail": "The table reference now lists three Datadog tables, adds a QCrypton PQC Scanner Agent link for PQReadiness_CL, removes two ESET table entries, and changes PRODAFTUstaCompromisedCards_CL indicators from Yes/Yes to No/No.",
+          "product": "Sentinel",
+          "sourceId": "doc-2026-12-01-sentinel-tables-connectors-reference-05"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-01T04:41:26.530Z",
+      "usage": {
+        "inputTokens": 1617,
+        "outputTokens": 2975,
+        "costUsd": 0.003893
+      }
     }
   },
   "weeks": {
@@ -11290,6 +11336,52 @@
         "outputTokens": 7478,
         "costUsd": 0.010424
       }
+    },
+    "2026-11-30": {
+      "headline": "MAI Cyber guidance specifies Global Standard deployment and model requirements",
+      "overview": "The period centers on concrete operational guidance. Exposure Management now documents MAI Cyber's required model, deployment path, regional dependency, and scan-failure condition. Defender for Office 365 documents an investigation handoff from Threat Explorer or Campaigns to Advanced Hunting that preserves context. Sentinel updates add Datadog integration detail, revise connector-table references, and describe a more automated AI-assisted custom-connector workflow.",
+      "adminImpact": "Before enabling MAI Cyber, verify the deployment type, selected Foundry region, residency requirements, and required model availability. Defender for Office 365 administrators can use the documented Advanced Hunting handoff without rebuilding filters, entities, or scope. Sentinel administrators should use the new Datadog prerequisites and recheck connector-to-table mappings, ESET entries, and support indicators. The custom-connector update also identifies a model prerequisite.",
+      "keyChanges": [
+        {
+          "title": "MAI Cyber requires a specific model and deployment path",
+          "detail": "Updated Foundry guidance says standard models should be deployed only once. MAI Cyber requires the MAI-Cyber-1.1-Flash model, is available only through Global Standard deployments, and depends on the selected Foundry region. GPT-5.3-Codex falls back to GPT-5.4 when unavailable; scans fail if GPT-5.4 is unavailable.",
+          "product": "Exposure Management",
+          "sourceId": "doc-2026-12-01-mdash-foundry-integration-02"
+        },
+        {
+          "title": "Advanced Hunting preserves context from Threat Explorer and Campaigns",
+          "detail": "The updated Defender for Office 365 entry documents moving investigations from Threat Explorer or Campaigns into Advanced Hunting while retaining filters, entities, and scope, allowing deeper analysis without rebuilding the investigation context.",
+          "product": "Office 365",
+          "sourceId": "doc-2026-12-01-defender-for-office-365-whats-new-01"
+        },
+        {
+          "title": "Sentinel's connector reference adds Datadog setup detail and removes ESET guidance",
+          "detail": "The Data Connectors Reference now covers Datadog Logs ingestion, supported Log Analytics tables, DCR support, API prerequisites, regional API hosts, and setup guidance. The ESET Protect Platform connector entry and setup details were removed from the page.",
+          "product": "Sentinel",
+          "sourceId": "doc-2026-12-01-data-connectors-reference-03"
+        },
+        {
+          "title": "AI-assisted Sentinel connector guidance adds automated generation steps",
+          "detail": "The updated custom-connector guidance describes faster initial connector creation, broader GitHub Copilot model choice in VS Code, and automated generation of schemas, DCRs, and polling configurations. It also updates the model prerequisite for the workflow.",
+          "product": "Sentinel",
+          "sourceId": "doc-2026-12-01-build-custom-connectors-with-ai-in-microsoft-sentinel-microsoft-learn-04"
+        },
+        {
+          "title": "Sentinel table mappings and support indicators are revised",
+          "detail": "The tables reference now lists three Datadog tables, adds a QCrypton PQC Scanner Agent link for PQReadiness_CL, removes two ESET table entries, and changes PRODAFTUstaCompromisedCards_CL indicators from Yes/Yes to No/No. Administrators validating integrations should recheck the displayed mappings and support indicators.",
+          "product": "Sentinel",
+          "sourceId": "doc-2026-12-01-sentinel-tables-connectors-reference-05"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-01T04:41:26.530Z",
+      "usage": {
+        "inputTokens": 1430,
+        "outputTokens": 2769,
+        "costUsd": 0.003609
+      }
     }
   },
   "months": {
@@ -11756,27 +11848,61 @@
         "outputTokens": 5352,
         "costUsd": 0.007856
       }
+    },
+    "2026-12": {
+      "headline": "MAI Cyber requires Global Standard deployment and MAI-Cyber-1.1-Flash",
+      "overview": "December’s updates are concentrated in operational guidance rather than broad product announcements. Exposure Management now spells out MAI Cyber’s deployment and model constraints, while Defender for Office 365 documents a context-preserving handoff into Advanced Hunting. Sentinel adds Datadog onboarding and connector-reference detail, revises ESET and support entries, and expands the documented AI-assisted custom-connector workflow.",
+      "adminImpact": "Before enabling MAI Cyber, verify the Global Standard deployment type, selected Foundry region, residency requirements, and required model availability. Defender for Office 365 administrators can move investigations into Advanced Hunting without recreating filters, entities, or scope. Sentinel administrators integrating Datadog should use the documented API prerequisites and recheck connector-to-table mappings and support indicators, particularly where ESET entries were removed or changed.",
+      "keyChanges": [
+        {
+          "title": "MAI Cyber guidance adds deployment, model, and failure conditions",
+          "detail": "The Exposure Management guidance says standard models should be deployed only once. MAI Cyber requires the MAI-Cyber-1.1-Flash model, is available only through Global Standard deployments, and depends on the selected Foundry region. GPT-5.3-Codex falls back to GPT-5.4 when unavailable; scans fail if GPT-5.4 is unavailable. Verify deployment type, region, residency requirements, and model availability before enabling MAI Cyber.",
+          "product": "Exposure Management",
+          "sourceId": "doc-2026-12-01-mdash-foundry-integration-02"
+        },
+        {
+          "title": "Threat Explorer and Campaigns can hand investigations to Advanced Hunting",
+          "detail": "Defender for Office 365’s December guidance documents moving investigations from Threat Explorer or Campaigns into Advanced Hunting while retaining the existing filters, entities, and scope, allowing deeper analysis without rebuilding the investigation context.",
+          "product": "Office 365",
+          "sourceId": "doc-2026-12-01-defender-for-office-365-whats-new-01"
+        },
+        {
+          "title": "Sentinel’s connector reference adds Datadog setup requirements and removes ESET instructions",
+          "detail": "The Data Connectors Reference now covers Datadog Logs ingestion, supported Log Analytics tables, DCR support, API prerequisites, regional API hosts, and setup guidance. The ESET Protect Platform connector entry and its setup details were removed from the page. Administrators preparing a Datadog integration should follow the listed prerequisites and account for the missing ESET instructions.",
+          "product": "Sentinel",
+          "sourceId": "doc-2026-12-01-data-connectors-reference-03"
+        },
+        {
+          "title": "Sentinel table mappings add Datadog and QCrypton entries and revise indicators",
+          "detail": "The Sentinel Tables Connectors Reference now lists three Datadog tables and links PQReadiness_CL to the QCrypton PQC Scanner Agent. Two ESET table entries were removed, and PRODAFTUstaCompromisedCards_CL indicators changed from Yes/Yes to No/No. Recheck mappings and displayed support indicators when validating integrations.",
+          "product": "Sentinel",
+          "sourceId": "doc-2026-12-01-sentinel-tables-connectors-reference-05"
+        },
+        {
+          "title": "AI-assisted Sentinel connector guidance expands automation in VS Code",
+          "detail": "The custom-connector guide now describes faster initial connector creation, a broader supported GitHub Copilot model choice in VS Code, and automated generation of schemas, DCRs, and polling configurations. It also identifies an updated model prerequisite for the workflow.",
+          "product": "Sentinel",
+          "sourceId": "doc-2026-12-01-build-custom-connectors-with-ai-in-microsoft-sentinel-microsoft-learn-04"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-01T04:41:26.530Z",
+      "usage": {
+        "inputTokens": 1623,
+        "outputTokens": 1273,
+        "costUsd": 0.001852
+      }
     }
   },
   "version": 3,
-  "generatedAt": "2026-11-29T10:20:57.154Z",
+  "generatedAt": "2026-12-01T04:41:26.530Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
   },
   "usageByDay": {
-    "2026-10-25": {
-      "inputTokens": 37466,
-      "outputTokens": 40739,
-      "requests": 6,
-      "costUsd": 0.05638
-    },
-    "2026-10-26": {
-      "inputTokens": 35697,
-      "outputTokens": 42436,
-      "requests": 9,
-      "costUsd": 0.058062
-    },
     "2026-10-27": {
       "inputTokens": 12976,
       "outputTokens": 9311,
@@ -11968,18 +12094,24 @@
       "outputTokens": 13265,
       "requests": 3,
       "costUsd": 0.019006
+    },
+    "2026-12-01": {
+      "inputTokens": 4670,
+      "outputTokens": 7017,
+      "requests": 3,
+      "costUsd": 0.009354
     }
   },
   "lastRun": {
-    "inputTokens": 15440,
-    "outputTokens": 13265,
+    "inputTokens": 4670,
+    "outputTokens": 7017,
     "requests": 3,
-    "costUsd": 0.019006
+    "costUsd": 0.009354
   },
   "totalUsage": {
-    "inputTokens": 1976248,
-    "outputTokens": 1886953,
-    "requests": 403,
-    "costUsd": 2.659588
+    "inputTokens": 1980918,
+    "outputTokens": 1893970,
+    "requests": 406,
+    "costUsd": 2.668942
   }
 }
