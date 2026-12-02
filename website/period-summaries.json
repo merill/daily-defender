@@ -9395,6 +9395,46 @@
         "outputTokens": 2975,
         "costUsd": 0.003893
       }
+    },
+    "2026-12-02": {
+      "headline": "Compliance roles lose Defender tuning permissions when unified RBAC is activated",
+      "overview": "The most consequential change affects Defender XDR permissions: Compliance Administrator and Compliance Data Administrator no longer retain tuning permissions after Defender unified RBAC integration is activated. Sentinel guidance adds a support requirement for data lake customers onboarded before September 23, 2026, while Identity sensor guidance adds a domain-controller prerequisite. Exposure Management connector articles now consistently identify the connectors as preview capabilities and point to future general-availability pricing information.",
+      "adminImpact": "Review assignments for the two affected Microsoft Entra roles before enabling unified RBAC. For qualifying Sentinel data lake customers, contact Customer Support with the secondary region and workspace ID to enable BCDR. Ensure deployments using v3.x sensors on non-domain-controller servers also include a v3.x sensor on a domain controller in the same AD domain. Treat Exposure Management data connectors as preview capabilities when evaluating adoption.",
+      "keyChanges": [
+        {
+          "title": "Unified RBAC changes tuning permissions for compliance roles",
+          "detail": "After Defender unified RBAC integration is activated, Compliance Administrator and Compliance Data Administrator no longer retain tuning permissions. Most other roles continue to function as before, but administrators should review assignments if these roles are used for tuning.",
+          "product": "Defender XDR",
+          "sourceId": "doc-2026-12-02-compare-rbac-roles-03"
+        },
+        {
+          "title": "Older Sentinel data lake customers need Support to enable BCDR",
+          "detail": "Data lake customers onboarded before September 23, 2026, must contact Customer Support to enable business continuity and disaster recovery, providing the secondary region and workspace ID. Failover during a regional outage is initiated through a support ticket.",
+          "product": "Sentinel",
+          "sourceId": "doc-2026-12-02-business-continuity-disaster-recovery-12"
+        },
+        {
+          "title": "Identity sensor deployments gain a same-domain controller prerequisite",
+          "detail": "A v3.x sensor installed on a non-domain-controller AD FS, AD CS, or Microsoft Entra Connect server now requires at least one v3.x sensor on a domain controller in the same Active Directory domain to synchronize directory data.",
+          "product": "Identity",
+          "sourceId": "doc-2026-12-02-deploy-sensor-v3-02"
+        },
+        {
+          "title": "Exposure Management data connectors are documented as preview capabilities",
+          "detail": "The connector guidance now states that data connectors are in preview, warns that prerelease information may change, and links to connector details including pricing at general availability.",
+          "product": "Exposure Management",
+          "sourceId": "doc-2026-12-02-configure-your-data-connectors-in-microsoft-security-exposure-management-microsoft-security-expo-09"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-02T05:43:51.539Z",
+      "usage": {
+        "inputTokens": 2536,
+        "outputTokens": 1577,
+        "costUsd": 0.0024
+      }
     }
   },
   "weeks": {
@@ -11338,49 +11378,49 @@
       }
     },
     "2026-11-30": {
-      "headline": "MAI Cyber guidance specifies Global Standard deployment and model requirements",
-      "overview": "The period centers on concrete operational guidance. Exposure Management now documents MAI Cyber's required model, deployment path, regional dependency, and scan-failure condition. Defender for Office 365 documents an investigation handoff from Threat Explorer or Campaigns to Advanced Hunting that preserves context. Sentinel updates add Datadog integration detail, revise connector-table references, and describe a more automated AI-assisted custom-connector workflow.",
-      "adminImpact": "Before enabling MAI Cyber, verify the deployment type, selected Foundry region, residency requirements, and required model availability. Defender for Office 365 administrators can use the documented Advanced Hunting handoff without rebuilding filters, entities, or scope. Sentinel administrators should use the new Datadog prerequisites and recheck connector-to-table mappings, ESET entries, and support indicators. The custom-connector update also identifies a model prerequisite.",
+      "headline": "Sentinel data-lake customers onboarded before September 23, 2026 need Support to enable BCDR",
+      "overview": "Sentinel’s clearest operational guidance change is date-based BCDR enablement: data-lake customers onboarded before September 23, 2026 must contact Customer Support with their secondary region and workspace ID. The period also adds a same-domain domain-controller prerequisite for some Identity sensor deployments, documents a Defender XDR RBAC permission boundary, and spells out MAI Cyber model and region requirements. Much of the remaining volume standardizes preview and prerelease language across Microsoft Security Exposure Management connector pages.",
+      "adminImpact": "Affected Sentinel data-lake customers should contact Support with the required region and workspace details, and use a support ticket to initiate failover during a regional outage. Identity administrators deploying v3.x sensors on non-domain-controller AD FS, AD CS, or Microsoft Entra Connect servers must also deploy a v3.x sensor on a domain controller in the same AD domain. Review tuning permissions for Compliance Administrator and Compliance Data Administrator after unified RBAC integration, verify MAI Cyber deployment and model prerequisites, and treat Exposure Management connectors as preview capabilities when planning adoption.",
       "keyChanges": [
         {
-          "title": "MAI Cyber requires a specific model and deployment path",
-          "detail": "Updated Foundry guidance says standard models should be deployed only once. MAI Cyber requires the MAI-Cyber-1.1-Flash model, is available only through Global Standard deployments, and depends on the selected Foundry region. GPT-5.3-Codex falls back to GPT-5.4 when unavailable; scans fail if GPT-5.4 is unavailable.",
+          "title": "Sentinel BCDR enablement now has a date-based Support path",
+          "detail": "For data-lake customers onboarded before September 23, 2026, the guidance requires contacting Customer Support to enable BCDR and providing the secondary region and workspace ID. During a regional outage, failover is initiated through a support ticket; existing workspace and failover requirements remain documented.",
+          "product": "Sentinel",
+          "sourceId": "doc-2026-12-02-business-continuity-disaster-recovery-12"
+        },
+        {
+          "title": "Identity sensor guidance adds a same-domain controller prerequisite",
+          "detail": "A v3.x sensor installed on a non-domain-controller AD FS, AD CS, or Microsoft Entra Connect server requires at least one v3.x sensor on a domain controller in the same AD domain to synchronize Active Directory data.",
+          "product": "Identity",
+          "sourceId": "doc-2026-12-02-deploy-sensor-v3-02"
+        },
+        {
+          "title": "Unified RBAC removes tuning permissions from two compliance roles",
+          "detail": "After Defender unified RBAC integration is activated, Compliance Administrator and Compliance Data Administrator no longer retain tuning permissions. The documentation says most other roles continue to function as before.",
+          "product": "Defender XDR",
+          "sourceId": "doc-2026-12-02-compare-rbac-roles-03"
+        },
+        {
+          "title": "MAI Cyber guidance pins model, deployment type, region, and fallback behavior",
+          "detail": "Standard models should be deployed only once. MAI Cyber requires the MAI-Cyber-1.1-Flash model, is available only through Global Standard deployments, and depends on the selected Foundry region. GPT-5.3-Codex falls back to GPT-5.4 when unavailable, while scans fail if GPT-5.4 is unavailable.",
           "product": "Exposure Management",
           "sourceId": "doc-2026-12-01-mdash-foundry-integration-02"
         },
         {
-          "title": "Advanced Hunting preserves context from Threat Explorer and Campaigns",
-          "detail": "The updated Defender for Office 365 entry documents moving investigations from Threat Explorer or Campaigns into Advanced Hunting while retaining filters, entities, and scope, allowing deeper analysis without rebuilding the investigation context.",
-          "product": "Office 365",
-          "sourceId": "doc-2026-12-01-defender-for-office-365-whats-new-01"
-        },
-        {
-          "title": "Sentinel's connector reference adds Datadog setup detail and removes ESET guidance",
-          "detail": "The Data Connectors Reference now covers Datadog Logs ingestion, supported Log Analytics tables, DCR support, API prerequisites, regional API hosts, and setup guidance. The ESET Protect Platform connector entry and setup details were removed from the page.",
-          "product": "Sentinel",
-          "sourceId": "doc-2026-12-01-data-connectors-reference-03"
-        },
-        {
-          "title": "AI-assisted Sentinel connector guidance adds automated generation steps",
-          "detail": "The updated custom-connector guidance describes faster initial connector creation, broader GitHub Copilot model choice in VS Code, and automated generation of schemas, DCRs, and polling configurations. It also updates the model prerequisite for the workflow.",
-          "product": "Sentinel",
-          "sourceId": "doc-2026-12-01-build-custom-connectors-with-ai-in-microsoft-sentinel-microsoft-learn-04"
-        },
-        {
-          "title": "Sentinel table mappings and support indicators are revised",
-          "detail": "The tables reference now lists three Datadog tables, adds a QCrypton PQC Scanner Agent link for PQReadiness_CL, removes two ESET table entries, and changes PRODAFTUstaCompromisedCards_CL indicators from Yes/Yes to No/No. Administrators validating integrations should recheck the displayed mappings and support indicators.",
-          "product": "Sentinel",
-          "sourceId": "doc-2026-12-01-sentinel-tables-connectors-reference-05"
+          "title": "Exposure Management connector pages now set preview expectations",
+          "detail": "The connector guidance identifies data connectors as being in preview, links to connector details and pricing information for general availability, and adds prerelease warnings that the documented capability may change before commercial release.",
+          "product": "Exposure Management",
+          "sourceId": "doc-2026-12-02-configure-your-data-connectors-in-microsoft-security-exposure-management-microsoft-security-expo-09"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-01T04:41:26.530Z",
+      "generatedAt": "2026-12-02T05:43:51.539Z",
       "usage": {
-        "inputTokens": 1430,
-        "outputTokens": 2769,
-        "costUsd": 0.003609
+        "inputTokens": 3049,
+        "outputTokens": 5906,
+        "costUsd": 0.007697
       }
     }
   },
@@ -11850,65 +11890,59 @@
       }
     },
     "2026-12": {
-      "headline": "MAI Cyber requires Global Standard deployment and MAI-Cyber-1.1-Flash",
-      "overview": "December’s updates are concentrated in operational guidance rather than broad product announcements. Exposure Management now spells out MAI Cyber’s deployment and model constraints, while Defender for Office 365 documents a context-preserving handoff into Advanced Hunting. Sentinel adds Datadog onboarding and connector-reference detail, revises ESET and support entries, and expands the documented AI-assisted custom-connector workflow.",
-      "adminImpact": "Before enabling MAI Cyber, verify the Global Standard deployment type, selected Foundry region, residency requirements, and required model availability. Defender for Office 365 administrators can move investigations into Advanced Hunting without recreating filters, entities, or scope. Sentinel administrators integrating Datadog should use the documented API prerequisites and recheck connector-to-table mappings and support indicators, particularly where ESET entries were removed or changed.",
+      "headline": "Pre-September 23 Sentinel data-lake customers need Support for BCDR",
+      "overview": "December was documentation-led: all 17 supplied entries were updates, with no new, removed, or Message Center items. The most consequential guidance specifies a Support-assisted BCDR path for Sentinel data-lake customers onboarded before September 23, 2026. Identity deployment guidance adds a same-domain domain-controller prerequisite for some v3.x sensors, while Defender XDR RBAC guidance states that two Microsoft Entra roles no longer retain tuning permissions after unified RBAC integration. MAI Cyber guidance now spells out model, deployment-type, and region constraints. Most Microsoft Security Exposure Management connector updates standardize preview and prerelease language and link to future general-availability pricing.",
+      "adminImpact": "Affected Sentinel data-lake customers should contact Customer Support with their secondary region and workspace ID to enable BCDR, and use a support ticket to initiate failover during a regional outage. Identity administrators using v3.x sensors on non-domain-controller AD FS, AD CS, or Microsoft Entra Connect servers must also deploy a v3.x sensor on a domain controller in the same AD domain. Review tuning assignments for Compliance Administrator and Compliance Data Administrator after unified RBAC integration, verify MAI Cyber model and region requirements, and treat Exposure Management connectors as preview capabilities when planning adoption.",
       "keyChanges": [
         {
-          "title": "MAI Cyber guidance adds deployment, model, and failure conditions",
-          "detail": "The Exposure Management guidance says standard models should be deployed only once. MAI Cyber requires the MAI-Cyber-1.1-Flash model, is available only through Global Standard deployments, and depends on the selected Foundry region. GPT-5.3-Codex falls back to GPT-5.4 when unavailable; scans fail if GPT-5.4 is unavailable. Verify deployment type, region, residency requirements, and model availability before enabling MAI Cyber.",
+          "title": "Sentinel guidance adds a date-based BCDR enablement procedure",
+          "detail": "The guidance now specifies that data-lake customers onboarded before September 23, 2026, must contact Customer Support to enable BCDR and provide the secondary region and workspace ID. During a regional outage, failover is initiated through a support ticket.",
+          "product": "Sentinel",
+          "sourceId": "doc-2026-12-02-business-continuity-disaster-recovery-12"
+        },
+        {
+          "title": "Identity v3.x sensor deployments require same-domain domain-controller coverage",
+          "detail": "For v3.x sensors installed on non-domain-controller AD FS, AD CS, or Microsoft Entra Connect servers, the deployment guidance requires at least one v3.x sensor on a domain controller in the same AD domain to synchronize Active Directory data.",
+          "product": "Identity",
+          "sourceId": "doc-2026-12-02-deploy-sensor-v3-02"
+        },
+        {
+          "title": "Defender XDR RBAC guidance defines a narrower tuning-permission boundary",
+          "detail": "After Defender unified RBAC integration is activated, the guidance states that Compliance Administrator and Compliance Data Administrator no longer retain tuning permissions. The terminology also adopts Identity Security and SaaS Security naming.",
+          "product": "Defender XDR",
+          "sourceId": "doc-2026-12-02-compare-rbac-roles-03"
+        },
+        {
+          "title": "MAI Cyber guidance specifies required models and Foundry deployment constraints",
+          "detail": "The Foundry integration guidance says standard models should be deployed only once. MAI Cyber requires the MAI-Cyber-1.1-Flash model, is available only through Global Standard deployments, and depends on the selected Foundry region. GPT-5.3-Codex falls back to GPT-5.4 when unavailable, while scans fail if GPT-5.4 is unavailable.",
           "product": "Exposure Management",
           "sourceId": "doc-2026-12-01-mdash-foundry-integration-02"
         },
         {
-          "title": "Threat Explorer and Campaigns can hand investigations to Advanced Hunting",
-          "detail": "Defender for Office 365’s December guidance documents moving investigations from Threat Explorer or Campaigns into Advanced Hunting while retaining the existing filters, entities, and scope, allowing deeper analysis without rebuilding the investigation context.",
-          "product": "Office 365",
-          "sourceId": "doc-2026-12-01-defender-for-office-365-whats-new-01"
-        },
-        {
-          "title": "Sentinel’s connector reference adds Datadog setup requirements and removes ESET instructions",
-          "detail": "The Data Connectors Reference now covers Datadog Logs ingestion, supported Log Analytics tables, DCR support, API prerequisites, regional API hosts, and setup guidance. The ESET Protect Platform connector entry and its setup details were removed from the page. Administrators preparing a Datadog integration should follow the listed prerequisites and account for the missing ESET instructions.",
-          "product": "Sentinel",
-          "sourceId": "doc-2026-12-01-data-connectors-reference-03"
-        },
-        {
-          "title": "Sentinel table mappings add Datadog and QCrypton entries and revise indicators",
-          "detail": "The Sentinel Tables Connectors Reference now lists three Datadog tables and links PQReadiness_CL to the QCrypton PQC Scanner Agent. Two ESET table entries were removed, and PRODAFTUstaCompromisedCards_CL indicators changed from Yes/Yes to No/No. Recheck mappings and displayed support indicators when validating integrations.",
-          "product": "Sentinel",
-          "sourceId": "doc-2026-12-01-sentinel-tables-connectors-reference-05"
-        },
-        {
-          "title": "AI-assisted Sentinel connector guidance expands automation in VS Code",
-          "detail": "The custom-connector guide now describes faster initial connector creation, a broader supported GitHub Copilot model choice in VS Code, and automated generation of schemas, DCRs, and polling configurations. It also identifies an updated model prerequisite for the workflow.",
-          "product": "Sentinel",
-          "sourceId": "doc-2026-12-01-build-custom-connectors-with-ai-in-microsoft-sentinel-microsoft-learn-04"
+          "title": "Exposure Management connector guidance now identifies the capability as preview",
+          "detail": "The connector guidance now labels data connectors as preview, links to the overview for connector details and pricing at general availability, and adds prerelease-product language warning that the information may change before commercial release.",
+          "product": "Exposure Management",
+          "sourceId": "doc-2026-12-02-configure-your-data-connectors-in-microsoft-security-exposure-management-microsoft-security-expo-09"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-01T04:41:26.530Z",
+      "generatedAt": "2026-12-02T05:43:51.539Z",
       "usage": {
-        "inputTokens": 1623,
-        "outputTokens": 1273,
-        "costUsd": 0.001852
+        "inputTokens": 3299,
+        "outputTokens": 4398,
+        "costUsd": 0.005937
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-01T04:41:26.530Z",
+  "generatedAt": "2026-12-02T05:43:51.539Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
   },
   "usageByDay": {
-    "2026-10-27": {
-      "inputTokens": 12976,
-      "outputTokens": 9311,
-      "requests": 3,
-      "costUsd": 0.013768
-    },
     "2026-10-28": {
       "inputTokens": 14321,
       "outputTokens": 14242,
@@ -12100,18 +12134,24 @@
       "outputTokens": 7017,
       "requests": 3,
       "costUsd": 0.009354
+    },
+    "2026-12-02": {
+      "inputTokens": 8884,
+      "outputTokens": 11881,
+      "requests": 3,
+      "costUsd": 0.016034
     }
   },
   "lastRun": {
-    "inputTokens": 4670,
-    "outputTokens": 7017,
+    "inputTokens": 8884,
+    "outputTokens": 11881,
     "requests": 3,
-    "costUsd": 0.009354
+    "costUsd": 0.016034
   },
   "totalUsage": {
-    "inputTokens": 1980918,
-    "outputTokens": 1893970,
-    "requests": 406,
-    "costUsd": 2.668942
+    "inputTokens": 1989802,
+    "outputTokens": 1905851,
+    "requests": 409,
+    "costUsd": 2.684976
   }
 }
