@@ -9397,43 +9397,43 @@
       }
     },
     "2026-12-02": {
-      "headline": "Compliance roles lose Defender tuning permissions when unified RBAC is activated",
-      "overview": "The most consequential change affects Defender XDR permissions: Compliance Administrator and Compliance Data Administrator no longer retain tuning permissions after Defender unified RBAC integration is activated. Sentinel guidance adds a support requirement for data lake customers onboarded before September 23, 2026, while Identity sensor guidance adds a domain-controller prerequisite. Exposure Management connector articles now consistently identify the connectors as preview capabilities and point to future general-availability pricing information.",
-      "adminImpact": "Review assignments for the two affected Microsoft Entra roles before enabling unified RBAC. For qualifying Sentinel data lake customers, contact Customer Support with the secondary region and workspace ID to enable BCDR. Ensure deployments using v3.x sensors on non-domain-controller servers also include a v3.x sensor on a domain controller in the same AD domain. Treat Exposure Management data connectors as preview capabilities when evaluating adoption.",
+      "headline": "Exposure connectors are marked preview as RBAC, Sentinel, and sensor guidance changes",
+      "overview": "The period is led by coordinated Exposure Management connector guidance that now identifies the capability as preview. Separate updates add a concrete Defender unified RBAC permission boundary, a Sentinel BCDR prerequisite for earlier data-lake customers, and a same-domain sensor requirement for certain Identity deployments.",
+      "adminImpact": "Treat Exposure Management connectors as prerelease and use the linked overview for current details and general-availability pricing. Review tuning role assignments, check Sentinel data-lake onboarding dates, and verify same-domain domain-controller sensor coverage for affected Identity deployments.",
       "keyChanges": [
         {
-          "title": "Unified RBAC changes tuning permissions for compliance roles",
-          "detail": "After Defender unified RBAC integration is activated, Compliance Administrator and Compliance Data Administrator no longer retain tuning permissions. Most other roles continue to function as before, but administrators should review assignments if these roles are used for tuning.",
+          "title": "Exposure Management data connectors are now explicitly documented as preview",
+          "detail": "The data-connector guidance now states that Security Exposure Management data connectors are in preview, links to an overview with details including pricing at general availability, and adds a prerelease-product disclaimer. Administrators should plan for the documented capability to change before commercial release.",
+          "product": "Exposure Management",
+          "sourceId": "doc-2026-12-02-configure-your-data-connectors-in-microsoft-security-exposure-management-microsoft-security-expo-09"
+        },
+        {
+          "title": "Unified RBAC removes tuning permissions from two compliance roles",
+          "detail": "The Defender XDR role comparison now states that Compliance Administrator and Compliance Data Administrator no longer retain tuning permissions after Defender unified RBAC integration is activated. Review assignments if either Microsoft Entra role is used for tuning; most other roles continue to function as before.",
           "product": "Defender XDR",
           "sourceId": "doc-2026-12-02-compare-rbac-roles-03"
         },
         {
-          "title": "Older Sentinel data lake customers need Support to enable BCDR",
-          "detail": "Data lake customers onboarded before September 23, 2026, must contact Customer Support to enable business continuity and disaster recovery, providing the secondary region and workspace ID. Failover during a regional outage is initiated through a support ticket.",
+          "title": "Sentinel BCDR guidance adds a cutoff for older data-lake customers",
+          "detail": "Data lake customers onboarded before September 23, 2026, must contact Customer Support to enable BCDR and provide the secondary region and workspace ID. During a regional outage, failover is initiated through a support ticket.",
           "product": "Sentinel",
           "sourceId": "doc-2026-12-02-business-continuity-disaster-recovery-12"
         },
         {
-          "title": "Identity sensor deployments gain a same-domain controller prerequisite",
-          "detail": "A v3.x sensor installed on a non-domain-controller AD FS, AD CS, or Microsoft Entra Connect server now requires at least one v3.x sensor on a domain controller in the same Active Directory domain to synchronize directory data.",
+          "title": "Identity v3.x deployments require a same-domain domain-controller sensor",
+          "detail": "When v3.x sensors are installed on non-domain-controller AD FS, AD CS, or Microsoft Entra Connect servers, the deployment must include at least one v3.x sensor on a domain controller in the same AD domain to synchronize Active Directory data.",
           "product": "Identity",
           "sourceId": "doc-2026-12-02-deploy-sensor-v3-02"
-        },
-        {
-          "title": "Exposure Management data connectors are documented as preview capabilities",
-          "detail": "The connector guidance now states that data connectors are in preview, warns that prerelease information may change, and links to connector details including pricing at general availability.",
-          "product": "Exposure Management",
-          "sourceId": "doc-2026-12-02-configure-your-data-connectors-in-microsoft-security-exposure-management-microsoft-security-expo-09"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-02T05:43:51.539Z",
+      "generatedAt": "2026-12-02T12:26:36.235Z",
       "usage": {
         "inputTokens": 2536,
-        "outputTokens": 1577,
-        "costUsd": 0.0024
+        "outputTokens": 2592,
+        "costUsd": 0.003618
       }
     }
   },
@@ -11378,37 +11378,37 @@
       }
     },
     "2026-11-30": {
-      "headline": "Sentinel data-lake customers onboarded before September 23, 2026 need Support to enable BCDR",
-      "overview": "Sentinel’s clearest operational guidance change is date-based BCDR enablement: data-lake customers onboarded before September 23, 2026 must contact Customer Support with their secondary region and workspace ID. The period also adds a same-domain domain-controller prerequisite for some Identity sensor deployments, documents a Defender XDR RBAC permission boundary, and spells out MAI Cyber model and region requirements. Much of the remaining volume standardizes preview and prerelease language across Microsoft Security Exposure Management connector pages.",
-      "adminImpact": "Affected Sentinel data-lake customers should contact Support with the required region and workspace details, and use a support ticket to initiate failover during a regional outage. Identity administrators deploying v3.x sensors on non-domain-controller AD FS, AD CS, or Microsoft Entra Connect servers must also deploy a v3.x sensor on a domain controller in the same AD domain. Review tuning permissions for Compliance Administrator and Compliance Data Administrator after unified RBAC integration, verify MAI Cyber deployment and model prerequisites, and treat Exposure Management connectors as preview capabilities when planning adoption.",
+      "headline": "Defender Endpoint EDR updates move to KB5005292, requiring policy changes",
+      "overview": "The week’s most consequential change is a planned Microsoft Defender for Endpoint update-delivery switch: EDR updates will no longer be bundled with monthly Windows updates and will instead arrive as KB5005292 through Microsoft Update, WSUS, SCCM, and ADL. Other substantive changes tighten Identity sensor deployment, Sentinel BCDR guidance, and Defender XDR RBAC documentation. Exposure Management connector pages also now explicitly identify the connectors as preview capabilities and point to future general-availability pricing information.",
+      "adminImpact": "Configure update policies to include KB5005292 to continue receiving Defender for Endpoint EDR updates. Verify that v3.x Identity sensor deployments on non-domain-controller servers have a v3.x sensor on a domain controller in the same AD domain. For data-lake customers onboarded before September 23, 2026, contact Customer Support with the secondary region and workspace ID to enable Sentinel BCDR. Review tuning permissions after Defender unified RBAC activation, and treat Exposure Management data connectors as preview capabilities when planning adoption.",
       "keyChanges": [
         {
-          "title": "Sentinel BCDR enablement now has a date-based Support path",
-          "detail": "For data-lake customers onboarded before September 23, 2026, the guidance requires contacting Customer Support to enable BCDR and providing the secondary region and workspace ID. During a regional outage, failover is initiated through a support ticket; existing workspace and failover requirements remain documented.",
-          "product": "Sentinel",
-          "sourceId": "doc-2026-12-02-business-continuity-disaster-recovery-12"
+          "title": "EDR updates move to KB5005292",
+          "detail": "Microsoft Defender for Endpoint EDR updates will no longer be bundled with monthly Windows updates. They will be delivered through KB5005292 via Microsoft Update, WSUS, SCCM, and ADL; organizations must configure update policies to include the KB to continue receiving EDR updates.",
+          "product": "Defender XDR",
+          "sourceId": "MC1575673"
         },
         {
-          "title": "Identity sensor guidance adds a same-domain controller prerequisite",
-          "detail": "A v3.x sensor installed on a non-domain-controller AD FS, AD CS, or Microsoft Entra Connect server requires at least one v3.x sensor on a domain controller in the same AD domain to synchronize Active Directory data.",
+          "title": "Identity Sensor v3 guidance adds a same-domain controller requirement",
+          "detail": "For v3.x sensors installed on non-domain-controller AD FS, AD CS, or Microsoft Entra Connect servers, the guidance now requires at least one v3.x sensor on a domain controller in the same AD domain to synchronize Active Directory data. Administrators using this topology must ensure that domain-controller sensor is deployed.",
           "product": "Identity",
           "sourceId": "doc-2026-12-02-deploy-sensor-v3-02"
         },
         {
-          "title": "Unified RBAC removes tuning permissions from two compliance roles",
-          "detail": "After Defender unified RBAC integration is activated, Compliance Administrator and Compliance Data Administrator no longer retain tuning permissions. The documentation says most other roles continue to function as before.",
+          "title": "Sentinel BCDR instructions target older data-lake customers",
+          "detail": "Data-lake customers onboarded before September 23, 2026, must contact Customer Support to enable BCDR and provide the secondary region and workspace ID. The guidance also specifies using a support ticket to initiate failover during a regional outage.",
+          "product": "Sentinel",
+          "sourceId": "doc-2026-12-02-business-continuity-disaster-recovery-12"
+        },
+        {
+          "title": "RBAC guidance removes tuning permissions from two compliance roles",
+          "detail": "The role-comparison guidance now states that Compliance Administrator and Compliance Data Administrator no longer retain tuning permissions after Defender unified RBAC integration is activated. Review assignments if these Microsoft Entra roles are used for tuning; most other roles continue to function as before.",
           "product": "Defender XDR",
           "sourceId": "doc-2026-12-02-compare-rbac-roles-03"
         },
         {
-          "title": "MAI Cyber guidance pins model, deployment type, region, and fallback behavior",
-          "detail": "Standard models should be deployed only once. MAI Cyber requires the MAI-Cyber-1.1-Flash model, is available only through Global Standard deployments, and depends on the selected Foundry region. GPT-5.3-Codex falls back to GPT-5.4 when unavailable, while scans fail if GPT-5.4 is unavailable.",
-          "product": "Exposure Management",
-          "sourceId": "doc-2026-12-01-mdash-foundry-integration-02"
-        },
-        {
-          "title": "Exposure Management connector pages now set preview expectations",
-          "detail": "The connector guidance identifies data connectors as being in preview, links to connector details and pricing information for general availability, and adds prerelease warnings that the documented capability may change before commercial release.",
+          "title": "Exposure Management connector pages add preview status",
+          "detail": "The connector documentation now states that Security Exposure Management data connectors are in preview, links to details including pricing at general availability, and adds a prerelease-product disclaimer. Administrators evaluating the connectors should account for possible changes before commercial release.",
           "product": "Exposure Management",
           "sourceId": "doc-2026-12-02-configure-your-data-connectors-in-microsoft-security-exposure-management-microsoft-security-expo-09"
         }
@@ -11416,11 +11416,11 @@
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-02T05:43:51.539Z",
+      "generatedAt": "2026-12-02T12:26:36.235Z",
       "usage": {
-        "inputTokens": 3049,
-        "outputTokens": 5906,
-        "costUsd": 0.007697
+        "inputTokens": 3170,
+        "outputTokens": 3819,
+        "costUsd": 0.005217
       }
     }
   },
@@ -11890,37 +11890,37 @@
       }
     },
     "2026-12": {
-      "headline": "Pre-September 23 Sentinel data-lake customers need Support for BCDR",
-      "overview": "December was documentation-led: all 17 supplied entries were updates, with no new, removed, or Message Center items. The most consequential guidance specifies a Support-assisted BCDR path for Sentinel data-lake customers onboarded before September 23, 2026. Identity deployment guidance adds a same-domain domain-controller prerequisite for some v3.x sensors, while Defender XDR RBAC guidance states that two Microsoft Entra roles no longer retain tuning permissions after unified RBAC integration. MAI Cyber guidance now spells out model, deployment-type, and region constraints. Most Microsoft Security Exposure Management connector updates standardize preview and prerelease language and link to future general-availability pricing.",
-      "adminImpact": "Affected Sentinel data-lake customers should contact Customer Support with their secondary region and workspace ID to enable BCDR, and use a support ticket to initiate failover during a regional outage. Identity administrators using v3.x sensors on non-domain-controller AD FS, AD CS, or Microsoft Entra Connect servers must also deploy a v3.x sensor on a domain controller in the same AD domain. Review tuning assignments for Compliance Administrator and Compliance Data Administrator after unified RBAC integration, verify MAI Cyber model and region requirements, and treat Exposure Management connectors as preview capabilities when planning adoption.",
+      "headline": "Defender EDR updates will move to KB5005292, requiring policy changes",
+      "overview": "Microsoft Defender for Endpoint EDR updates will no longer be bundled with monthly Windows updates; they will be delivered as KB5005292 through Microsoft Update, WSUS, SCCM, and ADL. December also added a same-domain domain-controller requirement for certain Identity sensor deployments, specified a support-enablement path for older Sentinel data-lake customers, and clarified tuning permissions after Defender unified RBAC activation. Exposure Management connector guidance now identifies the connectors as preview capabilities and points to pricing at general availability.",
+      "adminImpact": "Configure update policies to include KB5005292 so EDR updates continue arriving through the applicable distribution channel. For v3.x sensors on non-domain-controller AD FS, AD CS, or Microsoft Entra Connect servers, ensure that at least one v3.x sensor is deployed on a domain controller in the same AD domain. Sentinel data-lake customers onboarded before September 23, 2026, should contact Customer Support with the secondary region and workspace ID to enable BCDR. Review tuning assignments for Compliance Administrator and Compliance Data Administrator after unified RBAC activation, and treat Exposure Management data connectors as preview capabilities when planning adoption.",
       "keyChanges": [
         {
-          "title": "Sentinel guidance adds a date-based BCDR enablement procedure",
-          "detail": "The guidance now specifies that data-lake customers onboarded before September 23, 2026, must contact Customer Support to enable BCDR and provide the secondary region and workspace ID. During a regional outage, failover is initiated through a support ticket.",
-          "product": "Sentinel",
-          "sourceId": "doc-2026-12-02-business-continuity-disaster-recovery-12"
+          "title": "Defender for Endpoint EDR updates will be delivered separately as KB5005292",
+          "detail": "The Message Center says EDR updates will no longer be bundled with monthly Windows updates. KB5005292 will instead be delivered through Microsoft Update, WSUS, SCCM, and ADL, and update policies must include the KB to continue receiving EDR updates.",
+          "product": "Defender for Endpoint",
+          "sourceId": "MC1575673"
         },
         {
-          "title": "Identity v3.x sensor deployments require same-domain domain-controller coverage",
-          "detail": "For v3.x sensors installed on non-domain-controller AD FS, AD CS, or Microsoft Entra Connect servers, the deployment guidance requires at least one v3.x sensor on a domain controller in the same AD domain to synchronize Active Directory data.",
+          "title": "Identity v3.x deployments gain a same-domain domain-controller requirement",
+          "detail": "For v3.x sensors installed on non-domain-controller AD FS, AD CS, or Microsoft Entra Connect servers, the guidance now requires at least one v3.x sensor on a domain controller in the same AD domain to synchronize Active Directory data.",
           "product": "Identity",
           "sourceId": "doc-2026-12-02-deploy-sensor-v3-02"
         },
         {
-          "title": "Defender XDR RBAC guidance defines a narrower tuning-permission boundary",
-          "detail": "After Defender unified RBAC integration is activated, the guidance states that Compliance Administrator and Compliance Data Administrator no longer retain tuning permissions. The terminology also adopts Identity Security and SaaS Security naming.",
+          "title": "Sentinel BCDR enablement now depends on the onboarding date",
+          "detail": "Data-lake customers onboarded before September 23, 2026, must contact Customer Support to enable BCDR and provide the secondary region and workspace ID. During a regional outage, failover is initiated through a support ticket.",
+          "product": "Sentinel",
+          "sourceId": "doc-2026-12-02-business-continuity-disaster-recovery-12"
+        },
+        {
+          "title": "Unified RBAC guidance limits tuning permissions for two Compliance roles",
+          "detail": "After Defender unified RBAC integration is activated, Compliance Administrator and Compliance Data Administrator no longer retain tuning permissions. The guidance also adopts Identity Security and SaaS Security terminology; assignments should be reviewed when those roles are used for tuning.",
           "product": "Defender XDR",
           "sourceId": "doc-2026-12-02-compare-rbac-roles-03"
         },
         {
-          "title": "MAI Cyber guidance specifies required models and Foundry deployment constraints",
-          "detail": "The Foundry integration guidance says standard models should be deployed only once. MAI Cyber requires the MAI-Cyber-1.1-Flash model, is available only through Global Standard deployments, and depends on the selected Foundry region. GPT-5.3-Codex falls back to GPT-5.4 when unavailable, while scans fail if GPT-5.4 is unavailable.",
-          "product": "Exposure Management",
-          "sourceId": "doc-2026-12-01-mdash-foundry-integration-02"
-        },
-        {
-          "title": "Exposure Management connector guidance now identifies the capability as preview",
-          "detail": "The connector guidance now labels data connectors as preview, links to the overview for connector details and pricing at general availability, and adds prerelease-product language warning that the information may change before commercial release.",
+          "title": "Exposure Management connector guidance now identifies connectors as preview",
+          "detail": "The connector documentation now states that data connectors are in preview, links to connector details and pricing at general availability, and warns that prerelease information and capabilities may change before commercial release.",
           "product": "Exposure Management",
           "sourceId": "doc-2026-12-02-configure-your-data-connectors-in-microsoft-security-exposure-management-microsoft-security-expo-09"
         }
@@ -11928,16 +11928,16 @@
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-02T05:43:51.539Z",
+      "generatedAt": "2026-12-02T12:26:36.235Z",
       "usage": {
-        "inputTokens": 3299,
-        "outputTokens": 4398,
-        "costUsd": 0.005937
+        "inputTokens": 3406,
+        "outputTokens": 4984,
+        "costUsd": 0.006662
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-02T05:43:51.539Z",
+  "generatedAt": "2026-12-02T12:26:36.235Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
@@ -12136,22 +12136,22 @@
       "costUsd": 0.009354
     },
     "2026-12-02": {
-      "inputTokens": 8884,
-      "outputTokens": 11881,
-      "requests": 3,
-      "costUsd": 0.016034
+      "inputTokens": 17996,
+      "outputTokens": 23276,
+      "requests": 6,
+      "costUsd": 0.03153
     }
   },
   "lastRun": {
-    "inputTokens": 8884,
-    "outputTokens": 11881,
+    "inputTokens": 9112,
+    "outputTokens": 11395,
     "requests": 3,
-    "costUsd": 0.016034
+    "costUsd": 0.015496
   },
   "totalUsage": {
-    "inputTokens": 1989802,
-    "outputTokens": 1905851,
-    "requests": 409,
-    "costUsd": 2.684976
+    "inputTokens": 1998914,
+    "outputTokens": 1917246,
+    "requests": 412,
+    "costUsd": 2.700472
   }
 }
