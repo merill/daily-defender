@@ -9437,37 +9437,37 @@
       }
     },
     "2026-12-03": {
-      "headline": "Defender for Cloud’s grouped recommendation nears deprecation as Linux tamper audit rollout begins",
-      "overview": "Several updates carry direct operational weight: Defender for Cloud guidance directs customers away from a grouped vulnerability recommendation before December 14; Sentinel identifies several anomaly types for January 1, 2027 deprecation; Linux tamper protection audit mode is beginning a default rollout; and Defender XDR incident resolution cascades to active linked alerts. SAP LogServ guidance also adds deployment paths for regulated and government environments.",
-      "adminImpact": "Review automation and workflows tied to the grouped recommendation and affected Sentinel anomaly types. Eligible Linux devices need the documented Defender version, although no customer configuration is required for the audit-mode rollout. Update incident procedures to account for linked alerts being resolved with their incident case, and select the SAP LogServ deployment method that matches hosting and compliance requirements.",
+      "headline": "Linux audit-mode rollout leads, with Sentinel and Defender for Cloud deadlines approaching",
+      "overview": "This period is led by an Endpoint rollout threshold, two dated deprecation paths, and a concrete Defender XDR incident-handling rule. Sentinel’s SAP LogServ update also adds documented deployment choices for GCC High, Azure Government, and FedRAMP-sensitive environments.",
+      "adminImpact": "Move workflows off the Defender for Cloud grouped recommendation before December 14, 2026, and review Sentinel anomaly dependencies before January 1, 2027. For Linux audit mode, verify version 101.26102.0001 or later and expect gradual default enablement on eligible devices; no customer configuration is required. Update incident procedures to account for linked-alert resolution, and select the SAP LogServ deployment path that fits the hosting and compliance model.",
       "keyChanges": [
         {
-          "title": "Grouped vulnerability recommendation guidance points to individual recommendations",
-          "detail": "The Defender for Cloud transition page now directs customers to individual recommendations and no longer includes the former Azure Resource Graph query or notice about deprecating “Machines should have a vulnerability assessment solution” on December 14, 2026. Administrators are advised to transition related workflows before that date.",
-          "product": "Defender for Cloud",
-          "sourceId": "doc-2026-12-03-transition-grouped-individual-recommendations-04"
-        },
-        {
-          "title": "Linux tamper protection audit mode begins gradual default rollout",
-          "detail": "The guidance now requires Microsoft Defender for Endpoint version 101.26102.0001, released in December 2026, or later. Eligible devices will receive tamper protection in audit mode by default through a gradual rollout beginning the first week of December; no customer configuration is required.",
+          "title": "Linux audit-mode guidance sets a version floor and default rollout",
+          "detail": "The guidance now requires Microsoft Defender for Endpoint version 101.26102.0001, released in December 2026, or later. Eligible Linux devices are scheduled to receive tamper protection in audit mode by default through a gradual rollout beginning the first week of December 2026; no customer configuration is required.",
           "product": "Endpoint",
           "sourceId": "doc-2026-12-03-use-tamper-protection-in-audit-mode-for-microsoft-defender-for-endpoint-on-linux-microsoft-defen-02"
         },
         {
-          "title": "Several Sentinel anomaly types are scheduled for January 1 deprecation",
-          "detail": "The anomalies reference now states that several anomaly types will be deprecated on January 1, 2027. Administrators using those anomaly types should review dependent monitoring and workflows before the deadline.",
+          "title": "Defender for Cloud’s grouped vulnerability recommendation approaches deprecation",
+          "detail": "The transition guidance now directs customers to individual recommendations and no longer includes the Azure Resource Graph query for the grouped “Machines should have a vulnerability assessment solution” recommendation. That grouped recommendation is scheduled for deprecation on December 14, 2026.",
+          "product": "Defender for Cloud",
+          "sourceId": "doc-2026-12-03-transition-grouped-individual-recommendations-04"
+        },
+        {
+          "title": "Sentinel anomaly guidance adds a January 1, 2027 deprecation date",
+          "detail": "The anomaly reference now states that several anomaly types will be deprecated on January 1, 2027. Administrators using those anomaly types should review dependent monitoring and workflows before the deadline.",
           "product": "Sentinel",
           "sourceId": "doc-2026-12-03-anomalies-detected-by-the-microsoft-sentinel-machine-learning-engine-microsoft-learn-10"
         },
         {
-          "title": "Resolving an incident case now resolves its active linked alerts",
-          "detail": "Defender XDR incident-case guidance now states that resolving an incident case automatically resolves all active alerts linked to it, changing the expected status flow for alert tracking and response procedures.",
+          "title": "Incident-case resolution is tied to all linked active alerts",
+          "detail": "The Microsoft Defender portal guidance now states that resolving an incident case automatically resolves every active alert linked to that case, which affects alert status tracking and response workflows.",
           "product": "Defender XDR",
           "sourceId": "doc-2026-12-03-manage-incident-cases-in-the-microsoft-defender-portal-microsoft-defender-xdr-microsoft-learn-07"
         },
         {
-          "title": "SAP LogServ guidance adds deployment paths for regulated environments",
-          "detail": "The Sentinel SAP LogServ overview now distinguishes fully integrated deployment from SAP’s self-hosted log forwarder and explains options for GCC High, Azure Government, and FedRAMP-sensitive environments. Onboarding steps are updated for the selected deployment model.",
+          "title": "SAP LogServ guidance adds regulated-cloud deployment paths",
+          "detail": "The Sentinel SAP LogServ overview now distinguishes fully integrated deployment from SAP’s self-hosted log forwarder for GCC High, Azure Government, and FedRAMP-sensitive environments, with updated onboarding steps for each approach.",
           "product": "Sentinel",
           "sourceId": "doc-2026-12-03-sap-logserv-integration-with-microsoft-sentinel-solution-for-sap-overview-microsoft-learn-11"
         }
@@ -9475,11 +9475,11 @@
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-03T10:11:33.732Z",
+      "generatedAt": "2026-12-03T16:32:32.029Z",
       "usage": {
         "inputTokens": 2463,
-        "outputTokens": 3800,
-        "costUsd": 0.005053
+        "outputTokens": 3787,
+        "costUsd": 0.005037
       }
     }
   },
@@ -11424,49 +11424,49 @@
       }
     },
     "2026-11-30": {
-      "headline": "MDE EDR updates move to KB5005292 as Sentinel sets January 2027 deprecations",
-      "overview": "The period's clearest administrator actions are an endpoint update-delivery change and several lifecycle or workflow notices. Microsoft says Defender for Endpoint EDR updates will no longer be bundled with monthly Windows updates and will instead use KB5005292 through Microsoft Update, WSUS, SCCM, and ADL. Microsoft Sentinel now documents deprecation of several anomaly types on January 1, 2027. Linux endpoint guidance describes a gradual default rollout of tamper protection in audit mode, while Defender XDR guidance clarifies the alert-status consequence of resolving an incident case. Sentinel BCDR guidance adds a Support-led enablement path for data lake customers onboarded before September 23, 2026. Other notable updates label Security Exposure Management connectors as preview capabilities and add Datadog connector reference material while removing ESET entries.",
-      "adminImpact": "Configure endpoint update policies to include KB5005292 through the applicable update-management channel. Identify Sentinel monitoring or workflows that use the affected anomaly types before January 1, 2027. For Linux devices, verify Defender for Endpoint version 101.26102.0001 or later; no customer configuration is required for the gradual audit-mode rollout. Review Defender unified RBAC assignments where Compliance Administrator or Compliance Data Administrator roles are used for tuning, and account for linked active alerts being resolved when an incident case is resolved. Data lake customers onboarded before September 23, 2026, should contact Customer Support with the secondary region and workspace ID to enable BCDR.",
+      "headline": "MDE EDR updates move to KB5005292 as Linux tamper audit mode rolls out",
+      "overview": "Two Endpoint changes lead the week. Microsoft Defender for Endpoint EDR updates will no longer be bundled with monthly Windows updates; they will arrive through Microsoft Update, WSUS, SCCM, and ADL via KB5005292. Separately, eligible Linux devices running Defender for Endpoint version 101.26102.0001 or later will receive tamper protection in audit mode by default through a gradual rollout beginning the first week of December. Other material changes include new Defender for Office 365 email-submission tables, a Defender for Cloud transition to individual recommendations, and a Sentinel warning that several anomaly types will be deprecated on January 1, 2027. Much of the remaining period is reference maintenance, including preview and prerelease language added across Exposure Management connector articles.",
+      "adminImpact": "Prioritize update policies that include KB5005292, verify the Defender for Endpoint version on Linux devices, and account for audit-mode enablement without customer configuration. Review automation using Defender for Cloud's grouped vulnerability-assessment recommendation before December 14, 2026, and review Sentinel monitoring workflows before the January 1 anomaly deprecation. No immediate action is required for the new Defender for Office 365 tables, but teams can plan detection workflows around the new data.",
       "keyChanges": [
         {
-          "title": "Defender for Endpoint EDR updates are moving to KB5005292",
-          "detail": "EDR updates will no longer be bundled with monthly Windows updates. They will be delivered through KB5005292 using Microsoft Update, WSUS, SCCM, and ADL, and organizations must configure update policies to include that KB.",
+          "title": "EDR update delivery moves to KB5005292",
+          "detail": "Microsoft Defender for Endpoint EDR updates will no longer be bundled with monthly Windows updates. They will be delivered through Microsoft Update, WSUS, SCCM, and ADL via KB5005292; update policies must include that KB to continue receiving EDR updates.",
           "product": "Defender XDR",
           "sourceId": "MC1575673"
         },
         {
-          "title": "Sentinel anomaly types have a January 1, 2027 deprecation date",
-          "detail": "The Microsoft Sentinel machine-learning anomaly reference now states that several anomaly types will be deprecated on January 1, 2027. Administrators using those types should review monitoring and operational workflows before the deadline.",
-          "product": "Sentinel",
-          "sourceId": "doc-2026-12-03-anomalies-detected-by-the-microsoft-sentinel-machine-learning-engine-microsoft-learn-10"
-        },
-        {
-          "title": "Unified RBAC changes tuning permissions for two Entra roles",
-          "detail": "The RBAC comparison now states that Compliance Administrator and Compliance Data Administrator no longer retain tuning permissions after Defender unified RBAC integration is activated. The page also adopts Identity Security and SaaS Security terminology.",
-          "product": "Defender XDR",
-          "sourceId": "doc-2026-12-02-compare-rbac-roles-03"
-        },
-        {
-          "title": "Linux tamper protection audit mode gains a version threshold and rollout schedule",
-          "detail": "The guidance requires Defender for Endpoint version 101.26102.0001, released in December 2026, or later. Eligible devices are to receive tamper protection in audit mode by default through a gradual rollout beginning the first week of December 2026, with no customer configuration required.",
+          "title": "Linux tamper protection audit mode gets a version gate and default rollout",
+          "detail": "The guidance now requires Defender for Endpoint version 101.26102.0001, released in December 2026, or later. Eligible devices will receive tamper protection in audit mode by default through a gradual rollout beginning the first week of December; no customer configuration is required.",
           "product": "Endpoint",
           "sourceId": "doc-2026-12-03-use-tamper-protection-in-audit-mode-for-microsoft-defender-for-endpoint-on-linux-microsoft-defen-02"
         },
         {
-          "title": "Resolving an incident case also resolves its active linked alerts",
-          "detail": "The Defender portal incident-case guidance now explicitly states that resolving an incident case automatically resolves all active alerts linked to that case, affecting alert-status tracking and related workflows.",
-          "product": "Defender XDR",
-          "sourceId": "doc-2026-12-03-manage-incident-cases-in-the-microsoft-defender-portal-microsoft-defender-xdr-microsoft-learn-07"
+          "title": "Defender for Office 365 adds email-submission hunting tables",
+          "detail": "Advanced Hunting is adding the SubmissionEvents and SubmissionResults tables to improve visibility into email submissions and support tailored detection workflows. Rollout begins in December 2026 and completes by February 2027; no immediate action is required.",
+          "product": "Defender for Office 365",
+          "sourceId": "MC1484009"
+        },
+        {
+          "title": "Defender for Cloud guidance points to individual recommendations",
+          "detail": "The transition page no longer carries the notice that the grouped “Machines should have a vulnerability assessment solution” recommendation would be deprecated on December 14, 2026, or its Azure Resource Graph query. It now directs customers to individual recommendations.",
+          "product": "Defender for Cloud",
+          "sourceId": "doc-2026-12-03-transition-grouped-individual-recommendations-04"
+        },
+        {
+          "title": "Sentinel flags anomaly-type deprecations for January 1",
+          "detail": "The Microsoft Sentinel anomalies reference now states that several anomaly types will be deprecated on January 1, 2027. Administrators using those types should review related monitoring and workflows before the deadline.",
+          "product": "Sentinel",
+          "sourceId": "doc-2026-12-03-anomalies-detected-by-the-microsoft-sentinel-machine-learning-engine-microsoft-learn-10"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-03T10:11:33.732Z",
+      "generatedAt": "2026-12-03T16:32:32.029Z",
       "usage": {
-        "inputTokens": 4694,
-        "outputTokens": 7013,
-        "costUsd": 0.009354
+        "inputTokens": 4818,
+        "outputTokens": 10075,
+        "costUsd": 0.013054
       }
     }
   },
@@ -11936,54 +11936,54 @@
       }
     },
     "2026-12": {
-      "headline": "Defender EDR updates shift to KB5005292 before Sentinel anomaly deprecations",
-      "overview": "December’s most consequential change is operational: Defender for Endpoint EDR updates are moving out of monthly Windows updates and into KB5005292 delivery through Microsoft Update, WSUS, SCCM, and ADL. Microsoft Sentinel now documents the deprecation of several anomaly types on January 1, 2027. Other substantive updates cover a Support-led BCDR path for older data-lake onboardings, gradual default enablement of Linux tamper protection in audit mode, and changed tuning permissions under Defender unified RBAC. Exposure Management connector pages also now identify the connectors as preview capabilities and link to future general-availability pricing.",
-      "adminImpact": "Configure endpoint update policies to include KB5005292. Identify Sentinel monitoring or workflows that use the affected anomaly types before January 1, 2027. Data-lake customers onboarded before September 23, 2026, should contact Support with the secondary region and workspace ID to enable BCDR. For Linux devices, verify the required Defender version and account for gradual audit-mode enablement; no customer configuration is required. Review unified RBAC assignments where Compliance Administrator or Compliance Data Administrator roles are used for tuning.",
+      "headline": "MDE EDR shifts to KB5005292 as Linux tamper audit mode rolls out",
+      "overview": "December’s clearest operational change is for Microsoft Defender for Endpoint: EDR updates will no longer be bundled with monthly Windows updates and will arrive as KB5005292 through Microsoft Update, WSUS, SCCM, and ADL. Linux tamper protection in audit mode is also set for gradual default enablement on eligible devices running version 101.26102.0001 or later. Other material changes set deadlines for Defender for Cloud’s grouped vulnerability-assessment recommendation and Sentinel anomaly types, while Defender for Office 365 is adding SubmissionEvents and SubmissionResults to Advanced Hunting. Most remaining updates are reference maintenance, including repeated preview and prerelease notices for Exposure Management data connectors.",
+      "adminImpact": "Prioritize update-policy coverage for KB5005292 across the supported delivery channels. For Linux, verify the documented Defender version threshold and expect audit-mode enablement without customer configuration. Review automation using Defender for Cloud’s grouped recommendation and transition to individual recommendations before December 14, 2026; also review Sentinel monitoring workflows before January 1, 2027. No immediate action is required for the new Office 365 tables, but teams can plan detections around them as rollout proceeds.",
       "keyChanges": [
         {
-          "title": "Defender for Endpoint EDR updates move to KB5005292",
-          "detail": "EDR updates will no longer be bundled with monthly Windows updates. They will instead be delivered through KB5005292 via Microsoft Update, WSUS, SCCM, and ADL. Organizations must include KB5005292 in applicable update policies to continue receiving EDR updates.",
-          "product": "Defender XDR",
+          "title": "EDR updates leave monthly Windows servicing",
+          "detail": "Microsoft Defender for Endpoint EDR updates will no longer be bundled with monthly Windows updates. They will be delivered through KB5005292 via Microsoft Update, WSUS, SCCM, and ADL; organizations must configure update policies to include KB5005292 to continue receiving EDR updates.",
+          "product": "Microsoft Defender for Endpoint",
           "sourceId": "MC1575673"
         },
         {
-          "title": "Several Sentinel anomaly types are scheduled for January 1 deprecation",
-          "detail": "The Sentinel machine-learning anomaly reference now states that several anomaly types will be deprecated on January 1, 2027. Administrators using those anomaly types should review dependent monitoring and workflows before the date.",
-          "product": "Sentinel",
-          "sourceId": "doc-2026-12-03-anomalies-detected-by-the-microsoft-sentinel-machine-learning-engine-microsoft-learn-10"
-        },
-        {
-          "title": "Older Sentinel data-lake customers get a Support-led BCDR path",
-          "detail": "Customers onboarded before September 23, 2026, must contact Customer Support to enable BCDR and provide the secondary region and workspace ID. During a regional outage, failover is initiated through a support ticket.",
-          "product": "Sentinel",
-          "sourceId": "doc-2026-12-02-business-continuity-disaster-recovery-12"
-        },
-        {
-          "title": "Linux tamper protection audit mode rolls out by default",
-          "detail": "Eligible Defender for Endpoint on Linux devices require version 101.26102.0001, released in December 2026, or later. Tamper protection in audit mode will be enabled by default through a gradual rollout beginning the first week of December; no customer configuration is required.",
-          "product": "Endpoint",
+          "title": "Linux tamper protection audit mode defaults on eligible devices",
+          "detail": "The guidance now requires Defender for Endpoint version 101.26102.0001, released in December 2026, or later. Eligible Linux devices receive tamper protection in audit mode by default through a gradual rollout beginning the first week of December 2026, with no customer configuration required.",
+          "product": "Microsoft Defender for Endpoint",
           "sourceId": "doc-2026-12-03-use-tamper-protection-in-audit-mode-for-microsoft-defender-for-endpoint-on-linux-microsoft-defen-02"
         },
         {
-          "title": "Unified RBAC removes tuning permissions from two compliance roles",
-          "detail": "The RBAC comparison now states that Compliance Administrator and Compliance Data Administrator no longer retain tuning permissions after Defender unified RBAC integration is activated. The page also adopts Identity Security and SaaS Security terminology.",
-          "product": "Defender XDR",
-          "sourceId": "doc-2026-12-02-compare-rbac-roles-03"
+          "title": "Defender for Cloud guidance points to individual recommendations",
+          "detail": "The transition guidance now directs customers to individual recommendations instead of the grouped “Machines should have a vulnerability assessment solution” recommendation. Administrators are told to transition affected automation and workflows before December 14, 2026; the page also removed the related Azure Resource Graph query.",
+          "product": "Defender for Cloud",
+          "sourceId": "doc-2026-12-03-transition-grouped-individual-recommendations-04"
+        },
+        {
+          "title": "Sentinel reference records January anomaly deprecation",
+          "detail": "The anomalies reference now states that several anomaly types will be deprecated on January 1, 2027. Teams using those types should review monitoring and dependent workflows before that date.",
+          "product": "Microsoft Sentinel",
+          "sourceId": "doc-2026-12-03-anomalies-detected-by-the-microsoft-sentinel-machine-learning-engine-microsoft-learn-10"
+        },
+        {
+          "title": "Defender for Office 365 adds submission telemetry to Advanced Hunting",
+          "detail": "Two new Advanced Hunting tables, SubmissionEvents and SubmissionResults, add visibility into email submissions. Rollout begins in December 2026 and completes by February 2027; no immediate action is required, but the data can support tailored detection workflows.",
+          "product": "Microsoft Defender for Office 365",
+          "sourceId": "MC1484009"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-03T10:11:33.732Z",
+      "generatedAt": "2026-12-03T16:32:32.029Z",
       "usage": {
-        "inputTokens": 5031,
-        "outputTokens": 4928,
-        "costUsd": 0.00692
+        "inputTokens": 5102,
+        "outputTokens": 4369,
+        "costUsd": 0.006263
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-03T10:11:33.732Z",
+  "generatedAt": "2026-12-03T16:32:32.029Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
@@ -12182,22 +12182,22 @@
       "costUsd": 0.03153
     },
     "2026-12-03": {
-      "inputTokens": 12188,
-      "outputTokens": 15741,
-      "requests": 3,
-      "costUsd": 0.021327
+      "inputTokens": 24571,
+      "outputTokens": 33972,
+      "requests": 6,
+      "costUsd": 0.045681
     }
   },
   "lastRun": {
-    "inputTokens": 12188,
-    "outputTokens": 15741,
+    "inputTokens": 12383,
+    "outputTokens": 18231,
     "requests": 3,
-    "costUsd": 0.021327
+    "costUsd": 0.024354
   },
   "totalUsage": {
-    "inputTokens": 2011102,
-    "outputTokens": 1932987,
-    "requests": 415,
-    "costUsd": 2.721799
+    "inputTokens": 2023485,
+    "outputTokens": 1951218,
+    "requests": 418,
+    "costUsd": 2.746153
   }
 }
