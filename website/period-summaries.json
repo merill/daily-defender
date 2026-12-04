@@ -9481,6 +9481,52 @@
         "outputTokens": 3787,
         "costUsd": 0.005037
       }
+    },
+    "2026-12-04": {
+      "headline": "SaaS posture recommendations will turn on by default for supported Cloud Apps connectors",
+      "overview": "Microsoft Defender for Cloud Apps will automatically enable SaaS Security Posture Management for supported app connectors starting in mid-December 2026, including existing connectors. Recommendations will appear in Microsoft Secure Score and Security Exposure Management, with no administrator action required. The other updates are primarily documentation-led: Endpoint records Linux desktop support and tamper-protection audit mode as generally available, Cloud Apps expands documented RBAC coverage, Identity clarifies Reset risk behavior, and Fedora prerequisite ranges extend through version 45.",
+      "adminImpact": "Plan to review the new SSPM recommendations in Secure Score and Security Exposure Management after rollout. Linux administrators can use the documented desktop support and audit-mode alerts, while Fedora deployment checks should use the ranges ending at version 45. Cloud Apps administrators can use Microsoft Entra roles, unified RBAC, and custom roles for app governance. Identity administrators should verify permissions and resolve contributing alerts separately because Reset risk does not clear alerts or linked Microsoft Entra account risk.",
+      "keyChanges": [
+        {
+          "title": "SSPM will be enabled automatically for supported connectors",
+          "detail": "Starting in mid-December 2026, Defender for Cloud Apps will enable SaaS Security Posture Management by default for supported app connectors, including existing connectors. Its security recommendations will appear in Microsoft Secure Score and Security Exposure Management; no action is required.",
+          "product": "Defender XDR",
+          "sourceId": "MC1578588"
+        },
+        {
+          "title": "Linux desktop support and tamper-protection audit mode are listed as generally available",
+          "detail": "The December Defender for Endpoint update lists support for Linux desktops and tamper protection audit mode for Linux as generally available. Linux distributions supported on servers are also supported on desktops, and audit mode detects and alerts on unauthorized Defender modifications, including changes made by root users.",
+          "product": "Endpoint",
+          "sourceId": "doc-2026-12-04-whats-new-in-microsoft-defender-endpoint-02"
+        },
+        {
+          "title": "App governance access now includes unified RBAC and custom roles",
+          "detail": "The Manage Admins guidance states that app governance supports Microsoft Entra ID roles and Microsoft Defender unified RBAC, including custom roles. Unified RBAC permissions also provide access to app governance data in the OAuthAppInfo table.",
+          "product": "Cloud Apps",
+          "sourceId": "doc-2026-12-04-manage-admins-03"
+        },
+        {
+          "title": "Reset risk is documented as a narrower Defender-only remediation",
+          "detail": "The Remediation Actions guidance says Reset risk sets an identity’s Likelihood of compromise to None, but does not resolve alerts or change linked Microsoft Entra account risk. It also documents required permissions and says sensor action-account and Action center workflows do not apply.",
+          "product": "Identity",
+          "sourceId": "doc-2026-12-04-remediation-actions-04"
+        },
+        {
+          "title": "Fedora prerequisite ranges now extend through version 45",
+          "detail": "The Fedora entries in the Defender for Endpoint Linux prerequisites now show versions 33–45 and 40–45, replacing ranges that ended at version 44.",
+          "product": "Endpoint",
+          "sourceId": "doc-2026-12-04-mde-linux-prerequisites-01"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-04T10:15:36.126Z",
+      "usage": {
+        "inputTokens": 1579,
+        "outputTokens": 1685,
+        "costUsd": 0.002338
+      }
     }
   },
   "weeks": {
@@ -11424,49 +11470,49 @@
       }
     },
     "2026-11-30": {
-      "headline": "MDE EDR updates move to KB5005292 as Linux tamper audit mode rolls out",
-      "overview": "Two Endpoint changes lead the week. Microsoft Defender for Endpoint EDR updates will no longer be bundled with monthly Windows updates; they will arrive through Microsoft Update, WSUS, SCCM, and ADL via KB5005292. Separately, eligible Linux devices running Defender for Endpoint version 101.26102.0001 or later will receive tamper protection in audit mode by default through a gradual rollout beginning the first week of December. Other material changes include new Defender for Office 365 email-submission tables, a Defender for Cloud transition to individual recommendations, and a Sentinel warning that several anomaly types will be deprecated on January 1, 2027. Much of the remaining period is reference maintenance, including preview and prerelease language added across Exposure Management connector articles.",
-      "adminImpact": "Prioritize update policies that include KB5005292, verify the Defender for Endpoint version on Linux devices, and account for audit-mode enablement without customer configuration. Review automation using Defender for Cloud's grouped vulnerability-assessment recommendation before December 14, 2026, and review Sentinel monitoring workflows before the January 1 anomaly deprecation. No immediate action is required for the new Defender for Office 365 tables, but teams can plan detection workflows around the new data.",
+      "headline": "Microsoft Defender for Endpoint shifts EDR updates to KB5005292",
+      "overview": "Microsoft Defender for Endpoint's EDR servicing path is the week's clearest operational change: KB5005292 will replace bundling with monthly Windows updates, so update policies must cover the new package. Defender for Cloud Apps will default-enable SSPM on supported connectors from mid-December, while Linux tamper-protection audit mode starts a gradual default rollout for eligible devices. Sentinel has both a January 1, 2027 anomaly deprecation and a Support-based BCDR requirement for older data-lake customers. Defender for Office 365 also announced SubmissionEvents and SubmissionResults for Advanced Hunting, with rollout completing by February 2027. The remaining updates are chiefly documentation maintenance, including preview labeling for Exposure Management connectors and clarifications to permissions, mappings, and deployment prerequisites.",
+      "adminImpact": "Configure update policies to include KB5005292 through the management channels in use—Microsoft Update, WSUS, SCCM, or ADL—to continue receiving EDR updates. No customer configuration is required for the Linux audit-mode rollout, and Message Center says no action is required for SSPM; administrators should nevertheless expect new SSPM recommendations in Secure Score and Security Exposure Management, plus audit alerts for unauthorized Defender changes, including changes made by root users. Sentinel teams should identify workflows using anomaly types slated for deprecation. If a data-lake customer was onboarded before September 23, 2026, contact Customer Support with the secondary region and workspace ID to enable BCDR. The new Defender for Office 365 tables require no immediate action.",
       "keyChanges": [
         {
-          "title": "EDR update delivery moves to KB5005292",
-          "detail": "Microsoft Defender for Endpoint EDR updates will no longer be bundled with monthly Windows updates. They will be delivered through Microsoft Update, WSUS, SCCM, and ADL via KB5005292; update policies must include that KB to continue receiving EDR updates.",
-          "product": "Defender XDR",
+          "title": "MDE EDR updates will leave monthly Windows update bundles",
+          "detail": "Microsoft Defender for Endpoint EDR updates will no longer be bundled with monthly Windows updates. Delivery moves to KB5005292 through Microsoft Update, WSUS, SCCM, and ADL; update policies must include KB5005292 to continue receiving EDR updates.",
+          "product": "Microsoft Defender for Endpoint",
           "sourceId": "MC1575673"
         },
         {
-          "title": "Linux tamper protection audit mode gets a version gate and default rollout",
-          "detail": "The guidance now requires Defender for Endpoint version 101.26102.0001, released in December 2026, or later. Eligible devices will receive tamper protection in audit mode by default through a gradual rollout beginning the first week of December; no customer configuration is required.",
-          "product": "Endpoint",
+          "title": "SSPM will become the default for supported Defender for Cloud Apps connectors",
+          "detail": "Starting in mid-December 2026, SaaS Security Posture Management will be enabled by default for supported app connectors, with automatic rollout for existing connectors. The resulting security recommendations will appear in Microsoft Secure Score and Security Exposure Management.",
+          "product": "Microsoft Defender for Cloud Apps",
+          "sourceId": "MC1578588"
+        },
+        {
+          "title": "Linux tamper protection audit mode starts a gradual default rollout",
+          "detail": "Eligible devices running Defender for Endpoint version 101.26102.0001, released in December 2026, or later will receive tamper protection in audit mode by default through a gradual rollout beginning the first week of December 2026. No customer configuration is required for the rollout.",
+          "product": "Microsoft Defender for Endpoint",
           "sourceId": "doc-2026-12-03-use-tamper-protection-in-audit-mode-for-microsoft-defender-for-endpoint-on-linux-microsoft-defen-02"
         },
         {
-          "title": "Defender for Office 365 adds email-submission hunting tables",
-          "detail": "Advanced Hunting is adding the SubmissionEvents and SubmissionResults tables to improve visibility into email submissions and support tailored detection workflows. Rollout begins in December 2026 and completes by February 2027; no immediate action is required.",
-          "product": "Defender for Office 365",
-          "sourceId": "MC1484009"
-        },
-        {
-          "title": "Defender for Cloud guidance points to individual recommendations",
-          "detail": "The transition page no longer carries the notice that the grouped “Machines should have a vulnerability assessment solution” recommendation would be deprecated on December 14, 2026, or its Azure Resource Graph query. It now directs customers to individual recommendations.",
-          "product": "Defender for Cloud",
-          "sourceId": "doc-2026-12-03-transition-grouped-individual-recommendations-04"
-        },
-        {
-          "title": "Sentinel flags anomaly-type deprecations for January 1",
-          "detail": "The Microsoft Sentinel anomalies reference now states that several anomaly types will be deprecated on January 1, 2027. Administrators using those types should review related monitoring and workflows before the deadline.",
-          "product": "Sentinel",
+          "title": "Sentinel sets a January 1, 2027 deadline for several anomaly types",
+          "detail": "The Microsoft Sentinel anomalies reference now states that several anomaly types will be deprecated on January 1, 2027. Teams relying on those types should review monitoring and downstream workflows before the deadline.",
+          "product": "Microsoft Sentinel",
           "sourceId": "doc-2026-12-03-anomalies-detected-by-the-microsoft-sentinel-machine-learning-engine-microsoft-learn-10"
+        },
+        {
+          "title": "Older Sentinel data-lake customers need Support to enable BCDR",
+          "detail": "For data-lake customers onboarded before September 23, 2026, the BCDR guidance now requires contacting Customer Support to enable BCDR and supplying the secondary region and workspace ID. During a regional outage, a support ticket is used to initiate failover.",
+          "product": "Microsoft Sentinel",
+          "sourceId": "doc-2026-12-02-business-continuity-disaster-recovery-12"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-03T16:32:32.029Z",
+      "generatedAt": "2026-12-04T10:15:36.126Z",
       "usage": {
-        "inputTokens": 4818,
-        "outputTokens": 10075,
-        "costUsd": 0.013054
+        "inputTokens": 5466,
+        "outputTokens": 10702,
+        "costUsd": 0.013936
       }
     }
   },
@@ -11936,65 +11982,59 @@
       }
     },
     "2026-12": {
-      "headline": "MDE EDR shifts to KB5005292 as Linux tamper audit mode rolls out",
-      "overview": "December’s clearest operational change is for Microsoft Defender for Endpoint: EDR updates will no longer be bundled with monthly Windows updates and will arrive as KB5005292 through Microsoft Update, WSUS, SCCM, and ADL. Linux tamper protection in audit mode is also set for gradual default enablement on eligible devices running version 101.26102.0001 or later. Other material changes set deadlines for Defender for Cloud’s grouped vulnerability-assessment recommendation and Sentinel anomaly types, while Defender for Office 365 is adding SubmissionEvents and SubmissionResults to Advanced Hunting. Most remaining updates are reference maintenance, including repeated preview and prerelease notices for Exposure Management data connectors.",
-      "adminImpact": "Prioritize update-policy coverage for KB5005292 across the supported delivery channels. For Linux, verify the documented Defender version threshold and expect audit-mode enablement without customer configuration. Review automation using Defender for Cloud’s grouped recommendation and transition to individual recommendations before December 14, 2026; also review Sentinel monitoring workflows before January 1, 2027. No immediate action is required for the new Office 365 tables, but teams can plan detections around them as rollout proceeds.",
+      "headline": "KB5005292 moves Defender EDR updates outside monthly Windows servicing",
+      "overview": "Microsoft Defender for Endpoint will move EDR updates out of monthly Windows update bundling and deliver them through KB5005292. Defender for Cloud Apps will automatically enable SSPM on supported connectors from mid-December, while Sentinel guidance sets a January 1, 2027 deprecation date for several machine-learning anomaly types and adds a Support-mediated BCDR process for older data-lake customers. Defender for Endpoint’s December release entry also lists Linux desktop support and tamper-protection audit mode as generally available. Defender for Office 365 is adding SubmissionEvents and SubmissionResults to Advanced Hunting through February 2027. The remaining activity is mainly targeted documentation maintenance, including preview and pricing clarifications for Exposure Management connectors and updated permissions, deployment prerequisites, and incident behavior.",
+      "adminImpact": "Configure update policies to include KB5005292 through the management channels in use—Microsoft Update, WSUS, SCCM, or ADL—to continue receiving EDR updates. Identify Sentinel workflows using anomaly types scheduled for deprecation by January 1, 2027. If a data-lake customer was onboarded before September 23, 2026, contact Customer Support with the secondary region and workspace ID to enable BCDR; use a support ticket to initiate failover during a regional outage. No customer configuration is required for SSPM default enablement or Linux tamper-protection audit-mode rollout. Linux prerequisite guidance requires Defender version 101.26102.0001 or later, while the Defender for Office 365 tables require no immediate action.",
       "keyChanges": [
         {
-          "title": "EDR updates leave monthly Windows servicing",
-          "detail": "Microsoft Defender for Endpoint EDR updates will no longer be bundled with monthly Windows updates. They will be delivered through KB5005292 via Microsoft Update, WSUS, SCCM, and ADL; organizations must configure update policies to include KB5005292 to continue receiving EDR updates.",
-          "product": "Microsoft Defender for Endpoint",
+          "title": "EDR updates leave the monthly Windows update bundle",
+          "detail": "Microsoft Defender for Endpoint EDR updates will no longer be bundled with monthly Windows updates. They will be delivered as KB5005292 through Microsoft Update, WSUS, SCCM, and ADL; update policies must include KB5005292 to continue receiving them.",
+          "product": "Defender for Endpoint",
           "sourceId": "MC1575673"
         },
         {
-          "title": "Linux tamper protection audit mode defaults on eligible devices",
-          "detail": "The guidance now requires Defender for Endpoint version 101.26102.0001, released in December 2026, or later. Eligible Linux devices receive tamper protection in audit mode by default through a gradual rollout beginning the first week of December 2026, with no customer configuration required.",
-          "product": "Microsoft Defender for Endpoint",
-          "sourceId": "doc-2026-12-03-use-tamper-protection-in-audit-mode-for-microsoft-defender-for-endpoint-on-linux-microsoft-defen-02"
+          "title": "SSPM becomes automatic on supported Defender for Cloud Apps connectors",
+          "detail": "Starting mid-December 2026, SSPM will be enabled by default for supported app connectors, including existing connectors. The resulting security recommendations will appear in Microsoft Secure Score and Security Exposure Management, and Message Center says no action is required.",
+          "product": "Defender for Cloud Apps",
+          "sourceId": "MC1578588"
         },
         {
-          "title": "Defender for Cloud guidance points to individual recommendations",
-          "detail": "The transition guidance now directs customers to individual recommendations instead of the grouped “Machines should have a vulnerability assessment solution” recommendation. Administrators are told to transition affected automation and workflows before December 14, 2026; the page also removed the related Azure Resource Graph query.",
-          "product": "Defender for Cloud",
-          "sourceId": "doc-2026-12-03-transition-grouped-individual-recommendations-04"
-        },
-        {
-          "title": "Sentinel reference records January anomaly deprecation",
-          "detail": "The anomalies reference now states that several anomaly types will be deprecated on January 1, 2027. Teams using those types should review monitoring and dependent workflows before that date.",
-          "product": "Microsoft Sentinel",
+          "title": "Sentinel sets a January 1 deadline for several ML anomaly types",
+          "detail": "The Microsoft Sentinel machine-learning anomaly reference now says several anomaly types will be deprecated on January 1, 2027. Teams using those types should review monitoring and workflows before that date.",
+          "product": "Sentinel",
           "sourceId": "doc-2026-12-03-anomalies-detected-by-the-microsoft-sentinel-machine-learning-engine-microsoft-learn-10"
         },
         {
-          "title": "Defender for Office 365 adds submission telemetry to Advanced Hunting",
-          "detail": "Two new Advanced Hunting tables, SubmissionEvents and SubmissionResults, add visibility into email submissions. Rollout begins in December 2026 and completes by February 2027; no immediate action is required, but the data can support tailored detection workflows.",
-          "product": "Microsoft Defender for Office 365",
-          "sourceId": "MC1484009"
+          "title": "Older Sentinel data-lake customers must use Support to enable BCDR",
+          "detail": "The BCDR guidance specifies that data-lake customers onboarded before September 23, 2026, must contact Customer Support and provide the secondary region and workspace ID to enable BCDR. During a regional outage, failover is initiated through a support ticket.",
+          "product": "Sentinel",
+          "sourceId": "doc-2026-12-02-business-continuity-disaster-recovery-12"
+        },
+        {
+          "title": "Linux desktop support and tamper audit mode are listed as generally available",
+          "detail": "Defender for Endpoint’s December 2026 What's New entry lists support for Linux desktops and tamper protection audit mode as generally available. All Linux distributions supported on servers are also supported on desktops, and audit mode detects and alerts on unauthorized Defender modifications, including changes made by root users.",
+          "product": "Defender for Endpoint",
+          "sourceId": "doc-2026-12-04-whats-new-in-microsoft-defender-endpoint-02"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-03T16:32:32.029Z",
+      "generatedAt": "2026-12-04T10:15:36.126Z",
       "usage": {
-        "inputTokens": 5102,
-        "outputTokens": 4369,
-        "costUsd": 0.006263
+        "inputTokens": 5801,
+        "outputTokens": 8572,
+        "costUsd": 0.011447
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-03T16:32:32.029Z",
+  "generatedAt": "2026-12-04T10:15:36.126Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
   },
   "usageByDay": {
-    "2026-10-29": {
-      "inputTokens": 48404,
-      "outputTokens": 44504,
-      "requests": 9,
-      "costUsd": 0.063086
-    },
     "2026-10-30": {
       "inputTokens": 41747,
       "outputTokens": 18934,
@@ -12186,18 +12226,24 @@
       "outputTokens": 33972,
       "requests": 6,
       "costUsd": 0.045681
+    },
+    "2026-12-04": {
+      "inputTokens": 12846,
+      "outputTokens": 20959,
+      "requests": 3,
+      "costUsd": 0.02772
     }
   },
   "lastRun": {
-    "inputTokens": 12383,
-    "outputTokens": 18231,
+    "inputTokens": 12846,
+    "outputTokens": 20959,
     "requests": 3,
-    "costUsd": 0.024354
+    "costUsd": 0.02772
   },
   "totalUsage": {
-    "inputTokens": 2023485,
-    "outputTokens": 1951218,
-    "requests": 418,
-    "costUsd": 2.746153
+    "inputTokens": 2036331,
+    "outputTokens": 1972177,
+    "requests": 421,
+    "costUsd": 2.773873
   }
 }
