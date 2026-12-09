@@ -9527,6 +9527,40 @@
         "outputTokens": 3277,
         "costUsd": 0.004274
       }
+    },
+    "2026-12-08": {
+      "headline": "Defender for Office 365 will switch policy recipients from AND to OR",
+      "overview": "The period brings one consequential targeting change alongside two Defender XDR investigation capabilities: threat-protection policies will use Match any recipient logic when modified, Similar cases is available worldwide, and Insider Risk Management triage summaries are progressing toward general availability.",
+      "adminImpact": "Administrators modifying Defender for Office 365 threat-protection policies will encounter Match any (OR) instead of Match all (AND), which can expand policy scope; existing policies remain unchanged until modified, with warnings shown during changes. Similar cases requires no action. Insider Risk Management triage summaries require no action when prerequisites are met.",
+      "keyChanges": [
+        {
+          "title": "Recipient inclusion changes from Match all to Match any",
+          "detail": "Microsoft Defender for Office 365 will change threat-protection policy recipient inclusion from Match all (AND) to Match any (OR), potentially expanding policy scope. Rollout begins in early December 2026; existing policies remain unchanged until modified, and warnings appear during changes.",
+          "product": "Microsoft Defender for Office 365",
+          "sourceId": "MC1546447"
+        },
+        {
+          "title": "Similar cases adds related-incident context to Defender incident pages",
+          "detail": "The unified security operations platform now has a Similar cases tab listing up to 20 related incidents. The existing Associated incidents card is renamed Recommended correlations, and the capability integrates Microsoft Sentinel’s similar incidents feature. It is available worldwide with no action required.",
+          "product": "Defender XDR",
+          "sourceId": "MC1556107"
+        },
+        {
+          "title": "Insider Risk Management adds AI-generated triage agent summaries",
+          "detail": "Microsoft Purview Insider Risk Management triage agent summaries provide AI-generated alert insights in Microsoft Defender to streamline investigations without changing existing workflows. Public preview began in mid-August 2026, with general availability planned for late January 2027; no action is required when prerequisites are met.",
+          "product": "Microsoft Purview Insider Risk Management in Microsoft Defender",
+          "sourceId": "MC1438568"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-09T14:49:09.638Z",
+      "usage": {
+        "inputTokens": 1290,
+        "outputTokens": 1292,
+        "costUsd": 0.001808
+      }
     }
   },
   "weeks": {
@@ -11514,6 +11548,40 @@
         "outputTokens": 3256,
         "costUsd": 0.005026
       }
+    },
+    "2026-12-07": {
+      "headline": "Defender for Office 365 changes recipient matching from AND to OR",
+      "overview": "Microsoft Defender for Office 365 is changing threat-protection policy recipient logic from Match all (AND) to Match any (OR), potentially broadening policy scope when policies are modified. Defender also adds a worldwide Similar cases view for incidents and announces AI-generated Insider Risk Management triage summaries with public preview and general availability milestones.",
+      "adminImpact": "Existing threat-protection policies retain their current behavior until modified, but edits will use Match any (OR); administrators should review the warnings shown during policy changes. Similar cases requires no action. Insider Risk Management triage summaries require no action when prerequisites are already met.",
+      "keyChanges": [
+        {
+          "title": "Recipient matching switches from Match all to Match any",
+          "detail": "Microsoft Defender for Office 365 will change threat-protection policy recipient inclusion from Match all (AND) to Match any (OR), which can expand policy scope. Rollout begins in early December 2026. Existing policies remain unchanged until modified, with warnings displayed during changes.",
+          "product": "Microsoft Defender for Office 365",
+          "sourceId": "MC1546447"
+        },
+        {
+          "title": "Similar cases lists up to 20 related incidents",
+          "detail": "The Defender incident page now includes a Similar cases tab showing up to 20 related incidents. The Associated incidents card is renamed Recommended correlations, and the capability integrates Microsoft Sentinel's similar incidents feature. It is available worldwide with no action required.",
+          "product": "Defender XDR",
+          "sourceId": "MC1556107"
+        },
+        {
+          "title": "Insider Risk Management triage summaries get an AI availability timeline",
+          "detail": "Microsoft Purview Insider Risk Management triage agent summaries are being introduced in Microsoft Defender, providing AI-generated alert insights for investigations without changing existing workflows. Public preview starts in mid-August 2026 and general availability is scheduled for late January 2027; prerequisites must be met.",
+          "product": "Defender XDR",
+          "sourceId": "MC1438568"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-09T14:49:09.638Z",
+      "usage": {
+        "inputTokens": 1091,
+        "outputTokens": 1439,
+        "costUsd": 0.001945
+      }
     }
   },
   "months": {
@@ -11982,83 +12050,59 @@
       }
     },
     "2026-12": {
-      "headline": "KB5005292 becomes required for Defender EDR updates as Linux support reaches GA",
-      "overview": "December’s most consequential administrator change is the move of Microsoft Defender for Endpoint EDR updates out of monthly Windows updates and into KB5005292 delivery through Microsoft Update, WSUS, SCCM, and ADL. Microsoft also lists Linux desktop support and Linux tamper-protection audit mode as generally available. Sentinel guidance records a January 1, 2027 deprecation for several anomaly types, while Defender for Cloud Apps SSPM recommendations will be enabled by default for supported connectors and Defender for Office 365 Plan 2 is gaining a Move to Quarantine remediation action.",
-      "adminImpact": "Update policies must include KB5005292 to preserve Defender for Endpoint EDR updates. Review Sentinel monitoring and automation that depends on the affected anomaly types before January 1, 2027. The SSPM and Defender for Office 365 rollouts require no enablement action; Linux administrators can evaluate desktop support and audit-mode alerts for unauthorized Defender changes.",
+      "headline": "Defender EDR updates shift to KB5005292 as email policy matching broadens",
+      "overview": "December’s highest-impact administrator changes affect update servicing and policy scope. Defender for Endpoint EDR updates are moving out of monthly Windows updates into KB5005292 delivery, while Defender for Office 365 edits will use OR rather than AND recipient matching. Sentinel also documents January 1, 2027 deprecations, and Defender for Cloud Apps is enabling SSPM recommendations by default for supported connectors.",
+      "adminImpact": "Prioritize update-policy changes so KB5005292 continues to reach Defender for Endpoint devices. Review Defender for Office 365 recipient conditions before modifying policies, because edits can broaden their scope under Match any logic. Check Sentinel workflows that depend on the affected anomaly types before January 1, 2027. No enablement action is specified for the SSPM rollout; Linux administrators can assess the newly documented generally available desktop and tamper-protection capabilities.",
       "keyChanges": [
         {
-          "title": "Defender for Endpoint EDR updates move to KB5005292",
-          "detail": "EDR updates will no longer be bundled with monthly Windows updates. They will arrive through KB5005292 via Microsoft Update, WSUS, SCCM, and ADL, so organizations must include that KB in their update policies to continue receiving EDR updates.",
-          "product": "Microsoft Defender for Endpoint",
+          "title": "EDR updates move to KB5005292 delivery",
+          "detail": "Microsoft Defender for Endpoint EDR updates will no longer be bundled with monthly Windows updates. They will instead be delivered through KB5005292 via Microsoft Update, WSUS, SCCM, and ADL; organizations must include KB5005292 in their update policies to continue receiving EDR updates.",
+          "product": "Endpoint",
           "sourceId": "MC1575673"
         },
         {
-          "title": "Linux desktop support and tamper-protection audit mode reach general availability",
-          "detail": "Microsoft Defender for Endpoint now lists Linux desktop support and Linux tamper-protection audit mode as generally available. Linux distributions supported on servers are also supported on desktops, and audit mode detects and alerts on unauthorized Defender modifications, including changes made by root users.",
-          "product": "Microsoft Defender for Endpoint",
-          "sourceId": "doc-2026-12-04-whats-new-in-microsoft-defender-endpoint-02"
+          "title": "Recipient matching changes from AND to OR when policies are edited",
+          "detail": "Defender for Office 365 threat-protection policies will change recipient inclusion from Match all (AND) to Match any (OR). Existing policies retain their current behavior until modified, but edits can expand policy scope and display warnings during the change.",
+          "product": "Defender for Office 365",
+          "sourceId": "MC1546447"
         },
         {
-          "title": "Several Sentinel anomaly types are scheduled for January 1 deprecation",
-          "detail": "The Sentinel anomaly reference now states that several anomaly types will be deprecated on January 1, 2027. Teams using those anomaly types should review dependent monitoring and workflows before the deadline.",
-          "product": "Microsoft Sentinel",
+          "title": "Several Sentinel anomaly types face a January 1, 2027 deprecation",
+          "detail": "The Microsoft Sentinel machine-learning anomaly reference now states that several anomaly types will be deprecated on January 1, 2027. Administrators using them should review dependent monitoring and workflows before the deadline.",
+          "product": "Sentinel",
           "sourceId": "doc-2026-12-03-anomalies-detected-by-the-microsoft-sentinel-machine-learning-engine-microsoft-learn-10"
         },
         {
-          "title": "Defender for Cloud Apps will enable SSPM by default",
-          "detail": "SaaS Security Posture Management recommendations will be enabled by default for supported app connectors beginning in mid-December 2026, including automatic rollout for existing connectors. Recommendations will appear in Microsoft Secure Score and Security Exposure Management.",
-          "product": "Microsoft Defender for Cloud Apps",
-          "sourceId": "MC1578588"
+          "title": "Linux desktop support and tamper-protection audit mode are listed as generally available",
+          "detail": "December Defender for Endpoint release guidance lists Linux desktop support and Linux tamper protection in audit mode as generally available. All Linux distributions supported on servers are also supported on desktops, and audit mode detects and alerts on unauthorized Defender modifications, including changes made by root users.",
+          "product": "Endpoint",
+          "sourceId": "doc-2026-12-04-whats-new-in-microsoft-defender-endpoint-02"
         },
         {
-          "title": "Defender for Office 365 Plan 2 adds Move to Quarantine",
-          "detail": "The new remediation action lets administrators move suspicious messages from user mailboxes into Defender quarantine for investigation and management. Worldwide rollout is planned from January through March 2027, with no enablement action required.",
-          "product": "Microsoft Defender for Office 365",
-          "sourceId": "MC1523084"
+          "title": "SSPM recommendations become default for supported Cloud Apps connectors",
+          "detail": "Starting in mid-December 2026, Defender for Cloud Apps will enable SaaS Security Posture Management recommendations by default for supported app connectors, including existing connectors. The recommendations will appear in Microsoft Secure Score and Security Exposure Management, with no administrator action required.",
+          "product": "Defender for Cloud Apps",
+          "sourceId": "MC1578588"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-05T10:40:22.931Z",
+      "generatedAt": "2026-12-09T14:49:09.638Z",
       "usage": {
-        "inputTokens": 5825,
-        "outputTokens": 2724,
-        "costUsd": 0.004434
+        "inputTokens": 6349,
+        "outputTokens": 1691,
+        "costUsd": 0.003299
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-05T10:40:22.931Z",
+  "generatedAt": "2026-12-09T14:49:09.638Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
   },
   "usageByDay": {
-    "2026-10-31": {
-      "inputTokens": 38049,
-      "outputTokens": 24751,
-      "requests": 6,
-      "costUsd": 0.037311
-    },
-    "2026-11-01": {
-      "inputTokens": 22063,
-      "outputTokens": 10718,
-      "requests": 6,
-      "costUsd": 0.017274
-    },
-    "2026-11-02": {
-      "inputTokens": 8086,
-      "outputTokens": 9311,
-      "requests": 6,
-      "costUsd": 0.01279
-    },
-    "2026-11-03": {
-      "inputTokens": 12440,
-      "outputTokens": 21986,
-      "requests": 6,
-      "costUsd": 0.028871
-    },
     "2026-11-04": {
       "inputTokens": 19374,
       "outputTokens": 23825,
@@ -12232,18 +12276,24 @@
       "outputTokens": 21257,
       "requests": 4,
       "costUsd": 0.029252
+    },
+    "2026-12-09": {
+      "inputTokens": 8730,
+      "outputTokens": 4422,
+      "requests": 3,
+      "costUsd": 0.007052
     }
   },
   "lastRun": {
-    "inputTokens": 18717,
-    "outputTokens": 21257,
-    "requests": 4,
-    "costUsd": 0.029252
+    "inputTokens": 8730,
+    "outputTokens": 4422,
+    "requests": 3,
+    "costUsd": 0.007052
   },
   "totalUsage": {
-    "inputTokens": 2055048,
-    "outputTokens": 1993434,
-    "requests": 425,
-    "costUsd": 2.803125
+    "inputTokens": 2063778,
+    "outputTokens": 1997856,
+    "requests": 428,
+    "costUsd": 2.810177
   }
 }
