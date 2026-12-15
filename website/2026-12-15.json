@@ -70045,19 +70045,71 @@
         "generatedBy": "openai",
         "model": "gpt-5.6-luna"
       }
+    },
+    {
+      "filename": "defender-endpoint/api/get-all-vulnerabilities-by-machines.md",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 1,
+      "changes": 6,
+      "patch": "diff --git a/defender-endpoint/api/get-all-vulnerabilities-by-machines.md b/defender-endpoint/api/get-all-vulnerabilities-by-machines.md\nindex ade4b88..cbcd528 100644\n--- a/defender-endpoint/api/get-all-vulnerabilities-by-machines.md\n+++ b/defender-endpoint/api/get-all-vulnerabilities-by-machines.md\n@@ -7,7 +7,7 @@ locale: en-us\n uhfHeaderId: MSDocsHeader-MicrosoftDefender\n page_type: conceptual\n author: noa-cafri-microsoft\n-ms.author: noacafri\n+ms.author: nagarmoshe\n breadcrumb_path: /defender-endpoint/breadcrumb/toc.json\n feedback_system: Standard\n permissioned-type: public\n@@ -60,6 +60,10 @@ This API can be used for [Power BI integration](api-power-bi).\n \r\n     See examples at [OData queries with Microsoft Defender for Endpoint](exposed-apis-odata-samples).\r\n \r\n+## Limitations\r\n+\r\n+If the result set is too large, this API can return **413 Request Entity Too Large**. Use the software vulnerabilities assessment export APIs to retrieve the data instead. For more information, see [Export software vulnerabilities assessment per device](get-assessment-software-vulnerabilities).\r\n+\r\n ## Permissions\r\n \r\n One of the following permissions is required to call this API. To learn more, including how to choose permissions, see [Use Microsoft Defender for Endpoint APIs](apis-intro) for details.\r\n",
+      "baseCommitSha": "80345156b76afac9b68f06e4cda0216cb19b4c05",
+      "commitSha": "9f076304676a4af5032a344f84507c149c947842",
+      "commitMessage": "Mirror Learn: 2 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-15 19:38:00 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-endpoint/api/get-all-vulnerabilities-by-machines.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-all-vulnerabilities-by-machines",
+      "eventId": "defender-docs:9f076304676a4af5032a344f84507c149c947842:modified:defender-endpoint/api/get-all-vulnerabilities-by-machines.md",
+      "firstSeenAt": "2026-12-15T20:21:10.273Z",
+      "englishSummary": {
+        "category": "Feature update",
+        "headline": "Vulnerability API documents a large-result limitation",
+        "summary": "The API may return HTTP 413 when the result set is too large. The documentation now points to software vulnerabilities assessment export APIs as an alternative.",
+        "adminImpact": "Administrators retrieving large vulnerability datasets should use the export APIs if this error occurs.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-endpoint/api/get-discovered-vulnerabilities.md",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 1,
+      "changes": 4,
+      "patch": "diff --git a/defender-endpoint/api/get-discovered-vulnerabilities.md b/defender-endpoint/api/get-discovered-vulnerabilities.md\nindex 6741587..2cbedf5 100644\n--- a/defender-endpoint/api/get-discovered-vulnerabilities.md\n+++ b/defender-endpoint/api/get-discovered-vulnerabilities.md\n@@ -7,7 +7,7 @@ locale: en-us\n uhfHeaderId: MSDocsHeader-MicrosoftDefender\n page_type: conceptual\n author: noa-cafri-microsoft\n-ms.author: noacafri\n+ms.author: nagarmoshe\n breadcrumb_path: /defender-endpoint/breadcrumb/toc.json\n feedback_system: Standard\n permissioned-type: public\n@@ -47,6 +47,8 @@ Retrieves a collection of discovered vulnerabilities related to a given device I\n \r\n Rate limitations for this API are 50 calls per minute and 1500 calls per hour.\r\n \r\n+If the result set is too large, this API can return **413 Request Entity Too Large**. Use the software vulnerabilities assessment export APIs to retrieve the data instead. For more information, see [Export software vulnerabilities assessment per device](get-assessment-software-vulnerabilities).\r\n+\r\n ## Permissions\r\n \r\n One of the following permissions is required to call this API. To learn more, including how to choose permissions, see [Use Microsoft Defender for Endpoint APIs](apis-intro)\r\n",
+      "baseCommitSha": "80345156b76afac9b68f06e4cda0216cb19b4c05",
+      "commitSha": "9f076304676a4af5032a344f84507c149c947842",
+      "commitMessage": "Mirror Learn: 2 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-15 19:38:00 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-endpoint/api/get-discovered-vulnerabilities.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-discovered-vulnerabilities",
+      "eventId": "defender-docs:9f076304676a4af5032a344f84507c149c947842:modified:defender-endpoint/api/get-discovered-vulnerabilities.md",
+      "firstSeenAt": "2026-12-15T20:21:10.280Z",
+      "englishSummary": {
+        "category": "Feature update",
+        "headline": "Large vulnerability results may return HTTP 413",
+        "summary": "The API documentation now notes that oversized result sets can return 413 Request Entity Too Large and directs users to the software vulnerabilities assessment export APIs instead.",
+        "adminImpact": "Update retrieval workflows for large result sets to use the export APIs.",
+        "actionRequired": true,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
     }
   ],
   "deletedFiles": [],
   "messageCenterItems": [],
   "summary": {
-    "totalCommits": 2,
-    "totalFiles": 2694,
+    "totalCommits": 3,
+    "totalFiles": 2696,
     "authors": [
       "github-actions[bot]"
     ]
   },
   "englishSummary": {
-    "overview": "Today's report includes 3 new, 2691 updated, and 0 removed Microsoft Defender documentation files across 10 documentation areas.",
+    "overview": "Today's report includes 3 new, 2693 updated, and 0 removed Microsoft Defender documentation files across 10 documentation areas.",
     "groups": [
       {
         "category": "Doc update",
@@ -71985,7 +72037,9 @@
           "defender-endpoint/whats-new-in-microsoft-defender-endpoint.md",
           "defender-endpoint/whats-new-mde-archive.md",
           "defender-endpoint/why-use-microsoft-defender-antivirus.md",
-          "defender-endpoint/zero-trust-with-microsoft-defender-endpoint.md"
+          "defender-endpoint/zero-trust-with-microsoft-defender-endpoint.md",
+          "defender-endpoint/api/get-all-vulnerabilities-by-machines.md",
+          "defender-endpoint/api/get-discovered-vulnerabilities.md"
         ]
       },
       {
