@@ -1,0 +1,182 @@
+{
+  "newFiles": [
+    {
+      "filename": "defender-endpoint/health-dashboard.md",
+      "status": "added",
+      "additions": 251,
+      "deletions": 0,
+      "changes": 251,
+      "patch": "diff --git a/defender-endpoint/health-dashboard.md b/defender-endpoint/health-dashboard.md\nnew file mode 100644\nindex 0000000..800c3c4\n--- /dev/null\n+++ b/defender-endpoint/health-dashboard.md\n@@ -0,0 +1,251 @@\n+---\n+title: Microsoft Defender for Endpoint health dashboard (preview) - Microsoft Defender for Endpoint | Microsoft Learn\n+description: Understand device health states, communication, antivirus health, and update status in the new Microsoft Defender for Endpoint health dashboard.\n+canonicalUrl: https://learn.microsoft.com/en-us/defender-endpoint/health-dashboard\n+platformId: 2bc875ff-bc9b-4f90-bd3c-5047c056484d\n+locale: en-us\n+uhfHeaderId: MSDocsHeader-MicrosoftDefender\n+page_type: conceptual\n+author: ellen-y-yan\n+ms.author: ellenyan\n+breadcrumb_path: /defender-endpoint/breadcrumb/toc.json\n+feedback_system: Standard\n+permissioned-type: public\n+feedback_product_url: https://techcommunity.microsoft.com/t5/security-compliance-and-identity/ct-p/MicrosoftSecurityandCompliance\n+ms.service: defender-endpoint\n+ms.subservice: ngp\n+ms.topic: concept-article\n+ms.date: 2026-12-15T00:00:00Z\n+ms.localizationpriority: medium\n+ms.collection:\n+- m365-security\n+- tier2\n+- mde-ngp\n+ms.custom: msecd-doc-authoring-1030\n+ai-usage: ai-generated\n+document_id: 23df250c-a0b6-5b0a-48d5-87d8cb82902e\n+document_version_independent_id: 23df250c-a0b6-5b0a-48d5-87d8cb82902e\n+original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-endpoint/health-dashboard.md\n+site_name: Docs\n+depot_name: Learn.defender-endpoint\n+schema: Conceptual\n+toc_rel: toc.json\n+feedback_help_link_type: ''\n+feedback_help_link_url: ''\n+asset_id: health-dashboard\n+moniker_range_name: ''\n+source_path: defender-endpoint/health-dashboard.md\n+github_feedback_content_git_url: https://github.com/MicrosoftDocs/defender-docs/blob/public/defender-endpoint/health-dashboard.md\n+---\n+\n+# Microsoft Defender for Endpoint health dashboard (preview) - Microsoft Defender for Endpoint\n+\n+The health dashboard in the Microsoft Defender portal shows the health of devices in your organization. Use it to check whether Microsoft Defender for Endpoint is onboarded, communicating, up to date, and running.\r\n+\r\n+The updated experience lets you:\r\n+\r\n+- Review unified data from endpoint detection and response (EDR) and Microsoft Defender Antivirus components.\r\n+- Assess overall health, component status, and 30-day trends in one dashboard.\r\n+- Investigate devices that need attention, review remediation recommendations, and export device lists.\r\n+\r\n+Access requires a supported plan and the Security Reader role.\r\n+\r\n+[![Screenshot of the Endpoint Security overview with the Health at a glance card and scope filter.](media/health-dashboard/overview.png)](media/health-dashboard/overview.png)\r\n+\r\n+## Prerequisites\r\n+\r\n+To open the health dashboard, you need:\r\n+\r\n+- Microsoft Defender for Endpoint Plan 1 or Plan 2.\r\n+- The Security Reader role in the Microsoft Defender portal.\r\n+\r\n+### Devices included\r\n+\r\n+The health dashboard includes devices seen by the Defender for Endpoint service in the past 30 days. The **Overall health** card and the onboarding card in the **Inventory** section include onboarded devices and discovered devices that aren't onboarded. The rest of the dashboard includes only onboarded devices.\r\n+\r\n+For onboarded devices, the dashboard supports these operating systems:\r\n+\r\n+- Windows 10.\r\n+- Windows 11 (including Azure Virtual Desktop).\r\n+- Windows Server 2016 through Windows Server 2025.\r\n+- macOS.\r\n+- Linux.\r\n+\r\n+Mobile devices aren't included.\r\n+\r\n+Important\r\n+\r\n+The health dashboard is currently in public preview.\r\n+\r\n+## Dashboard layout and scope\r\n+\r\n+The dashboard opens with a summary of overall device health. Other cards report on individual aspects of endpoint health.\r\n+\r\n+In the Microsoft Defender portal, the dashboard is available under **Endpoints** &gt; **Health dashboard**. Use **Scope filter** to limit the view to specific device groups or operating systems.\r\n+\r\n+[![Screenshot of the scope filter with device group and operating system selections.](media/health-dashboard/scope-filter.png)](media/health-dashboard/scope-filter.png)\r\n+\r\n+| Card | What it reports |\r\n+| --- | --- |\r\n+| Overall health state | A single health state for each device, based on communication and component versions. |\r\n+| Inventory | Onboarding status of onboarded and discovered devices. |\r\n+| Communication | Whether devices are reaching the Defender for Endpoint service. |\r\n+| Antivirus service health | Microsoft Defender Antivirus mode and recent scan results. |\r\n+| Update status | Update status of security intelligence, the security engine, the security platform, and the client version (Windows only). |\r\n+\r\n+Cards show the current distribution of device states and trends for the last 30 days. Selecting a bar or pie-chart segment opens the device list for the selected state.\r\n+\r\n+Only the **Overall health** card has a **See definitions** control, which opens a flyout explaining its chart colors and health states.\r\n+\r\n+## Overall health state\r\n+\r\n+The overall health state summarizes a device's communication and component update status. The dashboard evaluates **Unknown**, **Degraded**, and **Healthy**, in that order, and assigns the first state whose conditions the device meets.\r\n+\r\n+| State | Meaning |\r\n+| --- | --- |\r\n+| Unknown | The device hasn't communicated in the last seven days, isn't onboarded, or hasn't reported enough data to determine a state. |\r\n+| Degraded | The device has impaired communication, or at least one component is out of date. |\r\n+| Healthy | The device is communicating normally. Its security intelligence, security engine, and security platform are up to date, as is its client version on Windows devices. |\r\n+\r\n+[![Screenshot of the Health at a glance card with the Overall Health chart and See definitions button.](media/health-dashboard/overall-health.png)](media/health-dashboard/overall-health.png)\r\n+\r\n+## Inventory\r\n+\r\n+The **Inventory** card shows the onboarding status of onboarded and discovered devices. To keep the trend chart readable, it groups some statuses.\r\n+\r\n+| Chart group | What it includes |\r\n+| --- | --- |\r\n+| Onboarded | Onboarded. |\r\n+| Pending action | Pending action. |\r\n+| Failed | Devices where deployment failed, for example because Defender components couldn't be installed or initialized. |\r\n+| Other discovered devices | Can be onboarded, Insufficient information, and Unsupported. |\r\n+\r\n+The device list shows each device's individual status, so a status in the list can differ from its group name in the chart.\r\n+\r\n+For help with deployment failures, see [Troubleshoot the Microsoft Defender deployment tool](defender-deployment-tool-windows#troubleshooting).\r\n+\r\n+[![Screenshot of the onboarding status trend with Onboarded, Pending action, Failed, and Other discovered devices groups.](media/health-dashboard/inventory.png)](media/health-dashboard/inventory.png)\r\n+\r\n+The operating systems and platforms chart shows the distribution of Windows devices, Windows servers, and Linux servers.\r\n+\r\n+[![Screenshot of the operating system and platform distribution for Windows devices, Windows servers, and Linux servers.](media/health-dashboard/operating-systems.png)](media/health-dashboard/operating-systems.png)\r\n+\r\n+## Communication\r\n+\r\n+The **Communication** card shows whether devices are reaching the Defender for Endpoint service.\r\n+\r\n+| Status | Meaning |\r\n+| --- | --- |\r\n+| Active | The device communicated with the service in the last seven days. |\r\n+| Impaired communication | The device is communicating, but at least one communication channel with the service is impaired. |\r\n+| Inactive | The device hasn't communicated with the service for more than seven days. |\r\n+\r\n+An inactive device might no longer be in use, have been reinstalled or renamed, have been offboarded, or have stopped sending signals. For troubleshooting guidance, see [Fix unhealthy sensors in Microsoft Defender for Endpoint](fix-unhealthy-sensors).\r\n+\r\n+[![Screenshot of current communication status and communication trends for the last 30 days.](media/health-dashboard/communication.png)](media/health-dashboard/communication.png)\r\n+\r\n+## Antivirus service health\r\n+\r\n+The **Antivirus service health** card reports Microsoft Defender Antivirus mode and recent quick and full scan results.\r\n+\r\n+### Antivirus mode\r\n+\r\n+Devices that haven't communicated within the last seven days remain in the antivirus mode chart under **Others**, with their mode shown as **Unknown**.\r\n+\r\n+| Mode | Meaning |\r\n+| --- | --- |\r\n+| Active | Microsoft Defender Antivirus is the primary antivirus app. It scans files, remediates threats, and reports detected threats in your organization's security reports and the Windows Security app. |\r\n+| Passive | Microsoft Defender Antivirus isn't the primary antivirus app on the device. |\r\n+| Disabled | When disabled, it doesn't scan files or remediate threats. Microsoft doesn't recommend disabling or uninstalling Microsoft Defender Antivirus. |\r\n+| Others | Devices with an **Unknown** mode, including those that haven't checked in within seven days. This group also includes devices in [endpoint detection and response in block mode](edr-in-block-mode). |\r\n+\r\n+### Scan results\r\n+\r\n+Quick scans and full scans are reported separately. Each scan has an outcome: **Completed**, **Cancelled**, or **Failed**.\r\n+\r\n+Scan charts exclude devices with no scan data. The scan device list excludes devices with no recorded scan end time.\r\n+\r\n+[![Screenshot of antivirus mode distribution and separate quick scan and full scan outcomes.](media/health-dashboard/protection-mode-scan-results.png)](media/health-dashboard/protection-mode-scan-results.png)\r\n+\r\n+## Update status\r\n+\r\n+The **Update status** section evaluates security intelligence, the security engine, the security platform, and the client version independently. Each component has one of three states: **Up to date**, **Out of date**, or **Unknown**.\r\n+\r\n+The seven-day window in the following tables includes timestamps exactly seven days old.\r\n+\r\n+Important\r\n+\r\n+On Windows devices, viewing update status in the health dashboard requires client (`MsSense.exe`) version `10.8210.*` or later. For general requirements, see Prerequisites.\r\n+\r\n+On older Windows editions, the Microsoft Defender for Endpoint sensor (`MsSense.exe`) version is **tied to the OS build and can't be upgraded independently**.\r\n+\r\n+**Windows 10 2016 LTSB (1607)** uses `MsSense.exe` version `10.1407.*`. To meet the client version requirement, upgrade Windows to a newer supported build.\r\n+\r\n+If the client requirement isn't met, antivirus **engine** or **platform** fields might appear as **Unknown** in the health dashboard. This is expected behavior.\r\n+\r\n+Windows Server 2016 devices must be onboarded using the modern unified solution package. For more information, see [New functionality in the modern unified solution for Windows Server 2012 R2 and 2016](onboard-server#functionality-in-the-modern-unified-solution-for-windows-server-2016-and-windows-server-2012-r2).\r\n+\r\n+[![Screenshot of Update status for security intelligence, security engine, security platform, and client version for Windows.](media/health-dashboard/update-status.png)](media/health-dashboard/update-status.png)\r\n+\r\n+### Security intelligence\r\n+\r\n+Security intelligence update status depends on **Last seen** and **Security intelligence publish time**, Microsoft's release date for the security intelligence version on the device.\r\n+\r\n+**Last seen** is the last time the device was seen by the Defender for Endpoint service. If a device was last seen more than seven days ago, its update status is **Unknown**, regardless of the installed version.\r\n+\r\n+| Last seen | Security intelligence publish time | Update status |\r\n+| --- | --- | --- |\r\n+| &gt; 7 days ago | &gt; 7 days ago | Unknown |\r\n+| &lt;= 7 days ago | &gt; 7 days ago | Out of date |\r\n+| &gt; 7 days ago | &lt;= 7 days ago | Unknown |\r\n+| &lt;= 7 days ago | &lt;= 7 days ago | Up to date |\r\n+\r\n+### Security engine\r\n+\r\n+Security engine update status compares the installed engine version with the most recent monthly release. Engine updates are typically released through Windows Update, with a three-day grace period from the release date.\r\n+\r\n+| Last seen | Security engine version | Update status |\r\n+| --- | --- | --- |\r\n+| &lt;= 7 days ago | At or above the most recent monthly release. | Up to date |\r\n+| &lt;= 7 days ago | Below the most recent monthly release. | Out of date |\r\n+| &gt; 7 days ago | Any version. | Unknown |\r\n+\r\n+### Security platform\r\n+\r\n+Security platform update status compares the installed platform version with the most recent monthly release. Platform updates are typically released through Windows Update, with a three-day grace period from the release date.\r\n+\r\n+| Last seen | Security platform version | Update status |\r\n+| --- | --- | --- |\r\n+| &lt;= 7 days ago | At or above the most recent monthly release. | Up to date |\r\n+| &lt;= 7 days ago | Below the most recent monthly release. | Out of date |\r\n+| &gt; 7 days ago | Any version. | Unknown |\r\n+\r\n+For current release versions, see [Monthly platform and engine versions](microsoft-defender-endpoint-releases#microsoft-defender-antivirus-releases).\r\n+\r\n+### Client version\r\n+\r\n+Client version update status is available for Windows devices only. It indicates whether the Defender for Endpoint client on each device is current.\r\n+\r\n+| Last seen | Client version | Update status |\r\n+| --- | --- | --- |\r\n+| &lt;= 7 days ago | Most recently released version. | Up to date |\r\n+| &lt;= 7 days ago | Not the most recent version. | Out of date |\r\n+| &gt; 7 days ago | Any version. | Unknown |\r\n+\r\n+For devices seen by the service in the past seven days, the device list shows the device name, client version, update status, and **Last seen**.\r\n+\r\n+## Device details and remediation\r\n+\r\n+Select a bar or pie-chart segment to open the device list for that state directly.\r\n+\r\n+Select **View more details** to open state explanations and recommendations. That view also includes a button to open the device list. For unhealthy states, the recommendations include remediation steps and links to related documentation.\r\n+\r\n+[![Screenshot of security engine definitions and guidance for Out of date and Unknown states.](media/health-dashboard/engine-definitions.png)](media/health-dashboard/engine-definitions.png)\r\n+\r\n+The device list provides the data behind the selected state. Use **Export** to work with the data outside the portal.\r\n+\r\n+[![Screenshot of the security engine device list with version, update status, Last seen, and Export.](media/health-dashboard/engine-device-details.png)](media/health-dashboard/engine-device-details.png)\r\n+\r\n+## Device counts and trends\r\n+\r\n+The health dashboard includes devices seen by the Defender for Endpoint service in the past 30 days. Counts are expected to differ from device inventory, which retains records for 180 days.\n\\ No newline at end of file\n",
+      "baseCommitSha": "9f076304676a4af5032a344f84507c149c947842",
+      "commitSha": "6486318b9cecacef5a75b916e87bb0c4ba5c9dcb",
+      "commitMessage": "Mirror Learn: 4 changed, 1 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-16 01:37:38 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-endpoint/health-dashboard.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-endpoint/health-dashboard",
+      "eventId": "defender-docs:6486318b9cecacef5a75b916e87bb0c4ba5c9dcb:added:defender-endpoint/health-dashboard.md",
+      "firstSeenAt": "2026-12-16T02:19:28.060Z",
+      "englishSummary": {
+        "category": "Public preview",
+        "headline": "Microsoft Defender for Endpoint health dashboard documented",
+        "summary": "The new dashboard provides device health, communication, antivirus, onboarding, and update-status information, including 30-day trends, scope filters, remediation recommendations, and device-list exports. Access requires Defender for Endpoint Plan 1 or 2 and the Security Reader role.",
+        "adminImpact": "Administrators can use the dashboard to identify devices needing attention and review health across supported Windows, macOS, and Linux devices.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    }
+  ],
+  "modifiedFiles": [
+    {
+      "filename": "defender-endpoint/device-health-reports.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "patch": "diff --git a/defender-endpoint/device-health-reports.md b/defender-endpoint/device-health-reports.md\nindex 75eae03..67cc62d 100644\n--- a/defender-endpoint/device-health-reports.md\n+++ b/defender-endpoint/device-health-reports.md\n@@ -44,6 +44,8 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/defender-docs/\n \r\n The Device Health report provides information about the devices in your organization. The Device Health report includes trending information showing the sensor health state, antivirus status, OS platforms, Windows 10 versions, and Microsoft Defender Antivirus update versions.\r\n \r\n+For the new Device health experience, see [Health dashboard overview (preview)](health-dashboard).\r\n+\r\n Important\r\n \r\n For Windows Server 2012 R2 and Windows Server 2016 to appear in device health reports, these devices must be onboarded using the modern unified solution package. For more information, see [New functionality in the modern unified solution for Windows Server 2012 R2 and 2016](onboard-server#functionality-in-the-modern-unified-solution-for-windows-server-2016-and-windows-server-2012-r2).\r\n",
+      "baseCommitSha": "9f076304676a4af5032a344f84507c149c947842",
+      "commitSha": "6486318b9cecacef5a75b916e87bb0c4ba5c9dcb",
+      "commitMessage": "Mirror Learn: 4 changed, 1 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-16 01:37:38 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-endpoint/device-health-reports.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-endpoint/device-health-reports",
+      "eventId": "defender-docs:6486318b9cecacef5a75b916e87bb0c4ba5c9dcb:modified:defender-endpoint/device-health-reports.md",
+      "firstSeenAt": "2026-12-16T02:19:28.056Z",
+      "englishSummary": {
+        "category": "New feature",
+        "headline": "Documentation adds guidance for the new Device health experience",
+        "summary": "The page now links to the Health dashboard overview (preview) for the new Device health experience.",
+        "adminImpact": "Administrators can follow the link to learn about the new experience; no required action is stated.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-endpoint/microsoft-defender-endpoint-releases.md",
+      "status": "modified",
+      "additions": 31,
+      "deletions": 0,
+      "changes": 31,
+      "patch": "diff --git a/defender-endpoint/microsoft-defender-endpoint-releases.md b/defender-endpoint/microsoft-defender-endpoint-releases.md\nindex 58bb2c6..ad66a8d 100644\n--- a/defender-endpoint/microsoft-defender-endpoint-releases.md\n+++ b/defender-endpoint/microsoft-defender-endpoint-releases.md\n@@ -49,6 +49,7 @@ This table includes supported releases for all supported platforms in the past s\n \r\n | OS | Build | Month released | Details | Learn more |\r\n | --- | --- | --- | --- | --- |\r\n+| Windows Antivirus | Platform 4.18.26110.10 / Engine 1.1.26110.10 | November 2026 | - Platform: 4.18.26110.10- Engine: 1.1.26110.10- Security intelligence: 1.467.1.0 | Release details and updates |\r\n | Android | 1.0.9603.0104 | Dec 2026 | - Build: 1.0.9603.0104- Release: Dec 9, 2026 | Release details and updates |\r\n | macOS | 101.26102.0009 | December 2026 | - Release version: 20.126102.9.0- Engine version: 1.1.26100.9000- Signature version: 1.463.291.0 | Release details and updates |\r\n | Linux | 101.26102.0001 | December 2026 | - Release version: 30.126102.0001.0- Engine version: 1.1.26100.2000- Signature version: 1.461.37.0 | Release details and updates |\r\n@@ -1717,6 +1718,36 @@ For the latest UX improvements, see [iOS UX improvements](ios-new-ux).\n \r\n For more information about Microsoft Defender Antivirus updates, see [Microsoft Defender Antivirus security intelligence product updates and support](microsoft-defender-antivirus-updates).\r\n \r\n+### Windows Antivirus | November 2026 | Platform 4.18.26110.10 | Engine 1.1.26110.10\r\n+\r\n+#### Release details\r\n+\r\n+| Component | Version | Date |\r\n+| --- | --- | --- |\r\n+| Platform | 4.18.26110.10 | December 14, 2026 |\r\n+| Engine | 1.1.26110.10 | December 14, 2026 |\r\n+| Security intelligence^1^ | 1.467.1.0 | December 14, 2026 |\r\n+| Support phase | Security and Critical Updates | - |\r\n+\r\n+^1^The security intelligence version listed here is relevant to the listed engine release. Newer versions of security intelligence are released regularly. For more information, see [Security intelligence updates for Microsoft Defender Antivirus and other Microsoft anti-malware](https://www.microsoft.com/wdsi/defenderupdates).\r\n+\r\n+#### Enhancements and features\r\n+\r\n+- Corrected catch-up scan logic when full catch-up scans are disabled but quick catch-up scans remain enabled.\r\n+- Fixed valid certificate allow indicator failures after certificate-authority renewal.\r\n+- Added an administrator-configurable approval requirement for unblocking attack surface reduction warnings.\r\n+- Added a config (`AttackSurfaceReductionRequireAdminToUnblock`) so that standard users can unblock Attack Surface Reduction warn detections. The default remains administrator privilege.\r\n+- Addressed excessive synchronous AMSI cloud queries amplified by engine network-resource plugin.\r\n+- Fixed antivirus exclusions disappearing temporarily after security intelligence updates on managed devices.\r\n+- Reduced incorrect blocking when controlled folder access evaluates applications during early startup.\r\n+- Fixed Troubleshooting Mode daily limits failing to reset after the system clock moved backward.\r\n+- Improved Device Control policy retention and recovery during Group Policy refreshes.\r\n+- Fixed oversized network notifications causing repeated processing retries.\r\n+- Corrected ASR Warn-mode unblock failures after over-the-shoulder UAC elevation using administrator credentials.\r\n+- Fixed missing AI protection action details in the portal that prevented the ability to distinguish audit from block.\r\n+- Fixed Defender Antivirus configuration-service fallback connecting outside the organization’s configured geography.\r\n+- Device Control now enforces [documented XML policy](device-control-configure#define-device-control-groups-in-group-policy) root elements (`PolicyGroups` and `PolicyRules`); customers using incorrectly formatted policies should update their configurations.\r\n+\r\n ### Windows Antivirus | October 2026 | Platform 4.18.26100.4 | Engine 1.1.26100.4\r\n \r\n #### Release details\r\n",
+      "baseCommitSha": "9f076304676a4af5032a344f84507c149c947842",
+      "commitSha": "6486318b9cecacef5a75b916e87bb0c4ba5c9dcb",
+      "commitMessage": "Mirror Learn: 4 changed, 1 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-16 01:37:38 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-endpoint/microsoft-defender-endpoint-releases.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint-releases",
+      "eventId": "defender-docs:6486318b9cecacef5a75b916e87bb0c4ba5c9dcb:modified:defender-endpoint/microsoft-defender-endpoint-releases.md",
+      "firstSeenAt": "2026-12-16T02:19:28.353Z",
+      "englishSummary": {
+        "category": "Feature update",
+        "headline": "Windows Antivirus release notes add ASR and Device Control changes",
+        "summary": "The documentation adds the November 2026 Windows Antivirus release details, including a new `AttackSurfaceReductionRequireAdminToUnblock` setting and stricter Device Control XML root-element enforcement. It also lists fixes for catch-up scans, certificate allow indicators, exclusions, Controlled Folder Access, Troubleshooting Mode, and other Defender components.",
+        "adminImpact": "Review the new ASR unblocking setting and update any Device Control policies that do not use the required `PolicyGroups` and `PolicyRules` root elements.",
+        "actionRequired": true,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-office-365/attack-simulation-training-payloads.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "patch": "diff --git a/defender-office-365/attack-simulation-training-payloads.md b/defender-office-365/attack-simulation-training-payloads.md\nindex 3cfb542..cee24d8 100644\n--- a/defender-office-365/attack-simulation-training-payloads.md\n+++ b/defender-office-365/attack-simulation-training-payloads.md\n@@ -50,7 +50,7 @@ To see the available payloads, open the Microsoft Defender portal at https://sec\n \r\n **Payloads** in the **Content library** tab has three tabs:\r\n \r\n-- **Global payloads**: Contains the built-in, unmodifiable payloads. These payloads are based on real-world attacks that were observed in the Microsoft data centers.\r\n+- **Global payloads**: Contains the built-in, unmodifiable payloads. These payloads are based on real-world attacks that were observed in the Microsoft data centers. They are reviewed and updated based on feedback and evolving trends. Payloads might be added, revised, or retired as part of these updates.\r\n - **Tenant payloads**: Contains the custom payloads that you created.\r\n - **MDO recommendations**: Payloads that are recommended by Defender for Office 365 as having considerable impact when used by attackers. The recommendations are based on identified campaigns and a high predicted compromise rate. This list is refreshed monthly. If there's no recent campaign activity in your organization (less than 60 days), the **MDO recommendations** tab might be empty.\r\n \r\n",
+      "baseCommitSha": "9f076304676a4af5032a344f84507c149c947842",
+      "commitSha": "6486318b9cecacef5a75b916e87bb0c4ba5c9dcb",
+      "commitMessage": "Mirror Learn: 4 changed, 1 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-16 01:37:38 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-office-365/attack-simulation-training-payloads.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-office-365/attack-simulation-training-payloads",
+      "eventId": "defender-docs:6486318b9cecacef5a75b916e87bb0c4ba5c9dcb:modified:defender-office-365/attack-simulation-training-payloads.md",
+      "firstSeenAt": "2026-12-16T02:19:28.363Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Global attack simulation payloads may evolve",
+        "summary": "The documentation now states that built-in, unmodifiable Global payloads are reviewed and updated based on feedback and evolving trends. Payloads may be added, revised, or retired.",
+        "adminImpact": "The available Global payload set may change over time, so administrators should account for updates when managing attack simulations.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-office-365/attack-simulation-training-training-modules.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 17,
+      "changes": 18,
+      "patch": "diff --git a/defender-office-365/attack-simulation-training-training-modules.md b/defender-office-365/attack-simulation-training-training-modules.md\nindex 6fc8d6c..a5bdee8 100644\n--- a/defender-office-365/attack-simulation-training-training-modules.md\n+++ b/defender-office-365/attack-simulation-training-training-modules.md\n@@ -48,23 +48,7 @@ To see the available Training modules, open the Microsoft Defender portal at htt\n \r\n Note\r\n \r\n-- The following training modules for QR codes are available:\r\n-\r\n-    - Malicious digital QR codes\r\n-    - Malicious printed QR codes\r\n-- The following modules will be retired from the training catalog. Avoid assigning the following trainings in new training campaigns:\r\n-\r\n-    - Security Essentials for IT Administrators 01: Introduction and Overview\r\n-    - Security Essentials for IT Administrators 02: Core Principles of Cyber Security\r\n-    - Security Essentials for IT Administrators 03: Security Program Management\r\n-    - Security Essentials for IT Administrators 04: Security Maintenance and Hygiene\r\n-    - Security Essentials for IT Administrators 05: Authentication and Authorization\r\n-    - Security Essentials for IT Administrators 06: Data Protection\r\n-    - Security Essentials for IT Administrators 07: Sample Attacks\r\n-    - Security Essentials for IT Administrators 08: Attack Scenario\r\n-    - Security Essentials for IT Administrators 10: Securing Cloud Computing Environments\r\n-    - Security Essentials for IT Administrators 11: Securing Web Servers\r\n-    - Security Essentials for IT Administrators 12: Attack Case Study, Supply Chain Attacks\r\n+Training content is reviewed and updated based on feedback and evolving cybersecurity threats and trends. Available training modules might be added, revised, or retired as part of these updates.\r\n \r\n The **Training modules** page shows the following information for each module. You can sort the modules by clicking on an available column header. Select ![](media/defender-portal-icon-customize.png)**Customize columns** to change the columns that are shown. By default, all available columns are selected.\r\n \r\n",
+      "baseCommitSha": "9f076304676a4af5032a344f84507c149c947842",
+      "commitSha": "6486318b9cecacef5a75b916e87bb0c4ba5c9dcb",
+      "commitMessage": "Mirror Learn: 4 changed, 1 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-16 01:37:38 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-office-365/attack-simulation-training-training-modules.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-office-365/attack-simulation-training-training-modules",
+      "eventId": "defender-docs:6486318b9cecacef5a75b916e87bb0c4ba5c9dcb:modified:defender-office-365/attack-simulation-training-training-modules.md",
+      "firstSeenAt": "2026-12-16T02:19:28.370Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Training module lists replaced with general catalog guidance",
+        "summary": "The page no longer lists the two QR-code training modules or the specific Security Essentials modules previously identified for retirement. It now states that training content may be added, revised, or retired.",
+        "adminImpact": "Review the current training catalog when planning or updating campaigns, since the page no longer provides those specific module names or retirement guidance.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    }
+  ],
+  "deletedFiles": [],
+  "messageCenterItems": [],
+  "summary": {
+    "totalCommits": 1,
+    "totalFiles": 5,
+    "authors": [
+      "github-actions[bot]"
+    ]
+  },
+  "englishSummary": {
+    "overview": "Today's report includes 1 new, 4 updated, and 0 removed Microsoft Defender documentation files across 2 documentation areas.",
+    "groups": [
+      {
+        "category": "Public preview",
+        "title": "Defender for Endpoint",
+        "summary": "The new dashboard provides device health, communication, antivirus, onboarding, and update-status information, including 30-day trends, scope filters, remediation recommendations, and device-list exports. Access requires Defender for Endpoint Plan 1 or 2 and the Security Reader role. The page now links to the Health dashboard overview (preview) for the new Device health experience. The documentation adds the November 2026 Windows Antivirus release details, including a new `AttackSurfaceReductionRequireAdminToUnblock` setting and stricter Device Control XML root-element enforcement. It also lists fixes for catch-up scans, certificate allow indicators, exclusions, Controlled Folder Access, Tro",
+        "sourceFiles": [
+          "defender-endpoint/health-dashboard.md",
+          "defender-endpoint/device-health-reports.md",
+          "defender-endpoint/microsoft-defender-endpoint-releases.md"
+        ]
+      },
+      {
+        "category": "Doc update",
+        "title": "Defender for Office 365",
+        "summary": "The documentation now states that built-in, unmodifiable Global payloads are reviewed and updated based on feedback and evolving trends. Payloads may be added, revised, or retired. The page no longer lists the two QR-code training modules or the specific Security Essentials modules previously identified for retirement. It now states that training content may be added, revised, or retired.",
+        "sourceFiles": [
+          "defender-office-365/attack-simulation-training-payloads.md",
+          "defender-office-365/attack-simulation-training-training-modules.md"
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "category": "Public preview",
+        "headline": "Defender for Endpoint",
+        "detail": "The new dashboard provides device health, communication, antivirus, onboarding, and update-status information, including 30-day trends, scope filters, remediation recommendations, and device-list exports. Access requires Defender for Endpoint Plan 1 or 2 and the Security Reader role. The page now links to the Health dashboard overview (preview) for the new Device health experience. The documentation adds the November 2026 Windows Antivirus release details, including a new `AttackSurfaceReductionRequireAdminToUnblock` setting and stricter Device Control XML root-element enforcement. It also lists fixes for catch-up scans, certificate allow indicators, exclusions, Controlled Folder Access, Tro"
+      },
+      {
+        "category": "Doc update",
+        "headline": "Defender for Office 365",
+        "detail": "The documentation now states that built-in, unmodifiable Global payloads are reviewed and updated based on feedback and evolving trends. Payloads may be added, revised, or retired. The page no longer lists the two QR-code training modules or the specific Security Essentials modules previously identified for retirement. It now states that training content may be added, revised, or retired."
+      }
+    ],
+    "generatedBy": "fallback"
+  }
+}
