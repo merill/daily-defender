@@ -9585,49 +9585,49 @@
       }
     },
     "2026-12-15": {
-      "headline": "Sentinel sets March 2027 Defender-portal deadline as machine-learning anomalies face deprecation",
-      "overview": "Two Sentinel deadlines are the clearest administrative signals: Microsoft Sentinel is documented as becoming available only in the Defender portal after March 31, 2027, while the listed machine-learning anomalies are slated for deprecation on January 1, 2027; UEBA anomalies are unaffected. Endpoint guidance also introduces Safe deployment process channels in place of existing monthly update channels. Most of the 2,696 records are metadata, title, or page-maintenance edits, with AI-agent risk guidance and Linux Memory Scan compatibility details providing the main capability-focused exceptions.",
-      "adminImpact": "Connect Sentinel workspaces and plan user communications before March 31, 2027. Inventory dependencies on the listed machine-learning anomalies before January 1, 2027, while treating UEBA separately. Review Endpoint update-channel policies for possible deprecation, verify Linux distribution and kernel compatibility for Memory Scan, and use the new AI-agent risk views as preview guidance without a stated mandatory action.",
+      "headline": "Cloud Apps DLP retirements and Sentinel deadlines reshape Defender admin planning",
+      "overview": "Defender for Cloud Apps now publishes two DLP file-policy retirement dates: January 6, 2027, for SharePoint and OneDrive, and April 30, 2027, for non-Microsoft workloads, with migration to Microsoft Purview directed to preserve file-based protection. Sentinel guidance says the service will be available only in the Defender portal after March 31, 2027, while listed Sentinel machine-learning anomalies are scheduled for deprecation on January 1, 2027. Endpoint also gains guidance for Safe deployment process update channels, and Defender XDR expands its AI-agent risk views. Many remaining updates are metadata, link, screenshot, and formatting maintenance.",
+      "adminImpact": "Inventory affected Defender for Cloud Apps DLP file policies and plan Microsoft Purview migration by workload deadline. Connect Sentinel workspaces to the Defender portal and assess dependencies on the listed machine-learning anomalies; UEBA anomalies are unaffected. Review existing Group Policy, Intune, and Security settings management update-channel assignments as SDP channels are introduced. Defender XDR's AI-agent risk views can support prioritization, while dynamic agent risk remains in preview.",
       "keyChanges": [
         {
-          "title": "Sentinel access becomes Defender-portal-only after March 31, 2027",
-          "detail": "Updated Sentinel guidance says Microsoft Sentinel will only be available in the Defender portal after March 31, 2027. Redirection does not change data, workspaces, billing, or costs, and users can temporarily opt out for two weeks at a time. Connect workspaces and plan the transition so users retain access to Sentinel pages.",
+          "title": "Defender for Cloud Apps file-policy retirement dates are now explicit",
+          "detail": "The guidance states that DLP file policies retire on January 6, 2027, for SharePoint and OneDrive, and on April 30, 2027, for non-Microsoft workloads. It directs administrators to migrate policies to Microsoft Purview to maintain file-based data protection.",
+          "product": "Cloud Apps",
+          "sourceId": "doc-2026-12-15-file-policies-in-microsoft-defender-for-cloud-apps-microsoft-defender-for-cloud-apps-microsoft-l-31"
+        },
+        {
+          "title": "Sentinel portal transition has a March 31, 2027 cutoff",
+          "detail": "Microsoft Sentinel will only be available in the Defender portal after March 31, 2027. Redirection does not change data, workspaces, billing, or costs; administrators can temporarily opt out for two weeks per user and should connect workspaces to the Defender portal for continued access.",
           "product": "Sentinel",
-          "sourceId": "doc-2026-12-15-microsoft-sentinel-in-the-microsoft-defender-portal-microsoft-learn-2511"
+          "sourceId": "doc-2026-12-15-microsoft-sentinel-in-the-microsoft-defender-portal-microsoft-learn-133"
         },
         {
-          "title": "Safe deployment process channels replace existing Defender update channels",
-          "detail": "Endpoint guidance now documents validation, release, delayed, and default Safe deployment process channels for Windows monthly platform and engine updates and Linux platform updates. Existing monthly update-channel settings in Group Policy, Intune, and Security settings management may be marked for deprecation; SDP channels provide a way to validate updates before broader deployment.",
-          "product": "Endpoint",
-          "sourceId": "doc-2026-12-15-manage-the-gradual-rollout-process-for-microsoft-defender-updates-microsoft-defender-for-endpoin-441"
-        },
-        {
-          "title": "Listed Sentinel machine-learning anomalies face deprecation on January 1, 2027",
-          "detail": "The Sentinel anomaly reference now states that all machine-learning-based anomalies listed there will be deprecated on January 1, 2027. UEBA anomalies are unaffected. Administrators using the affected anomaly detections should assess their dependencies before the date.",
+          "title": "Sentinel machine-learning anomalies are scheduled for January 1 deprecation",
+          "detail": "All machine-learning-based anomalies listed on the guidance page are marked for deprecation on January 1, 2027. UEBA anomalies are explicitly unaffected, so administrators should identify dependencies on the affected anomaly detections before the date.",
           "product": "Sentinel",
-          "sourceId": "doc-2026-12-15-anomalies-detected-by-the-microsoft-sentinel-machine-learning-engine-microsoft-learn-2267"
+          "sourceId": "doc-2026-12-15-anomalies-detected-by-the-microsoft-sentinel-machine-learning-engine-microsoft-learn-127"
         },
         {
-          "title": "Linux Memory Scan guidance drops Preview label and adds compatibility matrix",
-          "detail": "The Linux security-settings page no longer labels Memory Scan as Preview or restricts it to the Insiders-slow channel, and it now lists supported Linux distributions and minimum kernel versions. Administrators can use the compatibility details to verify host prerequisites.",
+          "title": "Safe deployment channels replace existing monthly Endpoint update channels",
+          "detail": "The Endpoint rollout guidance documents Safe deployment process channels for Windows monthly platform and engine updates and Linux platform updates. Validation, release, delayed, and default channels are described, and existing Group Policy, Intune, and Security settings management channel settings may be marked for deprecation.",
           "product": "Endpoint",
-          "sourceId": "doc-2026-12-15-configure-security-settings-in-microsoft-defender-for-endpoint-on-linux-microsoft-defender-for-e-377"
+          "sourceId": "doc-2026-12-15-manage-the-gradual-rollout-process-for-microsoft-defender-updates-microsoft-defender-for-endpoin-16"
         },
         {
-          "title": "Defender XDR AI-agent inventory adds risk-level and blast-radius views",
-          "detail": "The AI Agents inventory guidance now covers overall, runtime, exposure, and blast-radius risk levels, along with filters, recommendations, indicators, and supporting evidence. Dynamic agent risk remains in preview, giving administrators a way to compare agents and prioritize investigation and security improvements.",
+          "title": "AI-agent risk guidance now covers four risk dimensions",
+          "detail": "The Defender XDR AI Agents inventory guidance explains overall, runtime, exposure, and blast-radius risk levels, along with filters, recommendations, indicators, and investigation context. Dynamic agent risk is identified as being in preview.",
           "product": "Defender XDR",
-          "sourceId": "doc-2026-12-15-understand-ai-agent-risk-in-microsoft-defender-microsoft-defender-xdr-microsoft-learn-2146"
+          "sourceId": "doc-2026-12-15-understand-ai-agent-risk-in-microsoft-defender-microsoft-defender-xdr-microsoft-learn-118"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-15T20:21:20.039Z",
+      "generatedAt": "2026-12-16T04:58:20.356Z",
       "usage": {
-        "inputTokens": 6766,
-        "outputTokens": 4418,
-        "costUsd": 0.006655
+        "inputTokens": 6827,
+        "outputTokens": 3357,
+        "costUsd": 0.005394
       }
     },
     "2026-12-16": {
@@ -11698,49 +11698,49 @@
       }
     },
     "2026-12-14": {
-      "headline": "Sentinel’s portal transition gets a March 31, 2027 deadline alongside staged endpoint updates",
-      "overview": "Sentinel now has two near-term planning dates: access becomes Defender-portal-only after March 31, 2027, while listed machine-learning anomalies are deprecated on January 1, 2027. Defender for Endpoint guidance introduces Safe deployment process channels, potentially replacing existing monthly settings, and a new health dashboard in preview. Defender XDR guidance also details broader AI-agent risk views. Most remaining representative edits are Learn metadata or presentation maintenance.",
-      "adminImpact": "Prioritize the two Sentinel reviews: assess use of the listed machine-learning anomalies before January 1, 2027, and connect workspaces and prepare users for Defender-portal access before March 31, 2027. For endpoint operations, review Group Policy, Intune, and Security settings management channel assignments because existing monthly channels may be marked for deprecation; SDP validation can be used before broader deployment. The health dashboard requires Defender for Endpoint Plan 1 or 2 and Security Reader. AI-agent risk views support prioritization, with no mandatory action stated.",
+      "headline": "Defender for Cloud Apps DLP policies face 2027 retirement deadlines",
+      "overview": "Two deadline-driven transitions dominate the period: Defender for Cloud Apps guidance now separates DLP file-policy retirement by workload, while Microsoft Sentinel guidance sets March 31, 2027, as the point after which Sentinel will only be available in the Defender portal. Endpoint also gains a health-dashboard preview and a revised Safe deployment process channel model, while Defender XDR documents concrete alert-tuning limits and controls.",
+      "adminImpact": "Inventory affected Defender for Cloud Apps file policies and plan migration to Microsoft Purview by the applicable deadline. Connect Sentinel workspaces to the Defender portal and plan user access before March 31, 2027. Endpoint teams should review update-channel assignments and dashboard prerequisites; XDR teams can evaluate alert-tuning rules carefully, especially actions that hide alerts or convert signals to behaviors.",
       "keyChanges": [
         {
-          "title": "Sentinel portal access becomes Defender-portal-only after March 31, 2027",
-          "detail": "The updated Sentinel guidance says Sentinel will only be available in the Defender portal after March 31, 2027. Redirection does not change data, workspaces, billing, or costs, and the temporary per-user opt-out lasts two weeks. Administrators should plan the transition and connect workspaces to the Defender portal.",
-          "product": "Sentinel",
-          "sourceId": "doc-2026-12-15-microsoft-sentinel-in-the-microsoft-defender-portal-microsoft-learn-2511"
+          "title": "Defender for Cloud Apps sets workload-specific DLP retirement dates",
+          "detail": "Updated guidance states that DLP file policies for SharePoint and OneDrive retire on January 6, 2027, while policies for non-Microsoft workloads retire on April 30, 2027. Administrators are directed to migrate affected policies to Microsoft Purview to maintain file-based data protection.",
+          "product": "Cloud Apps",
+          "sourceId": "doc-2026-12-15-migrate-file-policies-to-microsoft-purview-microsoft-defender-for-cloud-apps-microsoft-learn-36"
         },
         {
-          "title": "Sentinel’s listed machine-learning anomalies face a January 1, 2027 deprecation",
-          "detail": "The Sentinel anomaly reference now states that all machine-learning-based anomalies listed there will be deprecated on January 1, 2027; UEBA anomalies are unaffected. Administrators relying on the listed anomalies should assess their use before the date.",
+          "title": "Sentinel access moves fully into the Defender portal after March 31",
+          "detail": "The updated portal guidance says Microsoft Sentinel will only be available in the Defender portal after March 31, 2027. Redirection does not change data, workspaces, billing, or costs, and the temporary per-user opt-out lasts two weeks; connecting workspaces to the Defender portal is the stated transition path.",
           "product": "Sentinel",
-          "sourceId": "doc-2026-12-15-anomalies-detected-by-the-microsoft-sentinel-machine-learning-engine-microsoft-learn-2267"
+          "sourceId": "doc-2026-12-15-microsoft-sentinel-in-the-microsoft-defender-portal-microsoft-learn-133"
         },
         {
-          "title": "Defender for Endpoint documents SDP channels for staged update rollout",
-          "detail": "The gradual-rollout guidance now describes Safe deployment process channels for Windows monthly platform and engine updates and Linux platform updates. Validation, release, delayed, and default channels replace existing monthly update channels; settings in Group Policy, Intune, and Security settings management may be marked for deprecation. The validation channel supports checking updates before broader deployment.",
+          "title": "Safe deployment channels replace existing Defender update channels",
+          "detail": "The revised Endpoint rollout guidance describes Safe deployment process channels—validation, release, delayed, and default—for Windows monthly platform and engine updates and Linux platform updates. Existing Group Policy, Intune, and Security settings management channels may be marked for deprecation, so administrators should review channel assignments and staged-validation plans.",
           "product": "Endpoint",
-          "sourceId": "doc-2026-12-15-manage-the-gradual-rollout-process-for-microsoft-defender-updates-microsoft-defender-for-endpoin-441"
+          "sourceId": "doc-2026-12-15-manage-the-gradual-rollout-process-for-microsoft-defender-updates-microsoft-defender-for-endpoin-16"
         },
         {
-          "title": "Defender for Endpoint adds a preview health dashboard with license and role gates",
-          "detail": "The new dashboard brings device health, communication, antivirus, onboarding, and update-status information into 30-day trends, scope filters, remediation recommendations, and device-list exports. Access requires Defender for Endpoint Plan 1 or 2 and the Security Reader role, with support for Windows, macOS, and Linux devices.",
+          "title": "Defender for Endpoint health dashboard enters preview",
+          "detail": "The new dashboard surfaces device health, communication, antivirus, onboarding, and update status, with 30-day trends, scope filters, remediation recommendations, and device-list exports. Access requires Defender for Endpoint Plan 1 or 2 and the Security Reader role, and the dashboard covers supported Windows, macOS, and Linux devices.",
           "product": "Endpoint",
           "sourceId": "doc-2026-12-16-microsoft-defender-for-endpoint-health-dashboard-preview-microsoft-defender-for-endpoint-microso-01"
         },
         {
-          "title": "Defender XDR AI-agent guidance details four risk dimensions",
-          "detail": "The AI Agents inventory guidance now covers overall, runtime, exposure, and blast-radius risk levels, along with filters, recommendations, and indicators. Dynamic agent risk is in preview, and administrators can use these views to compare agents and prioritize investigation and security improvements.",
+          "title": "XDR alert-tuning guidance defines rule limits and preview controls",
+          "detail": "The new Defender XDR page documents built-in and custom alert-tuning rules, a limit of 200 conditions per rule, available actions, and preview detection-source selection. Rules can be created or edited from Settings; administrators should review the consequences of hiding alerts or converting signals to behaviors before applying them.",
           "product": "Defender XDR",
-          "sourceId": "doc-2026-12-15-understand-ai-agent-risk-in-microsoft-defender-microsoft-defender-xdr-microsoft-learn-2146"
+          "sourceId": "doc-2026-12-15-alert-tuning-in-microsoft-defender-xdr-microsoft-defender-xdr-microsoft-learn-01"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-16T02:19:41.962Z",
+      "generatedAt": "2026-12-16T04:58:20.356Z",
       "usage": {
-        "inputTokens": 11376,
-        "outputTokens": 9289,
-        "costUsd": 0.013422
+        "inputTokens": 11696,
+        "outputTokens": 3884,
+        "costUsd": 0.007
       }
     }
   },
@@ -12210,54 +12210,54 @@
       }
     },
     "2026-12": {
-      "headline": "Defender EDR moves to KB5005292 as Sentinel portal deadline approaches",
-      "overview": "December was dominated by routine Learn maintenance—2,729 updates, four new pages, and no removals—but several changes affect administrator planning. Defender for Endpoint EDR updates are moving to KB5005292, Sentinel has a March 31, 2027 Defender-portal-only date, and Defender for Office 365 recipient targeting is changing for modified policies. Endpoint update channels and Defender for Cloud Apps SSPM defaults also received consequential guidance.",
-      "adminImpact": "Ensure update policies include KB5005292, connect Sentinel workspaces to the Defender portal before the March 31, 2027 deadline, and review threat protection policies before modifying them because recipient matching can broaden from Match all to Match any. Review existing endpoint update-channel assignments as Safe deployment process channels replace monthly channels. No enablement action is required for the SSPM rollout.",
+      "headline": "KB5005292 moves Defender EDR delivery as Office 365 targeting broadens",
+      "overview": "December’s clearest operational changes affect update distribution and policy scope: Defender for Endpoint EDR updates are moving out of monthly Windows updates to KB5005292, while modified Defender for Office 365 recipient conditions change from Match all (AND) to Match any (OR). Sentinel administrators also face a January 1, 2027 anomaly deprecation and a March 31, 2027 Defender portal access deadline. Defender for Cloud Apps will enable SaaS Security Posture Management recommendations by default for supported connectors.",
+      "adminImpact": "Configure update policies to include KB5005292 across the Microsoft Update, WSUS, SCCM, or ADL channels used by the organization. Review recipient scope before modifying Defender for Office 365 threat protection policies. Connect Sentinel workspaces to the Defender portal and assess dependencies on the listed machine-learning anomaly types before their respective deadlines; UEBA anomalies are unaffected. No enablement action is required for the Defender for Cloud Apps SSPM rollout.",
       "keyChanges": [
         {
-          "title": "MDE EDR updates are moving to KB5005292",
-          "detail": "Microsoft Defender for Endpoint EDR updates will no longer be bundled with monthly Windows updates. They will be delivered through KB5005292 via Microsoft Update, WSUS, SCCM, and ADL; organizations must configure update policies to include the KB to continue receiving EDR updates.",
-          "product": "Defender for Endpoint",
+          "title": "EDR updates leave monthly Windows bundles for KB5005292",
+          "detail": "Defender for Endpoint EDR updates will no longer be bundled with monthly Windows updates. They will be delivered through KB5005292 via Microsoft Update, WSUS, SCCM, and ADL, and update policies must include KB5005292 to continue receiving EDR updates.",
+          "product": "Microsoft Defender for Endpoint",
           "sourceId": "MC1575673"
         },
         {
-          "title": "Sentinel portal access has a March 31, 2027 cutoff",
-          "detail": "Microsoft Sentinel will only be available in the Defender portal after March 31, 2027. The documented redirection does not change data, workspaces, billing, or costs, and users can temporarily opt out for two weeks. Connect workspaces to the Defender portal and prepare users for the transition.",
-          "product": "Sentinel",
-          "sourceId": "doc-2026-12-15-microsoft-sentinel-in-the-microsoft-defender-portal-microsoft-learn-2511"
-        },
-        {
-          "title": "Recipient matching changes from AND to OR when policies are modified",
-          "detail": "Microsoft Defender for Office 365 threat protection policies will use Match any (OR) instead of Match all (AND) for recipient inclusion when an existing policy is modified. Existing policies retain their current behavior until changed, warnings appear during edits, and the new logic can broaden policy scope.",
-          "product": "Defender for Office 365",
+          "title": "Modified threat-protection policies switch recipient matching from AND to OR",
+          "detail": "When a Defender for Office 365 threat protection policy is modified, recipient inclusion changes from Match all (AND) to Match any (OR), potentially expanding policy scope. Existing policies retain their current behavior until modified, with warnings shown during changes.",
+          "product": "Microsoft Defender for Office 365",
           "sourceId": "MC1546447"
         },
         {
-          "title": "Safe deployment channels replace monthly endpoint update channels",
-          "detail": "Defender for Endpoint guidance now describes Safe deployment process channels for Windows monthly platform and engine updates and Linux platform updates: validation, release, delayed, and default. Existing monthly channel settings in Group Policy, Intune, and Security settings management may be marked for deprecation, while validation channels support testing before broader deployment.",
-          "product": "Defender for Endpoint",
-          "sourceId": "doc-2026-12-15-manage-the-gradual-rollout-process-for-microsoft-defender-updates-microsoft-defender-for-endpoin-441"
+          "title": "Sentinel portal access reaches a March 31, 2027 cutoff",
+          "detail": "Microsoft Sentinel will only be available in the Defender portal after March 31, 2027. Redirection does not change data, workspaces, billing, or costs; users can temporarily opt out for two weeks at a time. Workspaces should be connected to the Defender portal to preserve access to Sentinel pages.",
+          "product": "Microsoft Sentinel",
+          "sourceId": "doc-2026-12-15-microsoft-sentinel-in-the-microsoft-defender-portal-microsoft-learn-133"
         },
         {
-          "title": "SSPM recommendations turn on by default for supported app connectors",
-          "detail": "Microsoft Defender for Cloud Apps will enable SaaS Security Posture Management by default for supported app connectors starting in mid-December 2026, including automatic rollout for existing connectors. Recommendations will appear in Microsoft Secure Score and Security Exposure Management; no enablement action is required.",
-          "product": "Defender for Cloud Apps",
+          "title": "Listed Sentinel machine-learning anomalies face January 1 deprecation",
+          "detail": "The Sentinel anomaly reference now states that all machine-learning-based anomalies listed there will be deprecated on January 1, 2027. UEBA anomalies are explicitly unaffected, so teams using the listed anomaly types should review dependent monitoring and workflows.",
+          "product": "Microsoft Sentinel",
+          "sourceId": "doc-2026-12-15-anomalies-detected-by-the-microsoft-sentinel-machine-learning-engine-microsoft-learn-127"
+        },
+        {
+          "title": "SSPM recommendations turn on by default for supported Cloud Apps connectors",
+          "detail": "Defender for Cloud Apps will automatically enable SaaS Security Posture Management for supported app connectors starting in mid-December 2026, including existing connectors. The resulting recommendations will appear in Microsoft Secure Score and Security Exposure Management, and no administrator action is required.",
+          "product": "Microsoft Defender for Cloud Apps",
           "sourceId": "MC1578588"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-16T02:19:41.962Z",
+      "generatedAt": "2026-12-16T04:58:20.356Z",
       "usage": {
-        "inputTokens": 7122,
-        "outputTokens": 4003,
-        "costUsd": 0.006228
+        "inputTokens": 6968,
+        "outputTokens": 5866,
+        "costUsd": 0.008433
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-16T02:19:41.962Z",
+  "generatedAt": "2026-12-16T04:58:20.356Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
@@ -12414,22 +12414,22 @@
       "costUsd": 0.047189
     },
     "2026-12-16": {
-      "inputTokens": 20083,
-      "outputTokens": 14950,
-      "requests": 3,
-      "costUsd": 0.021957
+      "inputTokens": 45574,
+      "outputTokens": 28057,
+      "requests": 6,
+      "costUsd": 0.042784
     }
   },
   "lastRun": {
-    "inputTokens": 20083,
-    "outputTokens": 14950,
+    "inputTokens": 25491,
+    "outputTokens": 13107,
     "requests": 3,
-    "costUsd": 0.021957
+    "costUsd": 0.020827
   },
   "totalUsage": {
-    "inputTokens": 2142815,
-    "outputTokens": 2050044,
-    "requests": 440,
-    "costUsd": 2.888611
+    "inputTokens": 2168306,
+    "outputTokens": 2063151,
+    "requests": 443,
+    "costUsd": 2.909438
   }
 }
