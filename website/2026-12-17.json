@@ -1,0 +1,127 @@
+{
+  "newFiles": [],
+  "modifiedFiles": [
+    {
+      "filename": "defender-for-cloud-apps/manage-admins.md",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 10,
+      "changes": 18,
+      "patch": "diff --git a/defender-for-cloud-apps/manage-admins.md b/defender-for-cloud-apps/manage-admins.md\nindex 1a83e89..6040ef3 100644\n--- a/defender-for-cloud-apps/manage-admins.md\n+++ b/defender-for-cloud-apps/manage-admins.md\n@@ -15,10 +15,10 @@ ms.collection: M365-security-compliance\n ms.service: defender-for-cloud-apps\n ms.suite: ems\n ms.reviewer: ngoldbart\n-ms.date: 2026-12-03T00:00:00Z\n+ms.date: 2026-12-14T00:00:00Z\n ms.topic: how-to\n ms.custom:\n-- msecd-doc-authoring-1032\n+- msecd-doc-authoring-1033\n - sfi-ga-blocked\n - sfi-image-nochange\n ai-usage: ai-assisted\n@@ -67,14 +67,6 @@ By default, the following Microsoft 365 and [Microsoft Entra ID](/en-us/azure/ac\n \r\n ^\\*^ Microsoft recommends that you use roles with the fewest permissions. Using least-privilege roles helps improve security for your organization. Global Administrator is a highly privileged role that should be limited to emergency scenarios when you can't use an existing role.\r\n \r\n-Note\r\n-\r\n-App governance supports Microsoft Entra ID roles and [Microsoft Defender unified role-based access control (RBAC)](/en-us/defender-xdr/manage-rbac) (Preview). In addition to supported Microsoft Entra ID roles, you can use unified RBAC custom roles to grant access to app governance.\r\n-\r\n-[Unified RBAC permissions in Defender for Cloud Apps](/en-us/defender-xdr/compare-rbac-roles#map-microsoft-defender-for-cloud-apps-permissions-to-the-microsoft-defender-xdr-unified-rbac-permissions-preview) also grant access to app governance data in the [OAuthAppInfo table in advanced hunting](/en-us/defender-xdr/advanced-hunting-oauthappinfo-table) and the [unified alerts and incidents experiences in Defender XDR](/en-us/defender-xdr/investigate-alerts).\r\n-\r\n-For more information about permissions in app governance, see [App governance roles](app-governance-get-started#roles).\r\n-\r\n ### Roles and permissions\r\n \r\n | Permissions | GlobalAdmin | SecurityAdmin | ComplianceAdmin | ComplianceData Admin | SecurityOperator | SecurityReader | GlobalReader | PBI Admin | Cloud AppSecurity admin |\r\n@@ -98,6 +90,12 @@ For more information about permissions in app governance, see [App governance ro\n | View manage admin access | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |  | ✔ |\r\n | Manage admins and activity privacy | ✔ | ✔ |  |  |  |  |  |  | ✔ |\r\n \r\n+## App governance access\r\n+\r\n+App governance supports Microsoft Entra ID roles and [Microsoft Defender unified role-based access control (RBAC)](/en-us/defender-xdr/manage-rbac) (Preview).\r\n+\r\n+Existing unified RBAC role assignments for Defender for Cloud Apps can also provide access to app governance, depending on their permissions and data source scope. For required permissions and data sources, see [App governance roles](app-governance-get-started#roles).\r\n+\r\n ## Built-in admin roles in Defender for Cloud Apps\r\n \r\n The following specific admin roles can be configured in the Microsoft Defender portal, in the **Permissions &gt; Cloud Apps &gt; Roles** area:\r\n",
+      "baseCommitSha": "f2c80da5bdf15a3cb9a08f93139b991990033450",
+      "commitSha": "d462427bc4dbb516f8b459e3438c74487125da20",
+      "commitMessage": "Mirror Learn: 3 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-17 13:37:42 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-for-cloud-apps/manage-admins.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-cloud-apps/manage-admins",
+      "eventId": "defender-docs:d462427bc4dbb516f8b459e3438c74487125da20:modified:defender-for-cloud-apps/manage-admins.md",
+      "firstSeenAt": "2026-12-17T14:17:45.011Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "App governance access guidance updated",
+        "summary": "The documentation now explains that existing unified RBAC role assignments for Defender for Cloud Apps may provide app governance access, depending on their permissions and data source scope.",
+        "adminImpact": "Review the App governance roles guidance when assigning roles or troubleshooting access.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-xdr/compare-rbac-roles.md",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 8,
+      "changes": 14,
+      "patch": "diff --git a/defender-xdr/compare-rbac-roles.md b/defender-xdr/compare-rbac-roles.md\nindex d88d064..ff6cc24 100644\n--- a/defender-xdr/compare-rbac-roles.md\n+++ b/defender-xdr/compare-rbac-roles.md\n@@ -17,9 +17,12 @@ ms.localizationpriority: medium\n ms.collection:\n - m365-security\n - tier3\n-ms.custom: sfi-ga-nochange\n+ms.custom:\n+- sfi-ga-nochange\n+- msecd-doc-authoring-1033\n+ai-usage: ai-assisted\n ms.topic: concept-article\n-ms.date: 2026-07-30T00:00:00Z\n+ms.date: 2026-12-14T00:00:00Z\n ms.reviewer: ''\n document_id: 9c491e8a-e592-1f4c-0f2d-183a5dec7c34\n document_version_independent_id: 9c491e8a-e592-1f4c-0f2d-183a5dec7c34\n@@ -185,12 +188,7 @@ Identity security experiences also adhere to permissions granted from [SaaS Secu\n \r\n Important\r\n \r\n-- Virtually all app governance experiences are controlled by Microsoft Entra ID roles **only**. The only exception is the [OAuthAppInfo table in advanced hunting](advanced-hunting-oauthappinfo-table). Unified RBAC permissions in SaaS Security grant access to the app governance data in this specific table.\r\n-- In the [unified alerts and incidents experiences in Defender](investigate-alerts), access to app governance data is controlled by Microsoft Entra ID **only**.\r\n-\r\n-    For more information about permissions in app governance, see [App governance roles](/en-us/defender-cloud-apps/app-governance-get-started#roles).\r\n-- [Activating SaaS Security integration with Defender unified RBAC](activate-defender-rbac) has the following results:\r\n-\r\n+- [Activating SaaS Security integration with Defender unified RBAC](activate-defender-rbac)has the following results:\r\n     - After activating Defender for Cloud Apps integration with Defender unified RBAC, most Microsoft Entra ID roles continue to function as before. Compliance Administrator and Compliance Data Administrator are exceptions and no longer retain tuning permissions.\r\n     - The following [built-in scoped roles in SaaS Security](/en-us/defender-cloud-apps/manage-admins#roles-and-permissions)are no longer supported:\r\n         - **App/instance admin**\r\n",
+      "baseCommitSha": "f2c80da5bdf15a3cb9a08f93139b991990033450",
+      "commitSha": "d462427bc4dbb516f8b459e3438c74487125da20",
+      "commitMessage": "Mirror Learn: 3 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-17 13:37:42 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-xdr/compare-rbac-roles.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-xdr/compare-rbac-roles",
+      "eventId": "defender-docs:d462427bc4dbb516f8b459e3438c74487125da20:modified:defender-xdr/compare-rbac-roles.md",
+      "firstSeenAt": "2026-12-17T14:17:45.025Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "App governance RBAC guidance was revised",
+        "summary": "The page metadata was updated, access-control bullets and the app governance roles reference were removed, and spacing in the SaaS Security activation link sentence was corrected.",
+        "adminImpact": "Administrators using this page for app governance permissions should review the revised guidance.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-xdr/shield-predict-threats.md",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 2,
+      "changes": 10,
+      "patch": "diff --git a/defender-xdr/shield-predict-threats.md b/defender-xdr/shield-predict-threats.md\nindex 5f8158d..b156743 100644\n--- a/defender-xdr/shield-predict-threats.md\n+++ b/defender-xdr/shield-predict-threats.md\n@@ -20,7 +20,9 @@ ms.collection:\n - usx-security\n - usx-security\n ms.topic: concept-article\n-ms.date: 2025-11-04T00:00:00Z\n+ms.date: 2026-12-15T00:00:00Z\n+ai-usage: ai-assisted\n+ms.custom: msecd-doc-authoring-1033\n document_id: b4eb1046-f5e4-4a6f-b464-14e9bd89c96e\n document_version_independent_id: b4eb1046-f5e4-4a6f-b464-14e9bd89c96e\n original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-xdr/shield-predict-threats.md\n@@ -117,4 +119,8 @@ This dynamic understanding allows Defender to move beyond reactive responses, en\n \r\n ## Predictive shielding actions\r\n \r\n-Predictive shielding uses Defender for Endpoint-based actions. To use these actions, you need a Defender for Endpoint license. For a list of actions, see [Automated response actions](automatic-attack-disruption#automated-response-actions).\n\\ No newline at end of file\n+Predictive shielding uses Defender for Endpoint-based actions. To use these actions, you need a Defender for Endpoint license. For a list of actions, see [Automated response actions](automatic-attack-disruption#automated-response-actions).\r\n+\r\n+## Trigger predictive shielding with custom detections\r\n+\r\n+You can use custom detections to trigger predictive shielding, even when Defender hasn't independently identified an active attack. Defender still evaluates the attack context and determines whether a suitable protection action is available. To enable protection for a detection, see [Configure protection actions](custom-detection-rules#configure-protection-actions).\n\\ No newline at end of file\n",
+      "baseCommitSha": "f2c80da5bdf15a3cb9a08f93139b991990033450",
+      "commitSha": "d462427bc4dbb516f8b459e3438c74487125da20",
+      "commitMessage": "Mirror Learn: 3 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-17 13:37:42 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-xdr/shield-predict-threats.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-xdr/shield-predict-threats",
+      "eventId": "defender-docs:d462427bc4dbb516f8b459e3438c74487125da20:modified:defender-xdr/shield-predict-threats.md",
+      "firstSeenAt": "2026-12-17T14:17:45.038Z",
+      "englishSummary": {
+        "category": "New feature",
+        "headline": "Custom detections can trigger predictive shielding",
+        "summary": "The documentation now explains that custom detections can trigger predictive shielding even when Defender has not independently identified an active attack. Defender evaluates the attack context and selects an available protection action.",
+        "adminImpact": "Administrators can configure custom detections to enable predictive-shielding protection for matching detections.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    }
+  ],
+  "deletedFiles": [],
+  "messageCenterItems": [],
+  "summary": {
+    "totalCommits": 1,
+    "totalFiles": 3,
+    "authors": [
+      "github-actions[bot]"
+    ]
+  },
+  "englishSummary": {
+    "overview": "Today's report includes 0 new, 3 updated, and 0 removed Microsoft Defender documentation files across 2 documentation areas.",
+    "groups": [
+      {
+        "category": "Doc update",
+        "title": "Defender for Cloud Apps",
+        "summary": "The documentation now explains that existing unified RBAC role assignments for Defender for Cloud Apps may provide app governance access, depending on their permissions and data source scope.",
+        "sourceFiles": [
+          "defender-for-cloud-apps/manage-admins.md"
+        ]
+      },
+      {
+        "category": "Doc update",
+        "title": "Defender XDR",
+        "summary": "The page metadata was updated, access-control bullets and the app governance roles reference were removed, and spacing in the SaaS Security activation link sentence was corrected. The documentation now explains that custom detections can trigger predictive shielding even when Defender has not independently identified an active attack. Defender evaluates the attack context and selects an available protection action.",
+        "sourceFiles": [
+          "defender-xdr/compare-rbac-roles.md",
+          "defender-xdr/shield-predict-threats.md"
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "category": "Doc update",
+        "headline": "Defender for Cloud Apps",
+        "detail": "The documentation now explains that existing unified RBAC role assignments for Defender for Cloud Apps may provide app governance access, depending on their permissions and data source scope."
+      },
+      {
+        "category": "Doc update",
+        "headline": "Defender XDR",
+        "detail": "The page metadata was updated, access-control bullets and the app governance roles reference were removed, and spacing in the SaaS Security activation link sentence was corrected. The documentation now explains that custom detections can trigger predictive shielding even when Defender has not independently identified an active attack. Defender evaluates the attack context and selects an available protection action."
+      }
+    ],
+    "generatedBy": "fallback"
+  }
+}
