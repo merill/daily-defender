@@ -1,5 +1,110 @@
 {
-  "newFiles": [],
+  "newFiles": [
+    {
+      "filename": "defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode-android.md",
+      "status": "added",
+      "additions": 120,
+      "deletions": 0,
+      "changes": 120,
+      "patch": "diff --git a/defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode-android.md b/defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode-android.md\nnew file mode 100644\nindex 0000000..8e12c0e\n--- /dev/null\n+++ b/defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode-android.md\n@@ -0,0 +1,120 @@\n+---\n+title: Microsoft Defender for Endpoint on Android in shared device mode - Microsoft Defender for Endpoint | Microsoft Learn\n+description: Learn how to deploy and configure Microsoft Defender for Endpoint on Android devices in shared device mode.\n+canonicalUrl: https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode-android\n+platformId: 2902c1d8-8e12-db61-c104-97466db45c65\n+locale: en-us\n+uhfHeaderId: MSDocsHeader-MicrosoftDefender\n+page_type: conceptual\n+author: Smwasson\n+ms.author: smwasson\n+breadcrumb_path: /defender-endpoint/breadcrumb/toc.json\n+feedback_system: Standard\n+permissioned-type: public\n+feedback_product_url: https://techcommunity.microsoft.com/t5/security-compliance-and-identity/ct-p/MicrosoftSecurityandCompliance\n+ms.service: defender-endpoint\n+ms.topic: how-to\n+ms.date: 2026-12-15T00:00:00Z\n+ai-usage: ai-assisted\n+document_id: b3eed703-50fd-6fcb-2624-83e016275e69\n+document_version_independent_id: b3eed703-50fd-6fcb-2624-83e016275e69\n+original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode-android.md\n+site_name: Docs\n+depot_name: Learn.defender-endpoint\n+schema: Conceptual\n+toc_rel: toc.json\n+feedback_help_link_type: ''\n+feedback_help_link_url: ''\n+asset_id: microsoft-defender-endpoint-mobile-shared-device-mode-android\n+moniker_range_name: ''\n+source_path: defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode-android.md\n+github_feedback_content_git_url: https://github.com/MicrosoftDocs/defender-docs/blob/public/defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode-android.md\n+---\n+\n+# Microsoft Defender for Endpoint on Android in shared device mode - Microsoft Defender for Endpoint\n+\n+*`In Preview`*\r\n+\r\n+This article describes how to deploy and configure Microsoft Defender for Endpoint on Android devices configured for shared device mode (SDM).\r\n+\r\n+## Before you begin\r\n+\r\n+- Confirm the Intune tenant is connected to Microsoft Defender for Endpoint, and the required Intune and Defender licenses are available.\r\n+- Create dedicated pilot device groups for Android devices and limit initial assignments to those groups.\r\n+\r\n+## 1. Set up shared device mode\r\n+\r\n+Follow [Set up Intune enrollment of Android Enterprise dedicated devices](/en-us/intune/device-enrollment/android/setup-dedicated). Create a corporate-owned dedicated-device enrollment profile and select the option that automatically configures Microsoft Authenticator for Microsoft Entra Shared Device Mode. Assign the profile to the Android pilot device group, and then factory-reset and enroll the device using the profile token or QR code.\r\n+\r\n+### Verify Defender prerequisites\r\n+\r\n+- **Android OS and enrollment:** Confirm the device runs a supported Android version and uses a supported Android Enterprise enrollment mode. For the current minimum OS and enrollment requirements, see [Deploy and configure Microsoft Defender for Endpoint on Android](/en-us/intune/device-security/microsoft-defender/deploy-android).\r\n+- **Intune–Defender connection:** In the Microsoft Intune admin center, verify the Microsoft Defender for Endpoint connection status is enabled. Follow [Configure Microsoft Defender for Endpoint with Intune and onboard devices](/en-us/intune/device-security/microsoft-defender/configure-integration).\r\n+- **Managed Google Play:** Confirm Intune is connected to Managed Google Play and that Microsoft Defender is approved and synchronized into Intune. Follow [Add Managed Google Play apps to Android Enterprise devices](/en-us/intune/app-management/deployment/add-managed-google-play).\r\n+\r\n+## 2. Deploy and configure Defender\r\n+\r\n+Follow [Deploy and configure Microsoft Defender for Endpoint on Android](/en-us/intune/device-security/microsoft-defender/deploy-android) for the current Microsoft Intune deployment, app configuration, permission, and onboarding guidance. Use the same Android pilot device group for the Defender application and related configuration assignments.\r\n+\r\n+- Launch Defender app to initiate onboarding where no user credentials are prompted.\r\n+- Provide the applicable permissions as part of onboarding steps to reach the home screen of the Defender app.\r\n+- In the Defender app on the device, verify that the logged-in device detail is displayed as `Shared_<8-digit Entra GUID>`.\r\n+- In the Microsoft Defender portal, confirm that the device appears in inventory and its identity matches the Microsoft Entra device ID and Intune device record. The device name is displayed as `Shared_<8-digit Entra GUID>_Android`.\r\n+- Sign in to and sign out from an SDM-enabled app (e.g. Teams), then verify Defender remains active and is not tied to the frontline user session.\r\n+- If onboarding does not complete, verify app installation, app configuration, permissions, network connectivity, and Intune assignment status, and then collect Defender diagnostic logs.\r\n+\r\n+## 3. Set up Silent notification mode (optional)\r\n+\r\n+- Create an [Intune managed-device app configuration policy](/en-us/intune/app-management/configuration/configure-managed-android#use-the-configuration-designer) for Microsoft Defender on Android and target the Android pilot device group.\r\n+- Use the configuration designer to add:\r\n+\r\n+| Configuration key | Value type | Configuration value | Description |\r\n+| --- | --- | --- | --- |\r\n+| **[Preview] Silent running mode** | Integer | 1 | 1 - Enable, 0 - Disable (default); This setting is managed by IT admins to enable or disable silent running mode in Shared device mode. |\r\n+\r\n+- Confirm Microsoft Defender is installed as a required app and that the app configuration policy is successfully applied before handing over the device.\r\n+\r\n+### How silent notification mode works\r\n+\r\n+- With Silent running mode set to 1, Defender suppresses on-device app notifications when it detects shared device mode (except “Your Device Protection is Active”).\r\n+- Setting it to 0, or omitting the setting, preserves normal notification delivery by defender app.\r\n+\r\n+## 4. Defender features on Android shared devices\r\n+\r\n+Corporate-owned Android devices enrolled in this guide can use the following Microsoft Defender for Endpoint capabilities, subject to licensing, enrollment mode, permissions, and feature-specific configuration. For all features configurations below, continue using managed-devices app configuration policies on Intune portal -\r\n+\r\n+| Capability | What it provides | Enablement and configuration |\r\n+| --- | --- | --- |\r\n+| **Web protection** | Provides anti-phishing protection and blocks unsafe websites. Android web protection can use either the local VPN approach or the Accessibility Service approach. Use Custom indicators for blocking custom URLs. | Configure the required web-protection mode and permissions through Intune. See [Configure Microsoft Defender for Endpoint features on Android](android-configure). |\r\n+| **Network protection** | Detects threats from unsafe WiFi networks and certificates and supports trusted network and certificate configuration. | Enabled by default unless disabled by policy. To enable or configure it through managed-device app configuration, see [Configure network protection on Android](android-configure#configure-network-protection). |\r\n+| **Unified alerting** | Device security alerts in the unified Microsoft Defender portal. | Available after successful onboarding and reporting. Verify device visibility and portal access; see the [Mobile Threat Defense overview](mtd). |\r\n+| **Microsoft Defender Vulnerability Management** | Assesses operating-system and installed-application vulnerabilities on onboarded Android devices and reports findings in the Microsoft Defender portal. | Enable Android app vulnerability assessment and configure whether application details can be sent to the portal. See [Vulnerability assessment of apps](android-configure#privacy-controls-overview). |\r\n+| **Malware protection** | Detects malicious installed applications and APK files and can also scan supported non-APK files, including documents, archives, and scripts. | APK protection is available after onboarding and required permissions are granted. Non-APK file scanning is administrator-configurable through the Defender managed-device app configuration policy and requires the applicable file-access permissions. See [Configure non-APK file scanning on Android](android-configure#configure-non-apk-file-scanning). |\r\n+| **Device tagging** | Adds administrator-defined tags to Android devices so they can be grouped, filtered, and targeted in Microsoft Defender for Endpoint. | Configure the device tag through the Defender managed-device app configuration policy and assign it to the Android shared-device group. See [Configure device tagging on Android](android-configure#configure-device-tagging). |\r\n+\r\n+Note\r\n+\r\n+Shared device mode supports only loopback VPN. GSA and Tunnel VPN are not supported.\r\n+\r\n+## 5. Validate the deployment\r\n+\r\n+- Latest Authenticator, Intune and Defender app versions are installed.\r\n+- Defender is successfully onboarded and protection is active.\r\n+- **Verify the SDM device identity:** The device appears in Microsoft Defender device inventory and can be correlated with the Microsoft Entra device ID and Intune device record.\r\n+- Single sign-on and global sign-out work across participating Shared Device Mode applications (except Defender which is persistent across user sessions).\r\n+- Defender protection and reporting continue after global sign-out and device restart.\r\n+- With **[Preview] Silent running mode** set to 1, Defender notifications are suppressed while protection and reporting remain active.\r\n+- SDM feedback and diagnostics can be submitted without requiring a frontline user’s email address.\r\n+\r\n+If validation fails, check the Defender app version, licenses, shared-device-mode detection, network connectivity, granted Android permissions, and Intune assignment results before retrying. For notification issues, verify that **[Preview] Silent running mode** is configured as an **Integer** with the value 1 and that the managed-device app configuration was delivered successfully.\r\n+\r\n+## 6. Report an issue\r\n+\r\n+If an issue persists after checking the prerequisites and policy delivery:\r\n+\r\n+1. Record the steps to reproduce, expected behavior, actual behavior, and any displayed error. Include when the issue occurred, with the time zone, and whether it followed enrollment, global sign-out, device restart, Defender relaunch, or a policy change.\r\n+2. Use Defender’s in-app feedback flow to describe the issue and include diagnostic data. The SDM feedback flow should not request a frontline user’s email address. Also submit Microsoft Authenticator diagnostic logs.\r\n+3. Retain the Defender and Authenticator feedback incident id references and share them with your organization’s support team or Microsoft support contact through the approved support channel. Include the following information with the report:\r\n+    - Android OS version, device model, and Defender app version.\r\n+    - Microsoft Entra device ID, Defender device ID if available, and the SDM device name displayed in Defender inventory (`Shared_<8-digit Entra GUID>_Android`).\r\n+    - Relevant timestamps, redacted screenshots, and diagnostic logs of both the defender and authenticator app.\n\\ No newline at end of file\n",
+      "baseCommitSha": "d462427bc4dbb516f8b459e3438c74487125da20",
+      "commitSha": "0293fc2254b4058ecee88326943ba5af1b38f579",
+      "commitMessage": "Mirror Learn: 11 changed, 4 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-17 19:37:59 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode-android.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode-android",
+      "eventId": "defender-docs:0293fc2254b4058ecee88326943ba5af1b38f579:added:defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode-android.md",
+      "firstSeenAt": "2026-12-17T20:17:49.323Z",
+      "englishSummary": {
+        "category": "New feature",
+        "headline": "Defender for Endpoint Android shared device mode is now documented",
+        "summary": "A new article explains how to deploy and configure Defender for Endpoint on Android shared-device deployments, including Intune prerequisites, pilot rollout, onboarding, identity validation, and optional silent notifications. The capability is marked In Preview.",
+        "adminImpact": "Administrators managing shared Android devices can use the guidance to plan pilot deployments and verify device enrollment, permissions, inventory, and shared-session behavior.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode-ios.md",
+      "status": "added",
+      "additions": 135,
+      "deletions": 0,
+      "changes": 135,
+      "patch": "diff --git a/defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode-ios.md b/defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode-ios.md\nnew file mode 100644\nindex 0000000..5a91792\n--- /dev/null\n+++ b/defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode-ios.md\n@@ -0,0 +1,135 @@\n+---\n+title: Microsoft Defender for Endpoint on iOS/iPadOS in shared device mode - Microsoft Defender for Endpoint | Microsoft Learn\n+description: Learn how to deploy and configure Microsoft Defender for Endpoint on iOS/iPadOS devices in shared device mode.\n+canonicalUrl: https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode-ios\n+platformId: b879cd0f-eb1b-a04f-94b6-8eee0e8a505b\n+locale: en-us\n+uhfHeaderId: MSDocsHeader-MicrosoftDefender\n+page_type: conceptual\n+author: Smwasson\n+ms.author: smwasson\n+breadcrumb_path: /defender-endpoint/breadcrumb/toc.json\n+feedback_system: Standard\n+permissioned-type: public\n+feedback_product_url: https://techcommunity.microsoft.com/t5/security-compliance-and-identity/ct-p/MicrosoftSecurityandCompliance\n+ms.service: defender-endpoint\n+ms.topic: how-to\n+ms.date: 2026-12-15T00:00:00Z\n+ai-usage: ai-assisted\n+document_id: 3e7e7e3f-85ac-ab65-6664-44a184c1ff2e\n+document_version_independent_id: 3e7e7e3f-85ac-ab65-6664-44a184c1ff2e\n+original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode-ios.md\n+site_name: Docs\n+depot_name: Learn.defender-endpoint\n+schema: Conceptual\n+toc_rel: toc.json\n+feedback_help_link_type: ''\n+feedback_help_link_url: ''\n+asset_id: microsoft-defender-endpoint-mobile-shared-device-mode-ios\n+moniker_range_name: ''\n+source_path: defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode-ios.md\n+github_feedback_content_git_url: https://github.com/MicrosoftDocs/defender-docs/blob/public/defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode-ios.md\n+---\n+\n+# Microsoft Defender for Endpoint on iOS/iPadOS in shared device mode - Microsoft Defender for Endpoint\n+\n+*`In Preview`*\r\n+\r\n+This article describes how to deploy and configure Microsoft Defender for Endpoint on iOS/iPadOS devices configured for shared device mode (SDM).\r\n+\r\n+## 1. Set up shared device mode\r\n+\r\n+Please find a prerequisite guide in the link [Set up automated enrollment in shared device mode](/en-us/intune/device-enrollment/apple/setup-automated-shared-device-mode), including its linked Apple ADE prerequisites, enrollment, assignments, and shared device mode setup.\r\n+\r\n+### Verify Defender prerequisites\r\n+\r\n+- The device runs a supported iOS/iPadOS version. Min supported iOS version is 17.0.\r\n+- Valid Microsoft Defender for Endpoint and Intune licenses are available, along with the Microsoft Entra licensing required for dynamic device membership.\r\n+- Intune–Defender connection: In the Microsoft Intune admin center, verify the Microsoft Defender for Endpoint connection status is enabled. Follow [Configure Microsoft Defender for Endpoint with Intune and onboard devices](/en-us/intune/device-security/microsoft-defender/configure-integration).\r\n+- The device has internet connectivity for policy delivery, authentication, and communication with Microsoft Defender services.\r\n+\r\n+## 2. Deploy Microsoft Defender\r\n+\r\n+Follow [Add iOS store app](ios-install#add-ios-store-app) to add Microsoft Defender to Intune. Assign the latest App Store version as **Required** to the shared-device dynamic group.\r\n+\r\n+Use dynamic device group assignments for Defender and its configuration.\r\n+\r\n+After installing the Defender app on the device, open the app and tap the “Sign in” button to log in. If you encounter any issues, follow the steps in the “Report an Issue” section towards the end of this page.\r\n+\r\n+## 3. Configure Control filter\r\n+\r\n+Web Protection is enabled by default in Control filter. We recommend the control filter to configure on supervised devices.\r\n+\r\n+1. Open [Device configuration profile (Control Filter)](ios-install#device-configuration-profile-control-filter) and follow the instructions to deploy Control Filter profiles.\r\n+2. Under **Assignments &gt; Include**, select the **shared-device dynamic device group** verified in section 1.\r\n+3. Confirm successful delivery to the device. Check exclusions, assignment filters, and conflicting profiles if delivery fails.\r\n+\r\n+For the upload workflow, see [Custom settings for Apple devices](/en-us/intune/device-configuration/templates/configure-custom-settings-apple).\r\n+\r\n+## 4. Configure Defender silent notification mode (If needed)\r\n+\r\n+Follow [App configuration policy](ios-install#app-configuration-policy) to create an iOS/iPadOS policy for **Managed devices**, not **Managed apps**, and select Microsoft Defender as the targeted app.\r\n+\r\n+Use the configuration designer to add:\r\n+\r\n+| Configuration key | Value type | Configuration value | Purpose |\r\n+| --- | --- | --- | --- |\r\n+| **SilentRunMode** | String | true | Suppress Defender app notifications on SDM devices |\r\n+\r\n+Under **Assignments &gt; Include**, select the same **shared-device dynamic device group**.\r\n+\r\n+### How silent notification mode works\r\n+\r\n+- With SilentRunMode set to true, Defender suppresses app notifications when it detects shared device mode.\r\n+- Setting it to false, or omitting the setting, preserves normal notification delivery by defender app.\r\n+\r\n+The Control Filter payload and SilentRunMode serve different purposes. The payload configures Control Filter; the app configuration controls Defender notifications.\r\n+\r\n+## 5. Defender features on supervised shared devices\r\n+\r\n+The company-owned devices enrolled through ADE in this guide are supervised devices. Microsoft Defender's supported iOS/iPadOS capabilities for supervised devices are available, subject to licensing and the configuration required for each feature.\r\n+\r\n+The following table includes capabilities provided by Defender app on shared mode devices:\r\n+\r\n+| Capability | What it provides | Enablement and configuration |\r\n+| --- | --- | --- |\r\n+| **Web protection** | Provides anti-phishing protection and blocks unsafe websites. Use Custom indicators for blocking custom URLs. | Enabled by default with Control filter. Configured required control filter via [Device configuration profile (Control Filter)](ios-install#device-configuration-profile-control-filter). |\r\n+| **Network protection** | Detects threats from unsafe Wi-Fi networks and supports trusted network configuration. | Enabled by default unless disabled by policy. To enable or configure it through managed-device app configuration, see [Network Protection](ios-configure-features#configure-network-protection-using-mdm). Assign the configuration to the shared device dynamic device group. |\r\n+| **Jailbreak detection** | Periodic detection of jailbroken iOS/iPadOS devices. | Provided by Defender; the public guidance does not require a separate detection-enablement setting. See [Jailbreak detection](ios-configure-features#jailbreak-detection) for behavior and guidance. |\r\n+| **Unified alerting** | Device security alerts in the unified Microsoft Defender portal. | Available after successful onboarding and reporting. Verify device visibility and portal access; see the [Mobile Threat Defense overview](mtd). |\r\n+| **Microsoft Defender Vulnerability Management (MDVM)** | Assesses operating-system and installed-application vulnerabilities on onboarded iOS devices and reports findings in the Microsoft Defender portal. | Enable iOS app vulnerability assessment and configure whether application details can be sent to the portal. See [Configure vulnerability assessment of apps](ios-configure-features#configure-vulnerability-assessment-of-apps). |\r\n+| **Device tagging** | Adds administrator-defined tags to iOS devices so they can be grouped, filtered, and targeted in Microsoft Defender for Endpoint. | Configure the device tag through the Defender managed-device app configuration policy and assign it to the iOS shared-device group. See [Configure device tags on iOS](ios-configure-features#configure-device-tags-on-ios) |\r\n+|  |  |  |\r\n+\r\n+Note\r\n+\r\n+Shared device mode supports only loopback VPN. GSA and Tunnel VPN are not supported.\r\n+\r\n+## 6. Validate the deployment\r\n+\r\n+- Intune reports successful delivery of Defender, Control Filter, and the managed-device app configuration.\r\n+- Open the defender app and make sure sign-in is successful.\r\n+- Defender protection is active without requiring a persistent frontline-user sign-in.\r\n+- **Verify the SDM device name:** The device appears in Microsoft Defender device inventory with the name Shared\\_&lt;GUID&gt;\\_iOS. All SDM devices use this naming format, where &lt;GUID&gt; represents the device-specific identifier. Record this name for validation and support.\r\n+- SSO and global sign-out work across participating SDM apps (except Defender app which is persistent across user sessions).\r\n+- Defender protection and reporting continue after global sign-out and device restart.\r\n+- With SilentRunMode=true, Defender notifications are suppressed while protection and reporting remain active.\r\n+- SDM feedback and diagnostics can be submitted without requiring a frontline user's email address.\r\n+\r\n+If validation fails, check the app version, license, shared-mode detection, connectivity, and policy assignment results before retrying. For notification issues, verify the exact SilentRunMode spelling, String value true, and successful configuration delivery.\r\n+\r\n+## 7. Report an issue\r\n+\r\n+If an issue persists after checking the prerequisites and policy delivery:\r\n+\r\n+1. Enable diagnostics toggle: Go to the iOS setting app -&gt; search Defender -&gt; tap on MS defender -&gt; Enable diagnostic toggle (At the end of page you will find the toggle). Reproduce the issue.\r\n+2. Record the steps to reproduce, expected behavior, actual behavior, and any displayed error. Include when the issue occurred, with the time zone, and whether it followed enrollment, sign-out, or a device restart.\r\n+3. Use Defender's in-app feedback flow to describe the issue and include diagnostic data. The SDM feedback flow will not request a frontline user's email address.\r\n+4. If you are facing an issue on the sign-in page and are unable to sign in, shake the device, tap “Help and Feedback”, describe the issue, and share the feedback with us.\r\n+5. Retain the feedback incident reference of defender and authenticator app and share it with your organization's support team or Microsoft support contact through the approved support channel.\r\n+\r\n+Include the following information with the report:\r\n+\r\n+- iOS/iPadOS version, device model, and Defender app version.\r\n+- Microsoft Entra device ID, Defender device ID if available, and the SDM device name displayed in Defender inventory (`Shared_<GUID>_iOS`).\r\n+- Relevant timestamps, redacted screenshots, and diagnostic logs of both the defender and authenticator app.\n\\ No newline at end of file\n",
+      "baseCommitSha": "d462427bc4dbb516f8b459e3438c74487125da20",
+      "commitSha": "0293fc2254b4058ecee88326943ba5af1b38f579",
+      "commitMessage": "Mirror Learn: 11 changed, 4 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-17 19:37:59 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode-ios.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode-ios",
+      "eventId": "defender-docs:0293fc2254b4058ecee88326943ba5af1b38f579:added:defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode-ios.md",
+      "firstSeenAt": "2026-12-17T20:17:49.327Z",
+      "englishSummary": {
+        "category": "New feature",
+        "headline": "Shared device mode guidance added for Defender on iOS/iPadOS",
+        "summary": "A new article documents deploying and configuring Defender on iOS/iPadOS devices in shared device mode. It covers iOS/iPadOS 17.0 or later, licensing and Intune prerequisites, dynamic-group deployment, Control Filter configuration, and optional silent notification mode. The article is marked In Preview.",
+        "adminImpact": "Administrators managing shared iOS/iPadOS devices can use these deployment steps and should verify the documented prerequisites before rollout.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode.md",
+      "status": "added",
+      "additions": 93,
+      "deletions": 0,
+      "changes": 93,
+      "patch": "diff --git a/defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode.md b/defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode.md\nnew file mode 100644\nindex 0000000..ffcb565\n--- /dev/null\n+++ b/defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode.md\n@@ -0,0 +1,93 @@\n+---\n+title: Microsoft Defender for Endpoint on shared mobile devices - Microsoft Defender for Endpoint | Microsoft Learn\n+description: Learn about Microsoft Defender for Endpoint support for shared Android and iOS devices, including prerequisites, supported scenarios, minimum versions, and links to platform-specific deployment guidance.\n+canonicalUrl: https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode\n+platformId: 7c2f9922-cc34-82cf-3b3e-c3ebae28d2c3\n+locale: en-us\n+uhfHeaderId: MSDocsHeader-MicrosoftDefender\n+page_type: conceptual\n+author: Smwasson\n+ms.author: smwasson\n+breadcrumb_path: /defender-endpoint/breadcrumb/toc.json\n+feedback_system: Standard\n+permissioned-type: public\n+feedback_product_url: https://techcommunity.microsoft.com/t5/security-compliance-and-identity/ct-p/MicrosoftSecurityandCompliance\n+ms.service: defender-endpoint\n+ms.topic: article\n+ms.date: 2026-12-15T00:00:00Z\n+ai-usage: ai-assisted\n+document_id: 5f71fcc9-ff03-e7dd-1b0f-a38b81def899\n+document_version_independent_id: 5f71fcc9-ff03-e7dd-1b0f-a38b81def899\n+original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode.md\n+site_name: Docs\n+depot_name: Learn.defender-endpoint\n+schema: Conceptual\n+toc_rel: toc.json\n+feedback_help_link_type: ''\n+feedback_help_link_url: ''\n+asset_id: microsoft-defender-endpoint-mobile-shared-device-mode\n+moniker_range_name: ''\n+source_path: defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode.md\n+github_feedback_content_git_url: https://github.com/MicrosoftDocs/defender-docs/blob/public/defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode.md\n+---\n+\n+# Microsoft Defender for Endpoint on shared mobile devices - Microsoft Defender for Endpoint\n+\n+*`In Preview`*\r\n+\r\n+This article outlines Microsoft Defender for Endpoint support for shared device mode (SDM) on Android and iOS/iPadOS, including prerequisites, supported scenarios, and references to platform-specific deployment guidance.\r\n+\r\n+Shared mobile devices are commonly used by frontline workers in retail, healthcare, logistics, and manufacturing. These organization-owned devices can be used by multiple workers across shifts for business-critical tasks such as payments, patient intake, inventory, and operational workflows. Microsoft Defender for Endpoint supports shared-device scenarios when devices are configured for Microsoft Entra shared device mode and enrolled in Microsoft Intune. This article describes the prerequisites, supported configurations, deployment resources, app experience, and steps to review shared devices in the Microsoft Defender portal.\r\n+\r\n+## Before you begin\r\n+\r\n+Before you deploy Microsoft Defender for Endpoint, complete the following prerequisites:\r\n+\r\n+- Register or configure devices for Microsoft Entra shared device mode.\r\n+- Enroll and manage the devices with Microsoft Intune.\r\n+- Assign Microsoft Authenticator, Microsoft Defender, and the required Microsoft 365 apps to the shared-device group.\r\n+\r\n+For more information about the identity experience, see [Overview of shared device mode.](/en-us/entra/identity-platform/msal-shared-devices)\r\n+\r\n+## Minimum versions\r\n+\r\n+Use the following minimum versions for Android shared devices.\r\n+\r\n+| Platform | Component | Minimum Version |\r\n+| --- | --- | --- |\r\n+| Android | Microsoft Defender for Endpoint app | 1.0.9428.0102 |\r\n+| Android | OS | Android 11 |\r\n+| Android | Microsoft Authenticator | 6.2609.6214 |\r\n+| Android | Microsoft Intune app | 2026.10.01 |\r\n+| Android | Intune Company Portal | 5.0.7136.0 |\r\n+| iOS | Microsoft Defender for Endpoint app | 1.1.82260102 |\r\n+| iOS | OS | iOS 17.0 |\r\n+| iOS | Microsoft Authenticator | 6.8.57 |\r\n+\r\n+## Supported and unsupported scenarios\r\n+\r\n+### Supported\r\n+\r\n+| Platform | Scenario |\r\n+| --- | --- |\r\n+| Android | Microsoft Entra shared device mode, Intune enrolled |\r\n+| iOS | Microsoft Entra shared device mode, Intune enrolled |\r\n+\r\n+### Not Supported\r\n+\r\n+| Platform | Scenario |\r\n+| --- | --- |\r\n+| Android | Dedicated single-purpose devices (Kiosk) |\r\n+| iOS | Microsoft Entra shared device mode, Intune enrolled: \"Without User Affinity\" and \"With User Affinity\" |\r\n+| iOS | Apple Shared iPad: Apple-federated multi-user |\r\n+\r\n+## Set up and deploy Defender on a shared device\r\n+\r\n+Before deploying Microsoft Defender for Endpoint, configure the device for Microsoft Entra shared device\r\n+\r\n+mode and enroll it in Microsoft Intune.\r\n+\r\n+Use the appropriate platform guide for detailed deployment and configuration steps:\r\n+\r\n+- [Deploy Microsoft Defender for Endpoint on Android shared devices](microsoft-defender-endpoint-mobile-shared-device-mode-android)\r\n+- [Deploy Microsoft Defender for Endpoint on iOS/iPadOS shared devices](microsoft-defender-endpoint-mobile-shared-device-mode-ios)\n\\ No newline at end of file\n",
+      "baseCommitSha": "d462427bc4dbb516f8b459e3438c74487125da20",
+      "commitSha": "0293fc2254b4058ecee88326943ba5af1b38f579",
+      "commitMessage": "Mirror Learn: 11 changed, 4 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-17 19:37:59 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode",
+      "eventId": "defender-docs:0293fc2254b4058ecee88326943ba5af1b38f579:added:defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode.md",
+      "firstSeenAt": "2026-12-17T20:17:49.332Z",
+      "englishSummary": {
+        "category": "New feature",
+        "headline": "Shared mobile device support is now documented",
+        "summary": "A new article documents Microsoft Defender for Endpoint support for shared Android and iOS/iPadOS devices, including prerequisites, minimum component versions, supported scenarios, limitations, and deployment guides.",
+        "adminImpact": "Before deployment, configure Microsoft Entra shared device mode, enroll devices in Intune, assign the required apps, and verify minimum versions and unsupported scenarios.",
+        "actionRequired": true,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-xdr/create-custom-vulnerability-rules.md",
+      "status": "added",
+      "additions": 114,
+      "deletions": 0,
+      "changes": 114,
+      "patch": "diff --git a/defender-xdr/create-custom-vulnerability-rules.md b/defender-xdr/create-custom-vulnerability-rules.md\nnew file mode 100644\nindex 0000000..42dd4a9\n--- /dev/null\n+++ b/defender-xdr/create-custom-vulnerability-rules.md\n@@ -0,0 +1,114 @@\n+---\n+title: Create custom vulnerability rules in Microsoft Defender - Microsoft Defender XDR | Microsoft Learn\n+description: Define custom vulnerability rules with advanced hunting queries so Defender can consider organization-specific vulnerabilities for Vulnerability Shielding.\n+canonicalUrl: https://learn.microsoft.com/en-us/defender-xdr/create-custom-vulnerability-rules\n+platformId: b2eb501d-8d36-7b1c-1f1b-6e9e6052c3d7\n+locale: en-us\n+uhfHeaderId: MSDocsHeader-MicrosoftDefender\n+page_type: conceptual\n+author: NoaDocs\n+ms.author: nonutkev\n+breadcrumb_path: /defender-xdr/breadcrumb/toc.json\n+permissioned-type: public\n+feedback_system: Standard\n+feedback_product_url: https://techcommunity.microsoft.com/t5/microsoft-365-defender/bd-p/MicrosoftThreatProtection\n+ms.service: defender-xdr\n+ms.topic: how-to\n+ms.date: 2026-12-16T00:00:00Z\n+ms.localizationpriority: medium\n+ms.collection: m365-security\n+ai-usage: ai-generated\n+ms.custom: msecd-doc-authoring-1032\n+document_id: 9b6c2d6a-c3af-24c3-0e51-48350ffed4fc\n+document_version_independent_id: 9b6c2d6a-c3af-24c3-0e51-48350ffed4fc\n+original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-xdr/create-custom-vulnerability-rules.md\n+site_name: Docs\n+depot_name: MSDN.defender-xdr\n+schema: Conceptual\n+toc_rel: toc.json\n+feedback_help_link_type: ''\n+feedback_help_link_url: ''\n+asset_id: create-custom-vulnerability-rules\n+moniker_range_name: ''\n+source_path: defender-xdr/create-custom-vulnerability-rules.md\n+github_feedback_content_git_url: https://github.com/MicrosoftDocs/defender-docs/blob/public/defender-xdr/create-custom-vulnerability-rules.md\n+---\n+\n+# Create custom vulnerability rules in Microsoft Defender - Microsoft Defender XDR\n+\n+Create custom vulnerability rules to identify applications and assets that you consider vulnerable, including vulnerabilities without a CVE. Use a KQL query over advanced hunting data to identify vulnerable devices and the full image paths of vulnerable executables.\r\n+\r\n+Defender's predictive shielding engine uses custom vulnerabilities to protect vulnerable processes during an active attack. With Application Attack Path Shielding, Microsoft Defender for Endpoint can automatically block communication from a compromised device to a specific vulnerable process on a network-reachable target. This action protects against exploitation of critical or custom vulnerabilities while leaving other connections unaffected. For more information, see [Predictive shielding in Microsoft Defender](shield-predict-threats).\r\n+\r\n+Custom vulnerabilities are available in preview. Use them for software or code vulnerabilities that pose a server-side Remote Code Execution (RCE) risk. For example, identify an in-house application with a flaw found during a penetration test or code review. You can also identify legacy server software that you can't patch quickly.\r\n+\r\n+Before you begin, confirm device onboarding, advanced hunting access, and device-remediation permissions.\r\n+\r\n+## Prerequisites\r\n+\r\n+- Devices identified by the rule are onboarded to Microsoft Defender for Endpoint.\r\n+- Access to the advanced hunting data used by your query. For access requirements, see [Get access to advanced hunting](advanced-hunting-overview#get-access).\r\n+- Permission to take remediation actions on devices. In Microsoft Defender unified role-based access control (RBAC), use **Security operations** &gt; **Security data** &gt; **Response (manage)**. For details, see [Unified RBAC permissions](custom-permissions-details#security-operations--security-data). In legacy Defender for Endpoint RBAC, the equivalent permission is **Active remediation actions - Security operations**. See [Map legacy permissions to unified RBAC](compare-rbac-roles#microsoft-defender-for-endpoint-and-defender-vulnerability-management).\r\n+\r\n+Important\r\n+\r\n+Some information in this article relates to a prereleased product which may be substantially modified before it's commercially released. Microsoft makes no warranties, expressed or implied, with respect to the information provided here.\r\n+\r\n+## Prepare a query to identify vulnerable executables\r\n+\r\n+The query defines which devices and executable paths Defender considers vulnerable. You can use tables available in advanced hunting.\r\n+\r\n+1. Write a KQL query that identifies the vulnerable executables and their devices.\r\n+2. Include at least the following values in the query results:\r\n+\r\n+    - The device ID of the vulnerable device.\r\n+    - The full image path of the vulnerable executable.\r\n+\r\n+    You map these columns to the required device and path fields when you create the rule. For example, the following query returns `DeviceId` and `FullImagePath`, along with `DeviceName`.\r\n+3. If you use the following example, replace the hash placeholders with the SHA1 hashes of the vulnerable library builds you want to identify. The query finds processes that loaded those builds, such as a vulnerable bundled copy of OpenSSL.\r\n+\r\n+    ```kusto\r\n+    let ImagePath = (folder:string, file:string) { tolower(iff(folder endswith file, folder, strcat(folder, @\"\\\", file))) };\r\n+    DeviceImageLoadEvents\r\n+    | where SHA1 in (\"<vulnerable_dll_hash_1>\", \"<vulnerable_dll_hash_2>\")\r\n+    | extend FullImagePath = ImagePath(InitiatingProcessFolderPath, InitiatingProcessFileName)\r\n+    | distinct DeviceId, DeviceName, FullImagePath\r\n+    ```\r\n+\r\n+## Create a rule in asset rule management\r\n+\r\n+Create the rule under Microsoft Defender XDR settings to define the vulnerability and map the query results.\r\n+\r\n+1. Sign in to the [Microsoft Defender portal](https://security.microsoft.com).\r\n+2. Select **Settings** &gt; **Microsoft Defender XDR** &gt; **Asset rule management**.\r\n+3. Select **Create new rule** &gt; **Custom vulnerability rule**.\r\n+4. Enter a **Name** and **Description** for the vulnerability, and select **Next**.\r\n+5. Enter the KQL query that identifies the vulnerable devices and executable paths.\r\n+6. Map the query's device ID column to the required device field. Map its full image path column to the required path field. For the example query, use `DeviceId` and `FullImagePath`, respectively.\r\n+7. Review the configuration and create the rule.\r\n+\r\n+## Create a rule from advanced hunting\r\n+\r\n+You can also start creating a custom vulnerability rule from advanced hunting, next to the custom detection creation button.\r\n+\r\n+1. Open advanced hunting in the [Microsoft Defender portal](https://security.microsoft.com).\r\n+2. Select **Create custom vulnerability rule** next to the custom detection button.\r\n+3. Complete the name, description, query, column mapping, and review steps described in Create a rule in asset rule management.\r\n+\r\n+A custom vulnerability rule identifies vulnerable devices and executables for shielding. It isn't a custom detection rule for detecting suspicious activity.\r\n+\r\n+## Verify the rule\r\n+\r\n+Confirm that the rule was created before expecting Defender to consider the identified devices and processes for shielding.\r\n+\r\n+1. Go to **Settings** &gt; **Microsoft Defender XDR** &gt; **Asset rule management**.\r\n+2. Confirm that the custom vulnerability rule appears in the list.\r\n+3. Allow up to 10 minutes for Defender to receive the newly defined vulnerable devices and processes.\r\n+\r\n+The rule evaluates the last 14 days of data and runs every six hours.\r\n+\r\n+## Understand when shielding applies\r\n+\r\n+Defender's shielding engine considers custom vulnerabilities alongside the CVEs it supports. Creating a rule doesn't block anything or change the device. Vulnerability Shielding applies only when Defender detects an active attack and identifies a suitable protection plan. It protects the vulnerable process path on the target device rather than isolating the entire device.\r\n+\r\n+For more information, see [Predictive shielding in Microsoft Defender](shield-predict-threats).\n\\ No newline at end of file\n",
+      "baseCommitSha": "d462427bc4dbb516f8b459e3438c74487125da20",
+      "commitSha": "0293fc2254b4058ecee88326943ba5af1b38f579",
+      "commitMessage": "Mirror Learn: 11 changed, 4 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-17 19:37:59 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-xdr/create-custom-vulnerability-rules.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-xdr/create-custom-vulnerability-rules",
+      "eventId": "defender-docs:0293fc2254b4058ecee88326943ba5af1b38f579:added:defender-xdr/create-custom-vulnerability-rules.md",
+      "firstSeenAt": "2026-12-17T20:17:49.425Z",
+      "englishSummary": {
+        "category": "New feature",
+        "headline": "Microsoft Defender documents custom vulnerability rules",
+        "summary": "The article explains how to use KQL over Advanced Hunting data to identify vulnerable devices and executable paths, including vulnerabilities without CVEs, for Vulnerability Shielding. It lists device onboarding, Advanced Hunting access, and remediation permissions as prerequisites.",
+        "adminImpact": "Administrators can account for organization-specific vulnerabilities, such as flaws in in-house applications, and use them in Defender protection workflows.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    }
+  ],
   "modifiedFiles": [
     {
       "filename": "defender-for-cloud-apps/manage-admins.md",
@@ -78,20 +183,336 @@
         "generatedBy": "openai",
         "model": "gpt-5.6-luna"
       }
+    },
+    {
+      "filename": "defender-endpoint/respond-machine-alerts.md",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 2,
+      "changes": 12,
+      "patch": "diff --git a/defender-endpoint/respond-machine-alerts.md b/defender-endpoint/respond-machine-alerts.md\nindex b8611be..96ff500 100644\n--- a/defender-endpoint/respond-machine-alerts.md\n+++ b/defender-endpoint/respond-machine-alerts.md\n@@ -15,14 +15,14 @@ feedback_product_url: https://techcommunity.microsoft.com/t5/security-compliance\n ms.service: defender-endpoint\n ms.subservice: edr\n ms.localizationpriority: medium\n-ms.date: 2026-07-23T00:00:00Z\n+ms.date: 2026-12-16T00:00:00Z\n ms.collection:\n - m365-security\n - tier2\n - mde-edr\n ms.topic: how-to\n ai-usage: ai-assisted\n-ms.custom: msecd-doc-authoring-1016\n+ms.custom: msecd-doc-authoring-1033\n document_id: b1f34a64-3009-5ec1-6d42-6067776b4136\n document_version_independent_id: b1f34a64-3009-5ec1-6d42-6067776b4136\n original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-endpoint/respond-machine-alerts.md\n@@ -552,6 +552,14 @@ After the action is applied, you can view the action impact in the incident grap\n \r\n To view the current status of the Safeboot hardening action and other actions, see [Track the action status in the Activities tab (Preview)](/en-us/defender-xdr/autoad-results#track-the-action-status-in-the-activities-tab-preview).\r\n \r\n+## Application Attack Path Shielding - predictive shielding (Preview)\r\n+\r\n+As part of the [predictive shielding](/en-us/defender-xdr/shield-predict-threats) (Preview) feature, Defender for Endpoint automatically applies Application Attack Path Shielding. The action blocks communication from a compromised device to a specific vulnerable process on a network-reachable target. It protects against exploitation of critical or custom vulnerabilities while leaving other connections unaffected.\r\n+\r\n+After the action is applied, you can view its impact in the incident graph and track it in the Action center. You can also investigate with advanced hunting. For more information, see [Manage predictive shielding actions](/en-us/defender-xdr/shield-predict-threats-manage).\r\n+\r\n+To view the current status of Application Attack Path Shielding and other actions, see [Track the action status in the Activities tab (Preview)](/en-us/defender-xdr/autoad-results#track-the-action-status-in-the-activities-tab-preview).\r\n+\r\n ## Consult a threat expert\r\n \r\n You can consult a Microsoft threat expert for more insights about a compromised or potentially compromised device. Microsoft Threat Experts work with you directly from the Defender portal for a timely and accurate response. Experts help you understand complex threats, targeted attack alerts, and threat intelligence shown on your portal dashboard.\r\n",
+      "baseCommitSha": "d462427bc4dbb516f8b459e3438c74487125da20",
+      "commitSha": "0293fc2254b4058ecee88326943ba5af1b38f579",
+      "commitMessage": "Mirror Learn: 11 changed, 4 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-17 19:37:59 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-endpoint/respond-machine-alerts.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts",
+      "eventId": "defender-docs:0293fc2254b4058ecee88326943ba5af1b38f579:modified:defender-endpoint/respond-machine-alerts.md",
+      "firstSeenAt": "2026-12-17T20:17:49.344Z",
+      "englishSummary": {
+        "category": "Public preview",
+        "headline": "Application Attack Path Shielding documented for predictive shielding",
+        "summary": "The documentation now describes an automatic action that blocks communication from a compromised device to a specific vulnerable process on a network-reachable target. Administrators can review its impact in the incident graph, Action center, and Activities tab, and investigate it with advanced hunting.",
+        "adminImpact": "No administrator action is required; use the documented views to monitor and investigate shielding actions.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-endpoint/whats-new-in-microsoft-defender-endpoint.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "patch": "diff --git a/defender-endpoint/whats-new-in-microsoft-defender-endpoint.md b/defender-endpoint/whats-new-in-microsoft-defender-endpoint.md\nindex b8c7aef..fa6c86f 100644\n--- a/defender-endpoint/whats-new-in-microsoft-defender-endpoint.md\n+++ b/defender-endpoint/whats-new-in-microsoft-defender-endpoint.md\n@@ -48,6 +48,7 @@ Learn more about [Preview features](/en-us/defender-xdr/preview).\n \r\n | Type | Feature | Preview/GA | Description |\r\n | --- | --- | --- | --- |\r\n+| Feature | [New network protection feature for Microsoft Defender for Endpoint on Linux](network-protection-linux) | Preview | The new network protection feature on Linux provides out-of-the-box visibility into outbound network connections and DNS activity, including the process behind each one, with minimal resource impact. Suspicious activity, such as command-and-control (C2) communication and data exfiltration, is now surfaced as alerts and incidents, enabling security teams to respond to attacks quickly. With advanced hunting, you can also trace past connections to malicious IPs and domains to understand the full scope of an attack.**Available in Defender for Endpoint on Linux version 101.26072.0004 and above in the Insiders-Slow channel. With the introduction of the new network protection capabilities, the legacy network protection feature for Linux (preview) will no longer be supported starting with version 101.27012.\\*.** For details, see [Deprecation of the legacy network protection feature](network-protection-linux#deprecation-of-the-legacy-network-protection-feature). |\r\n | Feature | [Local AI agent discovery on Linux and WSL](local-agent-discovery-overview) | Preview | Discover supported local AI agents and their configured MCP servers on onboarded Linux, and investigate them in the AI agent inventory and advanced hunting. Linux requires Microsoft Defender version 101.26102.0001 or later. MCP server configuration discovery on Linux requires devices to be in the Insiders-Slow update channel. MCP server configuration discovery isn't currently supported on WSL. See the [discovery prerequisites](discover-local-ai-agents#prerequisites) and [support matrix](ai-agent-support-matrix). |\r\n | Release - macOS | Build 101.26102.0009 | GA | Release version 20.126102.9.0 released: See [enhancements and features for this release](microsoft-defender-endpoint-releases#macos--december-2026--101261020009). |\r\n | Feature | Microsoft Defender support for Linux Desktops | GA | **Microsoft Defender for Endpoint now extends support to Linux desktops .** All Linux distributions currently supported on servers are also supported on Linux desktops. Deployment methods and security capabilities remain consistent across both Linux servers and desktops. For details on licensing and supported distributions, see [prerequisites for Microsoft Defender on Linux](mde-linux-prerequisites#license-requirements)**Available in Microsoft Defender for Endpoint on Linux version 101.26102.0001 and above** |\r\n",
+      "baseCommitSha": "d462427bc4dbb516f8b459e3438c74487125da20",
+      "commitSha": "0293fc2254b4058ecee88326943ba5af1b38f579",
+      "commitMessage": "Mirror Learn: 11 changed, 4 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-17 19:37:59 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-endpoint/whats-new-in-microsoft-defender-endpoint.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-endpoint/whats-new-in-microsoft-defender-endpoint",
+      "eventId": "defender-docs:0293fc2254b4058ecee88326943ba5af1b38f579:modified:defender-endpoint/whats-new-in-microsoft-defender-endpoint.md",
+      "firstSeenAt": "2026-12-17T20:17:49.367Z",
+      "englishSummary": {
+        "category": "New feature",
+        "headline": "Linux network protection is now documented",
+        "summary": "The Defender for Endpoint what's new page now describes Linux network protection, which provides visibility into outbound network connections and DNS activity, including the process behind each connection.",
+        "adminImpact": "Linux administrators can evaluate this capability for improved network activity visibility. No administrator action is specified.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-for-cloud/defender-portal/connect-azure-environments-defender-portal.md",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 3,
+      "changes": 9,
+      "patch": "diff --git a/defender-for-cloud/defender-portal/connect-azure-environments-defender-portal.md b/defender-for-cloud/defender-portal/connect-azure-environments-defender-portal.md\nindex 5ad8607..fae95bd 100644\n--- a/defender-for-cloud/defender-portal/connect-azure-environments-defender-portal.md\n+++ b/defender-for-cloud/defender-portal/connect-azure-environments-defender-portal.md\n@@ -16,6 +16,7 @@ author: kerencarmeli80\n ms.author: kerencarmeli\n ms.service: defender-for-cloud\n ms.topic: how-to\n+ms.custom: msecd-doc-authoring-1032\n ms.date: 2026-07-28T00:00:00Z\n ai-usage: ai-assisted\n document_id: d4e5c7b8-90a1-0371-765c-7a6d54084dc2\n@@ -74,12 +75,14 @@ To connect an Azure environment:\n 4. Select **Connector page**.\r\n 5. Under **Microsoft Azure**, select **Connect**.\r\n 6. Optionally, enter a display name for the connector.\r\n-7. Select whether you want to connect a **Management Group** or **Subscription**.\r\n-8. Enter the management group ID or subscription ID, depending on the environment type you selected.\r\n+7. Select whether you want to connect a **Tenant Root group**, **Management Group**, or **Subscription**.\r\n+8. If you selected **Management Group** or **Subscription**, enter the corresponding ID.\r\n \r\n     If you don't enter a display name, this ID is used instead.\r\n+\r\n+    For **Tenant Root group**, this step is automatic and requires no input.\r\n 9. Select **Next**.\r\n-10. Select the capabilities that you want to enable for the environment:\r\n+10. **Advanced:** Under **Access and permissions (advanced)**, select the capabilities that you want to enable for the environment:\r\n \r\n     - **Discovery** identifies resources and builds the cloud inventory.\r\n     - **Agent deployment** deploys and manages agents in the environment.\r\n",
+      "baseCommitSha": "d462427bc4dbb516f8b459e3438c74487125da20",
+      "commitSha": "0293fc2254b4058ecee88326943ba5af1b38f579",
+      "commitMessage": "Mirror Learn: 11 changed, 4 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-17 19:37:59 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-for-cloud/defender-portal/connect-azure-environments-defender-portal.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-portal/connect-azure-environments-defender-portal",
+      "eventId": "defender-docs:0293fc2254b4058ecee88326943ba5af1b38f579:modified:defender-for-cloud/defender-portal/connect-azure-environments-defender-portal.md",
+      "firstSeenAt": "2026-12-17T20:17:49.376Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Azure connection steps now include Tenant Root group",
+        "summary": "The instructions add Tenant Root group as an environment option. Selecting it requires no ID; management groups and subscriptions still require their corresponding ID. Capabilities are now documented under “Access and permissions (advanced).”",
+        "adminImpact": "Administrators connecting Azure environments should follow the revised selection and ID-entry steps. No action is required.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-xdr/advanced-hunting-disruptionandresponseevents-table.md",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 1,
+      "changes": 4,
+      "patch": "diff --git a/defender-xdr/advanced-hunting-disruptionandresponseevents-table.md b/defender-xdr/advanced-hunting-disruptionandresponseevents-table.md\nindex 19cd81f..2f7d598 100644\n--- a/defender-xdr/advanced-hunting-disruptionandresponseevents-table.md\n+++ b/defender-xdr/advanced-hunting-disruptionandresponseevents-table.md\n@@ -19,10 +19,11 @@ ms.collection:\n - m365-security\n - tier3\n ms.custom:\n+- msecd-doc-authoring-1033\n - cx-ti\n - cx-ah\n ms.topic: reference\n-ms.date: 2026-12-13T00:00:00Z\n+ms.date: 2026-12-15T00:00:00Z\n document_id: 0f63ce17-414b-20da-8290-86e87b52c092\n document_version_independent_id: 0f63ce17-414b-20da-8290-86e87b52c092\n original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-xdr/advanced-hunting-disruptionandresponseevents-table.md\n@@ -133,6 +134,7 @@ Columns and values marked (Preview) are in public preview and might change befor\n | `SafeBootGuardPolicyRemoved` | Removes the Safe Boot Guard policy from the device. | Predictive shielding |\r\n | `GroupPolicyHardeningPolicyApplied` | Applies the Group Policy Hardening policy to the device. | Predictive shielding |\r\n | `GroupPolicyHardeningPolicyRemoved` | Removes the Group Policy Hardening policy from the device. | Predictive shielding |\r\n+| `VulnerabilityAppShieldingPolicyApplied` | Applies the Application Attack Path Shielding policy to the device. | Predictive shielding |\r\n \r\n ## Action request events (Preview)\r\n \r\n",
+      "baseCommitSha": "d462427bc4dbb516f8b459e3438c74487125da20",
+      "commitSha": "0293fc2254b4058ecee88326943ba5af1b38f579",
+      "commitMessage": "Mirror Learn: 11 changed, 4 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-17 19:37:59 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-xdr/advanced-hunting-disruptionandresponseevents-table.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-disruptionandresponseevents-table",
+      "eventId": "defender-docs:0293fc2254b4058ecee88326943ba5af1b38f579:modified:defender-xdr/advanced-hunting-disruptionandresponseevents-table.md",
+      "firstSeenAt": "2026-12-17T20:17:49.385Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Advanced hunting table adds a vulnerability shielding event",
+        "summary": "The table now documents `VulnerabilityAppShieldingPolicyApplied`, describing when the Application Attack Path Shielding policy is applied to a device under Predictive shielding. The page date was also updated.",
+        "adminImpact": "Administrators can use this event name and description when reviewing relevant advanced hunting data. No action is required.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-xdr/advanced-hunting-overview.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 2,
+      "changes": 6,
+      "patch": "diff --git a/defender-xdr/advanced-hunting-overview.md b/defender-xdr/advanced-hunting-overview.md\nindex b8e941a..10e0cea 100644\n--- a/defender-xdr/advanced-hunting-overview.md\n+++ b/defender-xdr/advanced-hunting-overview.md\n@@ -22,9 +22,9 @@ ms.custom:\n - cx-ti\n - cx-ah\n - seo-marvel-apr2020\n-- msecd-doc-authoring-1030\n+- msecd-doc-authoring-1032\n ms.topic: overview\n-ms.date: 2026-11-09T00:00:00Z\n+ms.date: 2026-12-16T00:00:00Z\n ai-usage: ai-assisted\n document_id: 24fc4809-527a-f593-b08e-7e5c3ce3a137\n document_version_independent_id: 24fc4809-527a-f593-b08e-7e5c3ce3a137\n@@ -51,6 +51,8 @@ Advanced hunting supports two modes: guided and advanced. Use [guided mode](adva\n \r\n You can use the same threat hunting queries to build custom detection rules. These rules run automatically to check for and then respond to suspected breach activity, misconfigured machines, and other findings.\r\n \r\n+You can also [create custom vulnerability rules](create-custom-vulnerability-rules) (Preview) to identify vulnerable devices and processes. Defender can use the identified vulnerabilities for [predictive shielding](shield-predict-threats) during an active attack.\r\n+\r\n Advanced hunting supports queries that check a broader data set coming from:\r\n \r\n - Microsoft Defender for Endpoint\r\n",
+      "baseCommitSha": "d462427bc4dbb516f8b459e3438c74487125da20",
+      "commitSha": "0293fc2254b4058ecee88326943ba5af1b38f579",
+      "commitMessage": "Mirror Learn: 11 changed, 4 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-17 19:37:59 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-xdr/advanced-hunting-overview.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-overview",
+      "eventId": "defender-docs:0293fc2254b4058ecee88326943ba5af1b38f579:modified:defender-xdr/advanced-hunting-overview.md",
+      "firstSeenAt": "2026-12-17T20:17:49.393Z",
+      "englishSummary": {
+        "category": "New feature",
+        "headline": "Advanced hunting overview adds custom vulnerability rules",
+        "summary": "The overview now documents preview custom vulnerability rules for identifying vulnerable devices and processes, which Defender can use for predictive shielding during an active attack.",
+        "adminImpact": "Administrators can review these capabilities when assessing vulnerability identification and attack protection options.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-xdr/automatic-attack-disruption.md",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 1,
+      "changes": 6,
+      "patch": "diff --git a/defender-xdr/automatic-attack-disruption.md b/defender-xdr/automatic-attack-disruption.md\nindex edd3a66..66c8064 100644\n--- a/defender-xdr/automatic-attack-disruption.md\n+++ b/defender-xdr/automatic-attack-disruption.md\n@@ -21,7 +21,8 @@ ms.collection:\n - usx-security\n ms.topic: concept-article\n ai-usage: ai-assisted\n-ms.date: 2026-06-11T00:00:00Z\n+ms.date: 2026-12-15T00:00:00Z\n+ms.custom: msecd-doc-authoring-1033\n document_id: e2a2fcc5-295f-80e4-4192-13023e5f5e67\n document_version_independent_id: e2a2fcc5-295f-80e4-4192-13023e5f5e67\n original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-xdr/automatic-attack-disruption.md\n@@ -75,6 +76,8 @@ Defender validates detectors in audit mode before broad release and gradually de\n \r\n Microsoft security experts continuously review disruption activity, monitor anomalies, and assess impact to preserve high detection quality over time.\r\n \r\n+These detector-validation practices apply to Defender-authored detections. If you enable protection for custom detections, use only rules that identify compromised assets with high confidence. Attack disruption can automatically contain the assets identified by your rule.\r\n+\r\n In addition, all automatic actions can be undone by your security team, so you maintain full control over your environment. For more information, see [Details and results of an automatic attack disruption action](autoad-results).\r\n \r\n If you have critical assets that shouldn't be automatically contained, you can configure exclusions for supported users, devices, and IP addresses. For guidance, see [Exclude assets from automated response actions](automatic-attack-disruption-exclusions).\r\n@@ -108,6 +111,7 @@ For containment actions, Defender for Endpoint applies a containment policy on a\n | [Safeboot hardening](/en-us/defender-endpoint/respond-machine-alerts#safeboot-hardening) | Predictive shielding | Defender for Endpoint | Applies preventive hardening to block potential tampering through Safe Mode reboots. |\r\n | [GPO hardening](/en-us/defender-endpoint/respond-machine-alerts#gpo-hardening) | Predictive shielding | Defender for Endpoint | Applies preventive hardening to block potential Group Policy abuse. |\r\n | [Proactive user containment](/en-us/defender-endpoint/respond-machine-alerts#contain-user-from-the-network) | Predictive shielding | Defender for Endpoint | Proactively contains a user account to prevent potential misuse before an incident escalates, focusing on users identified as high risk through prediction logic. |\r\n+| [Application Attack Path Shielding](/en-us/defender-endpoint/respond-machine-alerts#automatically-apply-app-exposure-shielding-predictive-shielding) | Predictive shielding | Defender for Endpoint | Blocks a compromised source device from communicating with a specific vulnerable process on a network-reachable target device. Other connections remain unaffected by this action. |\r\n | [Attach deny policy to AWS user](/en-us/azure/sentinel/aws-disruption) | Attack disruption | Microsoft Sentinel (AWS connector) | Attaches a deny policy to a compromised AWS IAM user or federated role to revoke permissions and block further access to AWS resources. |\r\n | [Suspend user in Okta](okta-attack-disruption) | Attack disruption | Microsoft Sentinel (Okta connector) | Suspends a compromised Okta user account to temporarily deactivate the account and block login and activity until the suspension is lifted. |\r\n \r\n",
+      "baseCommitSha": "d462427bc4dbb516f8b459e3438c74487125da20",
+      "commitSha": "0293fc2254b4058ecee88326943ba5af1b38f579",
+      "commitMessage": "Mirror Learn: 11 changed, 4 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-17 19:37:59 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-xdr/automatic-attack-disruption.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-xdr/automatic-attack-disruption",
+      "eventId": "defender-docs:0293fc2254b4058ecee88326943ba5af1b38f579:modified:defender-xdr/automatic-attack-disruption.md",
+      "firstSeenAt": "2026-12-17T20:17:49.402Z",
+      "englishSummary": {
+        "category": "New feature",
+        "headline": "Application Attack Path Shielding and custom-detection guidance added",
+        "summary": "The documentation now lists Application Attack Path Shielding as predictive shielding in Defender for Endpoint and explains that it blocks a compromised source device from communicating with a vulnerable network process. It also advises using only high-confidence custom detection rules when protection is enabled because attack disruption can automatically contain identified assets.",
+        "adminImpact": "Review protected custom detection rules and ensure they identify compromised assets with high confidence.",
+        "actionRequired": true,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-xdr/configure-asset-rules.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 4,
+      "changes": 8,
+      "patch": "diff --git a/defender-xdr/configure-asset-rules.md b/defender-xdr/configure-asset-rules.md\nindex 5772df0..d4788d0 100644\n--- a/defender-xdr/configure-asset-rules.md\n+++ b/defender-xdr/configure-asset-rules.md\n@@ -1,5 +1,5 @@\n ---\n-title: Create dynamic rules for devices in asset rule management - Microsoft Defender XDR | Microsoft Learn\n+title: Create tagging rules in Microsoft Defender XDR - Microsoft Defender XDR | Microsoft Learn\n description: Use asset rule management in Microsoft Defender for Endpoint to configure dynamic tagging for devices.\n canonicalUrl: https://learn.microsoft.com/en-us/defender-xdr/configure-asset-rules\n platformId: 1d206147-1fd5-39fc-6392-b50efbae3055\n@@ -18,9 +18,9 @@ ms.collection:\n - m365-security\n - tier2\n ms.topic: how-to\n-ms.date: 2026-07-02T00:00:00Z\n+ms.date: 2026-12-16T00:00:00Z\n ai-usage: ai-assisted\n-ms.custom: msecd-doc-authoring-1016\n+ms.custom: msecd-doc-authoring-1032\n document_id: cec1bb9a-699f-339f-df5f-6479cff9f451\n document_version_independent_id: cec1bb9a-699f-339f-df5f-6479cff9f451\n original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-xdr/configure-asset-rules.md\n@@ -36,7 +36,7 @@ source_path: defender-xdr/configure-asset-rules.md\n github_feedback_content_git_url: https://github.com/MicrosoftDocs/defender-docs/blob/public/defender-xdr/configure-asset-rules.md\n ---\n \n-# Create dynamic rules for devices in asset rule management - Microsoft Defender XDR\n+# Create tagging rules in Microsoft Defender XDR - Microsoft Defender XDR\n \n Important\r\n \r\n",
+      "baseCommitSha": "d462427bc4dbb516f8b459e3438c74487125da20",
+      "commitSha": "0293fc2254b4058ecee88326943ba5af1b38f579",
+      "commitMessage": "Mirror Learn: 11 changed, 4 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-17 19:37:59 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-xdr/configure-asset-rules.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-xdr/configure-asset-rules",
+      "eventId": "defender-docs:0293fc2254b4058ecee88326943ba5af1b38f579:modified:defender-xdr/configure-asset-rules.md",
+      "firstSeenAt": "2026-12-17T20:17:49.411Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Asset rules guidance renamed to tagging rules",
+        "summary": "The page title and heading changed from creating dynamic device rules in asset rule management to creating tagging rules in Microsoft Defender XDR. The publication date and custom metadata were also updated.",
+        "adminImpact": "No administrator action is indicated.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-xdr/configure-attack-disruption.md",
+      "status": "modified",
+      "additions": 13,
+      "deletions": 3,
+      "changes": 16,
+      "patch": "diff --git a/defender-xdr/configure-attack-disruption.md b/defender-xdr/configure-attack-disruption.md\nindex 55f2bbc..dbb1235 100644\n--- a/defender-xdr/configure-attack-disruption.md\n+++ b/defender-xdr/configure-attack-disruption.md\n@@ -15,12 +15,12 @@ feedback_product_url: https://techcommunity.microsoft.com/t5/microsoft-365-defen\n ms.topic: how-to\n ms.service: defender-xdr\n ms.localizationpriority: medium\n-ms.date: 2026-08-07T00:00:00Z\n+ms.date: 2026-12-16T00:00:00Z\n ms.collection:\n - m365-security\n - tier2\n ms.custom:\n-- msecd-doc-authoring-1015\n+- msecd-doc-authoring-1032\n - autoir\n - admindeeplinkDEFENDER\n - sfi-ga-nochange\n@@ -154,4 +154,14 @@ Review [manage mailbox auditing](/en-us/purview/audit-mailboxes) to learn about\n Your Microsoft Sentinel analytic workspace must be connected to the unified security operations portal to enable attack disruption actions for Okta and AWS.\r\n \r\n - For Okta integration and setup steps, see [Enable attack disruption actions in Okta with Microsoft Sentinel](okta-attack-disruption).\r\n-- For AWS integration and setup steps, see [Enable attack disruption actions on AWS with Microsoft Sentinel](/en-us/azure/sentinel/aws-disruption?toc=/defender-xdr/toc.json&amp;bc=/defender-xdr/breadcrumb/toc.json).\n\\ No newline at end of file\n+- For AWS integration and setup steps, see [Enable attack disruption actions on AWS with Microsoft Sentinel](/en-us/azure/sentinel/aws-disruption?toc=/defender-xdr/toc.json&amp;bc=/defender-xdr/breadcrumb/toc.json).\r\n+\r\n+## Enable protection for custom detections\r\n+\r\n+Use a high-confidence custom detection to trigger attack disruption, predictive shielding, or both. This option requires permissions to create or edit custom detections and configure their actions.\r\n+\r\n+1. Create or edit a custom detection and map the impacted asset to its ID.\r\n+2. In **Automated actions**, enable **Attack Disruption**, **Shielding**, or both.\r\n+3. Set the scope to **All devices**, review the configuration, and save the rule.\r\n+\r\n+Protection actions are conditional and can target a different device from the one that triggered the detection. For requirements, limitations, and configuration steps, see [Configure protection actions](custom-detection-rules#configure-protection-actions).\n\\ No newline at end of file\n",
+      "baseCommitSha": "d462427bc4dbb516f8b459e3438c74487125da20",
+      "commitSha": "0293fc2254b4058ecee88326943ba5af1b38f579",
+      "commitMessage": "Mirror Learn: 11 changed, 4 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-17 19:37:59 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-xdr/configure-attack-disruption.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-xdr/configure-attack-disruption",
+      "eventId": "defender-docs:0293fc2254b4058ecee88326943ba5af1b38f579:modified:defender-xdr/configure-attack-disruption.md",
+      "firstSeenAt": "2026-12-17T20:17:49.421Z",
+      "englishSummary": {
+        "category": "New feature",
+        "headline": "Custom detections can trigger protection actions",
+        "summary": "The documentation now explains how to configure high-confidence custom detections to trigger Attack Disruption, Shielding, or both, including asset mapping and device scope.",
+        "adminImpact": "Administrators need appropriate permissions to create or edit custom detections and configure these actions.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-xdr/custom-detection-rules.md",
+      "status": "modified",
+      "additions": 40,
+      "deletions": 3,
+      "changes": 43,
+      "patch": "diff --git a/defender-xdr/custom-detection-rules.md b/defender-xdr/custom-detection-rules.md\nindex 5cc1242..b19788b 100644\n--- a/defender-xdr/custom-detection-rules.md\n+++ b/defender-xdr/custom-detection-rules.md\n@@ -21,13 +21,13 @@ ms.collection:\n - m365initiative-m365-defender\n - tier2\n ms.custom:\n-- msecd-doc-authoring-1014\n+- msecd-doc-authoring-1033\n - sfi-ga-nochange\n - cx-ti\n - cx-ah\n - sfi-image-nochange\n ms.topic: how-to\n-ms.date: 2026-11-15T00:00:00Z\n+ms.date: 2026-12-16T00:00:00Z\n ai-usage: ai-assisted\n document_id: 889233db-f43a-794c-5a31-24ee96a226be\n document_version_independent_id: 889233db-f43a-794c-5a31-24ee96a226be\n@@ -444,6 +444,8 @@ Microsoft Defender correlation activities can link other alerts or merge existin\n \r\n In **Automated actions**, if your custom detection rule uses Defender data, it can automatically take actions on devices, files, users, or emails that the query returns.\r\n \r\n+You can also configure protection actions to trigger attack disruption, predictive shielding, or both. You can configure protection actions and remediation actions on the same rule.\r\n+\r\n [![Screenshot that shows actions for custom detections in the Microsoft Defender portal.](media/custom-detection-rules/ah-custom-actions.png)](media/custom-detection-rules/ah-custom-actions.png#lightbox)\r\n \r\n #### Actions on devices\r\n@@ -494,6 +496,41 @@ For more information on user actions, see [Remediation actions in Microsoft Defe\n \r\n The columns `NetworkMessageId` and `RecipientEmailAddress` must be present in the output results of the query to apply actions to email messages.\r\n \r\n+#### Configure protection actions\r\n+\r\n+Note\r\n+\r\n+Protection actions for custom detections are in preview.\r\n+\r\n+Protection-enabled custom detections let you use your own detection logic to trigger attack disruption or predictive shielding, even when Defender hasn't independently identified an active attack. Defender evaluates the attack context and determines whether a suitable protection action is available. An alert doesn't guarantee that an action occurs.\r\n+\r\n+Custom detections, attack disruption, and shielding have distinct roles:\r\n+\r\n+- **Custom detection** identifies compromised assets by using your detection logic.\r\n+- **Attack Disruption**, when enabled, contains the compromised assets identified by your rule.\r\n+- **Shielding**, when enabled, applies suitable predictive shielding controls to related assets in your environment. These include connected devices that the attacker could reach next. Protection isn't limited to the compromised assets returned by your query.\r\n+\r\n+Important\r\n+\r\n+Enable protection only for detections that identify compromised assets with high confidence. Attack disruption can automatically contain the assets identified by your rule and affect connectivity.\r\n+\r\n+To enable protection, you need permissions to create or edit custom detections and configure their actions. Your permissions must include access to all devices required by the rule's scope.\r\n+\r\n+To configure protection for a new or existing custom detection:\r\n+\r\n+1. Create a detection rule, or [edit an existing rule](custom-detection-manage#view-rule-details-modify-rule-and-run-rule).\r\n+2. Configure the query and alert settings, including mapping the impacted asset to its ID.\r\n+3. In **Automated actions**, enable **Attack Disruption**, **Shielding**, or both.\r\n+4. Set the rule scope to **All devices**.\r\n+5. Review the configuration and save the rule.\r\n+\r\n+When you select **Shielding**, Defender can apply multiple types of [predictive shielding actions](shield-predict-threats#predictive-shielding-actions), based on the attack context. For example, [Application Attack Path Shielding](/en-us/defender-endpoint/respond-machine-alerts#automatically-apply-app-exposure-shielding-predictive-shielding) protects connected devices with exploitable vulnerabilities. It blocks the compromised source device from communicating with a specific vulnerable process on a network-reachable target device. Defender takes custom vulnerabilities into account alongside the Common Vulnerabilities and Exposures (CVEs) it already supports.\r\n+\r\n+Protection-enabled rules have the following restrictions:\r\n+\r\n+- Protection-enabled detections require **All devices** scope; you can't restrict them to specific device groups.\r\n+- Each protection action targets a single asset. Shielding can protect a different device from the one that triggered the detection, such as a vulnerable device that the attacker could reach next.\r\n+\r\n ### 6. Set the rule scope\r\n \r\n In **Scope**, specify which devices the rule covers. The scope influences rules that check devices and doesn't affect rules that check only mailboxes and user accounts or identities.\r\n@@ -503,7 +540,7 @@ When setting the scope, select:\n - All devices\r\n - Specific device groups\r\n \r\n-The rule queries data only from devices in the scope. It takes actions only on those devices.\r\n+The rule queries data only from devices in the scope. Remediation actions target only those devices. Rules with protection actions require **All devices** scope, and shielding can target a different device from the one that triggered the detection.\r\n \r\n Note\r\n \r\n",
+      "baseCommitSha": "d462427bc4dbb516f8b459e3438c74487125da20",
+      "commitSha": "0293fc2254b4058ecee88326943ba5af1b38f579",
+      "commitMessage": "Mirror Learn: 11 changed, 4 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-17 19:37:59 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-xdr/custom-detection-rules.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-xdr/custom-detection-rules",
+      "eventId": "defender-docs:0293fc2254b4058ecee88326943ba5af1b38f579:modified:defender-xdr/custom-detection-rules.md",
+      "firstSeenAt": "2026-12-17T20:17:49.436Z",
+      "englishSummary": {
+        "category": "Private preview",
+        "headline": "Custom detections can trigger attack disruption or shielding",
+        "summary": "The documentation adds configuration guidance for enabling Attack Disruption, Shielding, or both on custom detection rules, alongside remediation actions. Protection-enabled rules require All devices scope, appropriate permissions, and asset mapping.",
+        "adminImpact": "These actions can automatically contain identified assets or shield related reachable devices, potentially affecting connectivity. Use them only for high-confidence detections.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-xdr/custom-detections-overview.md",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 3,
+      "changes": 8,
+      "patch": "diff --git a/defender-xdr/custom-detections-overview.md b/defender-xdr/custom-detections-overview.md\nindex f82ac9e..7708ec0 100644\n--- a/defender-xdr/custom-detections-overview.md\n+++ b/defender-xdr/custom-detections-overview.md\n@@ -1,6 +1,6 @@\n ---\n title: Overview of custom detections in Microsoft Defender XDR - Microsoft Defender XDR | Microsoft Learn\n-description: Understand how you can use advanced hunting to create custom detections and generate alerts.\n+description: Use advanced hunting in Microsoft Defender XDR to create custom detections, generate alerts, and configure automated response or protection actions.\n canonicalUrl: https://learn.microsoft.com/en-us/defender-xdr/custom-detections-overview\n platformId: 47f92d5e-b9a8-e087-71bc-ec14ad9329e6\n locale: en-us\n@@ -19,10 +19,12 @@ ms.collection:\n - m365-security\n - tier2\n ms.custom:\n+- msecd-doc-authoring-1032\n - cx-ti\n - cx-ah\n ms.topic: overview\n-ms.date: 2026-05-19T00:00:00Z\n+ms.date: 2026-12-01T00:00:00Z\n+ai-usage: ai-assisted\n document_id: d3bc7958-4828-b13c-3471-db4afa9eef15\n document_version_independent_id: d3bc7958-4828-b13c-3471-db4afa9eef15\n original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-xdr/custom-detections-overview.md\n@@ -47,7 +49,7 @@ Custom detections work with [advanced hunting](advanced-hunting-overview), which\n Custom detections provide:\r\n \r\n - Alerts for rule-based detections built from advanced hunting queries\r\n-- Automatic response actions\r\n+- Automatic response actions, including [attack disruption](automatic-attack-disruption) and [predictive shielding](shield-predict-threats) for high-confidence detections.\r\n \r\n Optimizing your queries in custom detection rules is important in avoiding time-outs and ensuring efficiency. There are several resources available that provide guidance on optimizing your queries in [Advanced hunting query best practices](advanced-hunting-best-practices).\r\n \r\n",
+      "baseCommitSha": "d462427bc4dbb516f8b459e3438c74487125da20",
+      "commitSha": "0293fc2254b4058ecee88326943ba5af1b38f579",
+      "commitMessage": "Mirror Learn: 11 changed, 4 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-17 19:37:59 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-xdr/custom-detections-overview.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-xdr/custom-detections-overview",
+      "eventId": "defender-docs:0293fc2254b4058ecee88326943ba5af1b38f579:modified:defender-xdr/custom-detections-overview.md",
+      "firstSeenAt": "2026-12-17T20:17:49.445Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Custom detections documentation now covers automated protection actions",
+        "summary": "The page now explains that Microsoft Defender XDR custom detections can configure automated response or protection actions, including attack disruption and predictive shielding for high-confidence detections.",
+        "adminImpact": "Administrators using custom detections can review the expanded guidance for these response and protection options.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-xdr/shield-predict-threats.md",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 1,
+      "changes": 6,
+      "patch": "diff --git a/defender-xdr/shield-predict-threats.md b/defender-xdr/shield-predict-threats.md\nindex b156743..d33f326 100644\n--- a/defender-xdr/shield-predict-threats.md\n+++ b/defender-xdr/shield-predict-threats.md\n@@ -20,7 +20,7 @@ ms.collection:\n - usx-security\n - usx-security\n ms.topic: concept-article\n-ms.date: 2026-12-15T00:00:00Z\n+ms.date: 2026-12-17T00:00:00Z\n ai-usage: ai-assisted\n ms.custom: msecd-doc-authoring-1033\n document_id: b4eb1046-f5e4-4a6f-b464-14e9bd89c96e\n@@ -103,6 +103,10 @@ Defender uses multiple layers of insight to make accurate predictions:\n \r\n Together, these insights create a dynamic understanding of the environment and its risks.\r\n \r\n+#### Shield custom vulnerabilities (Preview)\r\n+\r\n+[Custom vulnerability rules](create-custom-vulnerability-rules) let you identify organization-specific vulnerable applications and assets that Defender doesn't track, including vulnerabilities without a CVE. The shielding logic considers these custom vulnerabilities alongside CVEs tracked by Defender.\r\n+\r\n ### Graph-based logic\r\n \r\n Graph-based prediction logic bridges the gap between pre-breach and post-breach systems, providing a unified view of attacker activity across the organizational topology. This unified view includes the organization's assets, connections, and vulnerabilities. Graph-based logic combines live activity data with the structural map of the environment.\r\n",
+      "baseCommitSha": "d462427bc4dbb516f8b459e3438c74487125da20",
+      "commitSha": "0293fc2254b4058ecee88326943ba5af1b38f579",
+      "commitMessage": "Mirror Learn: 11 changed, 4 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-17 19:37:59 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-xdr/shield-predict-threats.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-xdr/shield-predict-threats",
+      "eventId": "defender-docs:0293fc2254b4058ecee88326943ba5af1b38f579:modified:defender-xdr/shield-predict-threats.md",
+      "firstSeenAt": "2026-12-17T20:17:49.453Z",
+      "englishSummary": {
+        "category": "New feature",
+        "headline": "Shielding now documents custom vulnerability rules",
+        "summary": "The page adds Shield custom vulnerabilities (Preview), which lets organizations identify vulnerable applications and assets that Defender does not track, including vulnerabilities without a CVE. Shielding considers these alongside tracked CVEs.",
+        "adminImpact": "Administrators can use organization-specific vulnerability rules to broaden the vulnerabilities considered by Shielding.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
     }
   ],
   "deletedFiles": [],
   "messageCenterItems": [],
   "summary": {
-    "totalCommits": 1,
-    "totalFiles": 3,
+    "totalCommits": 2,
+    "totalFiles": 18,
     "authors": [
       "github-actions[bot]"
     ]
   },
   "englishSummary": {
-    "overview": "Today's report includes 0 new, 3 updated, and 0 removed Microsoft Defender documentation files across 2 documentation areas.",
+    "overview": "Today's report includes 4 new, 14 updated, and 0 removed Microsoft Defender documentation files across 4 documentation areas.",
     "groups": [
+      {
+        "category": "New feature",
+        "title": "Defender for Endpoint",
+        "summary": "A new article explains how to deploy and configure Defender for Endpoint on Android shared-device deployments, including Intune prerequisites, pilot rollout, onboarding, identity validation, and optional silent notifications. The capability is marked In Preview. A new article documents deploying and configuring Defender on iOS/iPadOS devices in shared device mode. It covers iOS/iPadOS 17.0 or later, licensing and Intune prerequisites, dynamic-group deployment, Control Filter configuration, and optional silent notification mode. The article is marked In Preview. A new article documents Microsoft Defender for Endpoint support for shared Android and iOS/iPadOS devices, including prerequisites, ",
+        "sourceFiles": [
+          "defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode-android.md",
+          "defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode-ios.md",
+          "defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode.md",
+          "defender-endpoint/respond-machine-alerts.md",
+          "defender-endpoint/whats-new-in-microsoft-defender-endpoint.md"
+        ]
+      },
+      {
+        "category": "New feature",
+        "title": "Defender XDR",
+        "summary": "The article explains how to use KQL over Advanced Hunting data to identify vulnerable devices and executable paths, including vulnerabilities without CVEs, for Vulnerability Shielding. It lists device onboarding, Advanced Hunting access, and remediation permissions as prerequisites. The page metadata was updated, access-control bullets and the app governance roles reference were removed, and spacing in the SaaS Security activation link sentence was corrected. The documentation now explains that custom detections can trigger predictive shielding even when Defender has not independently identified an active attack. Defender evaluates the attack context and selects an available protection actio",
+        "sourceFiles": [
+          "defender-xdr/create-custom-vulnerability-rules.md",
+          "defender-xdr/compare-rbac-roles.md",
+          "defender-xdr/shield-predict-threats.md",
+          "defender-xdr/advanced-hunting-disruptionandresponseevents-table.md",
+          "defender-xdr/advanced-hunting-overview.md",
+          "defender-xdr/automatic-attack-disruption.md",
+          "defender-xdr/configure-asset-rules.md",
+          "defender-xdr/configure-attack-disruption.md",
+          "defender-xdr/custom-detection-rules.md",
+          "defender-xdr/custom-detections-overview.md",
+          "defender-xdr/shield-predict-threats.md"
+        ]
+      },
       {
         "category": "Doc update",
         "title": "Defender for Cloud Apps",
@@ -102,15 +523,24 @@
       },
       {
         "category": "Doc update",
-        "title": "Defender XDR",
-        "summary": "The page metadata was updated, access-control bullets and the app governance roles reference were removed, and spacing in the SaaS Security activation link sentence was corrected. The documentation now explains that custom detections can trigger predictive shielding even when Defender has not independently identified an active attack. Defender evaluates the attack context and selects an available protection action.",
+        "title": "Defender for Cloud",
+        "summary": "The instructions add Tenant Root group as an environment option. Selecting it requires no ID; management groups and subscriptions still require their corresponding ID. Capabilities are now documented under “Access and permissions (advanced).”",
         "sourceFiles": [
-          "defender-xdr/compare-rbac-roles.md",
-          "defender-xdr/shield-predict-threats.md"
+          "defender-for-cloud/defender-portal/connect-azure-environments-defender-portal.md"
         ]
       }
     ],
     "highlights": [
+      {
+        "category": "New feature",
+        "headline": "Defender for Endpoint",
+        "detail": "A new article explains how to deploy and configure Defender for Endpoint on Android shared-device deployments, including Intune prerequisites, pilot rollout, onboarding, identity validation, and optional silent notifications. The capability is marked In Preview. A new article documents deploying and configuring Defender on iOS/iPadOS devices in shared device mode. It covers iOS/iPadOS 17.0 or later, licensing and Intune prerequisites, dynamic-group deployment, Control Filter configuration, and optional silent notification mode. The article is marked In Preview. A new article documents Microsoft Defender for Endpoint support for shared Android and iOS/iPadOS devices, including prerequisites, "
+      },
+      {
+        "category": "New feature",
+        "headline": "Defender XDR",
+        "detail": "The article explains how to use KQL over Advanced Hunting data to identify vulnerable devices and executable paths, including vulnerabilities without CVEs, for Vulnerability Shielding. It lists device onboarding, Advanced Hunting access, and remediation permissions as prerequisites. The page metadata was updated, access-control bullets and the app governance roles reference were removed, and spacing in the SaaS Security activation link sentence was corrected. The documentation now explains that custom detections can trigger predictive shielding even when Defender has not independently identified an active attack. Defender evaluates the attack context and selects an available protection actio"
+      },
       {
         "category": "Doc update",
         "headline": "Defender for Cloud Apps",
@@ -118,8 +548,8 @@
       },
       {
         "category": "Doc update",
-        "headline": "Defender XDR",
-        "detail": "The page metadata was updated, access-control bullets and the app governance roles reference were removed, and spacing in the SaaS Security activation link sentence was corrected. The documentation now explains that custom detections can trigger predictive shielding even when Defender has not independently identified an active attack. Defender evaluates the attack context and selects an available protection action."
+        "headline": "Defender for Cloud",
+        "detail": "The instructions add Tenant Root group as an environment option. Selecting it requires no ID; management groups and subscriptions still require their corresponding ID. Capabilities are now documented under “Access and permissions (advanced).”"
       }
     ],
     "generatedBy": "fallback"
