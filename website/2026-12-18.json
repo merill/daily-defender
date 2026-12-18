@@ -1,0 +1,155 @@
+{
+  "newFiles": [],
+  "modifiedFiles": [
+    {
+      "filename": "defender-for-cloud/exempt-resource.md",
+      "status": "modified",
+      "additions": 44,
+      "deletions": 6,
+      "changes": 50,
+      "patch": "diff --git a/defender-for-cloud/exempt-resource.md b/defender-for-cloud/exempt-resource.md\nindex cfb4eed..1a14be7 100644\n--- a/defender-for-cloud/exempt-resource.md\n+++ b/defender-for-cloud/exempt-resource.md\n@@ -1,6 +1,6 @@\n ---\n-title: Exempt resources from recommendations - Microsoft Defender for Cloud | Microsoft Learn\n-description: Create exemption rules to remove resources or recommendations from secure score impact in Microsoft Defender for Cloud.\n+title: Manage exemptions - Microsoft Defender for Cloud | Microsoft Learn\n+description: Create and manage exemptions for resources and recommendations, including exemptions at scale, in Microsoft Defender for Cloud.\n canonicalUrl: https://learn.microsoft.com/en-us/azure/defender-for-cloud/exempt-resource\n platformId: be5f7b8b-2603-aaf3-4f2f-6eed8bc412c9\n locale: en-us\n@@ -17,8 +17,8 @@ author: noa-cafri-microsoft\n ms.author: noacafri\n ms.service: defender-for-cloud\n ms.topic: how-to\n-ms.custom: ignite-2023, msecd-doc-authoring-1032\n-ms.date: 2026-10-28T00:00:00Z\n+ms.custom: ignite-2023, msecd-doc-authoring-1033\n+ms.date: 2026-12-17T00:00:00Z\n zone_pivot_groups: defender-portal-experience\n ai-usage: ai-assisted\n document_id: 92ccd18f-5671-dfad-71f1-5e3500bd6081\n@@ -35,7 +35,7 @@ source_path: defender-for-cloud/exempt-resource.md\n github_feedback_content_git_url: https://github.com/MicrosoftDocs/defender-docs/blob/public/defender-for-cloud/exempt-resource.md\n ---\n \n-# Exempt resources from recommendations - Microsoft Defender for Cloud\n+# Manage exemptions - Microsoft Defender for Cloud\n \n ::: zone pivot=\"azure-portal\"\r\n \r\n@@ -118,7 +118,7 @@ If you run into issues after you create an exemption, see [Review and manage rec\n - [Deleting exemptions](review-exemptions#delete-an-exemption)\r\n - [Cleaning up duplicate exemptions](review-exemptions#resolve-duplicate-or-conflicting-exemptions)\r\n \r\n-## Define an exemption\r\n+## Create an exemption for a recommendation\r\n \r\n We recommend creating exemptions in the Defender for Cloud portal. Exemptions created through the Azure Policy API might not fully integrate with Defender for Cloud. They can cause unexpected results, such as exemptions that don't propagate across all relevant initiatives. If you need to use the API, see [Azure Policy exemption structure](/en-us/azure/governance/policy/concepts/exemption-structure).\r\n \r\n@@ -150,6 +150,36 @@ To create an exemption rule:\n \r\n     [![Screenshot of the settings for exempting a recommendation from a subscription or management group.](media/exempt-resource/defining-recommendation-exemption.png)](media/exempt-resource/defining-recommendation-exemption.png#lightbox)\r\n \r\n+## Create exemptions at scale\r\n+\r\n+Create exemptions at scale for recommendations that aren't applicable or are already mitigated. You can select specific recommendations or a recommendation category for the exemption.\r\n+\r\n+1. Sign in to the [Azure portal](https://portal.azure.com).\r\n+2. Search for and select **Microsoft Defender for Cloud**.\r\n+3. Go to **Environment settings** &gt; **Exemptions**.\r\n+\r\n+    [![Screenshot that shows where the exemptions button is located on the environment settings screen.](media/exempt-resources-at-scale/exemptions.png)](media/exempt-resources-at-scale/exemptions.png#lightbox)\r\n+4. Select **+ Create**.\r\n+5. Enter an exemption name and, optionally, a description.\r\n+\r\n+    [![Screenshot that shows the exemption creation screen.](media/exempt-resources-at-scale/create-exemption.png)](media/exempt-resources-at-scale/create-exemption.png#lightbox)\r\n+6. Select a cloud platform.\r\n+7. Select a management group, subscription, or resource (per subscription).\r\n+8. Select a category:\r\n+\r\n+    - **Mitigated (resolved through a third-party service)**.\r\n+    - **Waiver (risk accepted)**.\r\n+9. (Optional) Select an expiry date.\r\n+10. Select **Next**.\r\n+11. Select one of the following options:\r\n+\r\n+    - **Selected recommendations** and the specific recommendations to exempt.\r\n+    - **Recommendation category** and the category to exempt.\r\n+12. Select **Next**.\r\n+13. Select **Create**.\r\n+\r\n+The exemption is created and applied to the selected resources or recommendations.\r\n+\r\n ## After you create the exemption\r\n \r\n An exemption can take up to 24 hours to take effect. Defender for Cloud evaluates resources every 12 to 24 hours. After the exemption takes effect:\r\n@@ -173,6 +203,14 @@ Preview recommendations have no impact on secure score regardless of exemption s\n \r\n If the recommendation still shows resources as unhealthy after 24 hours, see [Resolve an exemption that doesn't update the recommendation status](review-exemptions#resolve-an-exemption-that-doesnt-update-the-recommendation-status) for detailed steps.\r\n \r\n+## Manage existing exemptions\r\n+\r\n+Edit or delete exemptions that no longer match your requirements.\r\n+\r\n+1. In Microsoft Defender for Cloud, return to **Environment settings** &gt; **Exemptions**.\r\n+2. Select the ellipsis (**...**) next to the exemption you want to manage.\r\n+3. Edit or delete the exemption as needed.\r\n+\r\n ::: zone-end\r\n \r\n ::: zone pivot=\"defender-portal\"\r\n",
+      "baseCommitSha": "0293fc2254b4058ecee88326943ba5af1b38f579",
+      "commitSha": "f989edba4568521d28e423bbff9c647f73bdfed7",
+      "commitMessage": "Mirror Learn: 3 changed, 1 removed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-18 01:38:00 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-for-cloud/exempt-resource.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/exempt-resource",
+      "eventId": "defender-docs:f989edba4568521d28e423bbff9c647f73bdfed7:modified:defender-for-cloud/exempt-resource.md",
+      "firstSeenAt": "2026-12-18T02:20:51.882Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Exemption guidance now covers at-scale creation and management",
+        "summary": "The page now documents creating exemptions from Environment settings, applying them to selected recommendations or categories across management groups, subscriptions, or resources, and editing or deleting existing exemptions.",
+        "adminImpact": "Administrators can use the updated workflow to manage exemption scope, categories, and expiry dates.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-for-cloud/transition-disable-rules-exemptions.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "patch": "diff --git a/defender-for-cloud/transition-disable-rules-exemptions.md b/defender-for-cloud/transition-disable-rules-exemptions.md\nindex c20a266..692a83b 100644\n--- a/defender-for-cloud/transition-disable-rules-exemptions.md\n+++ b/defender-for-cloud/transition-disable-rules-exemptions.md\n@@ -53,7 +53,7 @@ In the old model, grouped recommendations use **disable rules** to suppress find\n \r\n [![Screenshot showing the disable rules interface for sub-assessment recommendations.](media/transition-disable-rules-exemptions/disable-rules.png)](media/transition-disable-rules-exemptions/disable-rules.png#lightbox)\r\n \r\n-In the new model, individual and risk-based recommendations use **exemption rules**. For more information, see [Exempt resources at scale](exempt-resources-at-scale) and [Exempt resources from recommendations](exempt-resource).\r\n+In the new model, individual and risk-based recommendations use **exemption rules**. For more information, see [Manage exemptions](exempt-resource).\r\n \r\n Disable rules that you created for grouped recommendations aren't supported in the new model.\r\n \r\n@@ -99,7 +99,7 @@ Use the following steps to migrate your existing disable rules to exemptions.\n     | where filters != \"\"\r\n     ```\r\n 2. **Translate to exemption conditions**: Use the preceding mapping table to convert each rule to its exemption equivalent.\r\n-3. **Create the exemptions**: To create and manage exemptions, see [Exempt resources at scale](exempt-resources-at-scale) and [Exempt resources from recommendations](exempt-resource).\r\n+3. **Create the exemptions**: To create and manage exemptions, see [Manage exemptions](exempt-resource).\r\n \r\n     [![Screenshot showing how to create a new exemption in Defender for Cloud.](media/transition-disable-rules-exemptions/create-new-exemption.png)](media/transition-disable-rules-exemptions/create-new-exemption.png#lightbox)\r\n 4. **Prefer reusable rules**: Where possible, use broader exemption conditions that apply across multiple recommendations to reduce duplication.\r\n",
+      "baseCommitSha": "0293fc2254b4058ecee88326943ba5af1b38f579",
+      "commitSha": "f989edba4568521d28e423bbff9c647f73bdfed7",
+      "commitMessage": "Mirror Learn: 3 changed, 1 removed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-18 01:38:00 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-for-cloud/transition-disable-rules-exemptions.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/transition-disable-rules-exemptions",
+      "eventId": "defender-docs:f989edba4568521d28e423bbff9c647f73bdfed7:modified:defender-for-cloud/transition-disable-rules-exemptions.md",
+      "firstSeenAt": "2026-12-18T02:20:51.897Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Updated exemption guidance links",
+        "summary": "The transition guidance now directs readers to the consolidated Manage exemptions page instead of separate pages for at-scale and recommendation exemptions.",
+        "adminImpact": "Administrators should use the Manage exemptions page when creating or managing exemption rules.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "sentinel/normalization-manage-ingest-time-parsers.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "patch": "diff --git a/sentinel/normalization-manage-ingest-time-parsers.md b/sentinel/normalization-manage-ingest-time-parsers.md\nindex 90db945..182e842 100644\n--- a/sentinel/normalization-manage-ingest-time-parsers.md\n+++ b/sentinel/normalization-manage-ingest-time-parsers.md\n@@ -26,7 +26,7 @@ ms.subservice: sentinel-siem\n search.appverid: met150\n ms.reviewer: ofshezaf\n ms.topic: how-to\n-ms.date: 2026-12-10T00:00:00Z\n+ms.date: 2026-12-17T00:00:00Z\n document_id: d9442d89-b1cc-3f32-fca7-0ef3d76ae882\n document_version_independent_id: 22024a08-ff6b-a7ac-4d5e-fc85c5b04ffe\n original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/sentinel/normalization-manage-ingest-time-parsers.md\n@@ -54,7 +54,7 @@ You choose whether to store the normalized output, keep both outputs, or leave i\n \r\n ## Configure a Microsoft-owned parser\r\n \r\n-1. In the Microsoft Defender portal, go to **Setup & configuration** &gt; **Data & connectors**. On the **Tables** tab, select the source table and open **Parsers** in the table details panel.\r\n+1. In the Microsoft Defender portal, go to **Setup & configuration** &gt; **Data & connectors**. On the **Tables** tab, select the source table and open **Normalization** in the table details panel. If this tab is disabled, the selected source table does not have any supported parsers at the time.\r\n 2. Select a parser that matches your source and event type. Review the target ASIM schema, the current output mode, and the version information. If the parser is active, review the version in use. If it's inactive, review the available version before you activate it.\r\n 3. Activate the parser, choose the output to store, and apply your changes. The default when you activate a parser is normalized data only. To return to original-only output, deactivate the parser.\r\n \r\n",
+      "baseCommitSha": "0293fc2254b4058ecee88326943ba5af1b38f579",
+      "commitSha": "f989edba4568521d28e423bbff9c647f73bdfed7",
+      "commitMessage": "Mirror Learn: 3 changed, 1 removed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-18 01:38:00 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/sentinel/normalization-manage-ingest-time-parsers.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/azure/sentinel/normalization-manage-ingest-time-parsers",
+      "eventId": "defender-docs:f989edba4568521d28e423bbff9c647f73bdfed7:modified:sentinel/normalization-manage-ingest-time-parsers.md",
+      "firstSeenAt": "2026-12-18T02:20:51.903Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Ingest-time parser instructions now use the Normalization tab",
+        "summary": "The procedure now directs administrators to open **Normalization** instead of **Parsers**. It also explains that a disabled tab means the selected source table has no supported parsers.",
+        "adminImpact": "Use the updated portal navigation when managing ingest-time parsers.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    }
+  ],
+  "deletedFiles": [
+    {
+      "filename": "defender-for-cloud/exempt-resources-at-scale.md",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 125,
+      "changes": 125,
+      "patch": "diff --git a/defender-for-cloud/exempt-resources-at-scale.md b/defender-for-cloud/exempt-resources-at-scale.md\ndeleted file mode 100644\nindex 20a19f2..0000000\n--- a/defender-for-cloud/exempt-resources-at-scale.md\n+++ /dev/null\n@@ -1,127 +0,0 @@\n----\n-title: Exempt resources at scale - Microsoft Defender for Cloud | Microsoft Learn\n-description: Create exemptions at scale in Microsoft Defender for Cloud to exclude resources or recommendations from unhealthy status and secure score impact across subscriptions or management groups.\n-canonicalUrl: https://learn.microsoft.com/en-us/azure/defender-for-cloud/exempt-resources-at-scale\n-platformId: 26c1d858-30d8-cc11-dcf2-ce055d8d1ac6\n-locale: en-us\n-uhfHeaderId: MSDocsHeader-MicrosoftDefender\n-page_type: conceptual\n-breadcrumb_path: /azure/breadcrumb/defender-for-cloud/toc.json\n-feedback_help_link_url: https://techcommunity.microsoft.com/t5/microsoft-defender-for-cloud/bd-p/MicrosoftDefenderCloud\n-feedback_help_link_type: ask-the-community\n-permissioned-type: public\n-feedback_product_url: ''\n-zone_pivot_group_filename: defender-for-cloud/zone-pivots/zone-pivot-groups.json\n-adobe-target: true\n-author: noa-cafri-microsoft\n-ms.author: noacafri\n-ms.service: defender-for-cloud\n-ms.topic: how-to\n-ms.date: 2026-07-03T00:00:00Z\n-ms.custom: msecd-doc-authoring-1032\n-zone_pivot_groups: defender-portal-experience\n-ai-usage: ai-assisted\n-document_id: de44916f-00ca-17de-1abc-57f22891d6d0\n-document_version_independent_id: 5b473f1a-43c9-0b26-1b24-32814b8c588f\n-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-for-cloud/exempt-resources-at-scale.md\n-site_name: Docs\n-depot_name: Learn.defender-for-cloud\n-schema: Conceptual\n-toc_rel: toc.json\n-feedback_system: None\n-asset_id: defender-for-cloud/exempt-resources-at-scale\n-moniker_range_name: ''\n-source_path: defender-for-cloud/exempt-resources-at-scale.md\n-github_feedback_content_git_url: https://github.com/MicrosoftDocs/defender-docs/blob/public/defender-for-cloud/exempt-resources-at-scale.md\n----\n-\n-# Exempt resources at scale - Microsoft Defender for Cloud\n-\n-::: zone pivot=\"azure-portal\"\r\n-\r\n-Microsoft Defender for Cloud shows affected resources through recommendations. Sometimes, a resource doesn't need to be included, or a recommendation appears in a scope where it isn't relevant.\r\n-\r\n-For example, Defender for Cloud might not track a remediation process, or a specific subscription might not need a recommendation. Organizations might also accept risk for specific resources or recommendations. In these cases, create exemptions at scale to:\r\n-\r\n-- Prevent a resource from being listed as unhealthy or affecting the secure score by excluding it. Defender for Cloud marks it as \"not applicable\" and displays the selected justification.\r\n-- Prevent a recommendation from affecting the secure score or appearing again by excluding a subscription or management group.\r\n-- Prevent a recommendation or resource from being listed as unhealthy. Apply the exemption to the required scope and mark the item as \"mitigated\" or \"risk accepted\".\r\n-\r\n-Resource exemption is limited to 5,000 resources per subscription. If you add more than 5,000 exemptions per subscription, you might experience load issues on the exemption page.\r\n-\r\n-## Create exemptions at scale\r\n-\r\n-To tailor your security posture, create exemptions for recommendations that aren't applicable or are already mitigated.\r\n-\r\n-To create exemptions at scale:\r\n-\r\n-1. Sign in to the [Azure portal](https://portal.azure.com).\r\n-2. Search for and select **Microsoft Defender for Cloud**.\r\n-3. Go to **Environment settings** &gt; **Exemptions**.\r\n-\r\n-    [![Screenshot that shows where the exemptions button is located on the environment settings screen.](media/exempt-resources-at-scale/exemptions.png)](media/exempt-resources-at-scale/exemptions.png#lightbox)\r\n-4. Select **+ Create**.\r\n-5. Enter an exemption name and, optionally, a description.\r\n-\r\n-    [![Screenshot that shows the exemption creation screen.](media/exempt-resources-at-scale/create-exemption.png)](media/exempt-resources-at-scale/create-exemption.png#lightbox)\r\n-6. Select a cloud platform.\r\n-7. Select a management group, subscription, or resource (per subscription).\r\n-8. Select a category:\r\n-\r\n-    - **Mitigated (resolved through a third-party service)**\r\n-    - **Waiver (risk accepted)**\r\n-9. (Optional) Select an expiry date.\r\n-10. Select **Next**.\r\n-11. Select one of the following options:\r\n-\r\n-    - **Selected recommendations** and the specific recommendations to exempt.\r\n-    - **Recommendation category** and the category to exempt.\r\n-12. Select **Next**.\r\n-13. Select **Create**.\r\n-\r\n-The exemption is created and applied to the selected resources or recommendations.\r\n-\r\n-To view or manage existing exemptions, return to the **Exemptions** page in the Defender for Cloud menu. Select the ellipsis (**...**) next to the exemption you want to manage. You can then edit or delete the exemption as needed.\r\n-\r\n-::: zone-end\r\n-\r\n-::: zone pivot=\"defender-portal\"\r\n-\r\n-Important\r\n-\r\n-This feature is currently in Public Preview in the Microsoft Defender portal. For more information, see [Supplemental Terms of Use for Microsoft Azure Previews](https://azure.microsoft.com/support/legal/preview-supplemental-terms/).\r\n-\r\n-Microsoft Defender shows affected assets through security recommendations. Sometimes, an asset doesn't need remediation, or a recommendation isn't relevant for a particular scope.\r\n-\r\n-Organizations might also accept risk for specific assets or recommendations. In these cases, create exemptions at scale to apply a documented exemption decision across the required Defender-managed environments or assets.\r\n-\r\n-## Create exemptions at scale\r\n-\r\n-To tailor your security posture, create exemptions for recommendations that aren't applicable or are already mitigated.\r\n-\r\n-To create exemptions at scale:\r\n-\r\n-1. Sign in to the Microsoft Defender portal.\r\n-2. Go to **Exposure Management** &gt; **Policies** &gt; **Exemption**.\r\n-3. Select **Create Exemption**.\r\n-4. Enter the exemption details and select the environments or assets to which the exemption applies.\r\n-\r\n-    Only Defender-managed environments and assets can be selected. Use the narrowest scope possible to represent the approved risk decision.\r\n-5. Define the conditions for the exemption, such as specific recommendations, recommendation categories, or risk criteria.\r\n-\r\n-    Carefully review whether the condition is static or dynamic. Dynamic conditions can automatically apply to future findings that match the defined criteria.\r\n-6. Enter the business justification and supporting evidence, and define the exemption duration.\r\n-7. Review the complete exemption configuration, including the selected scope and affected findings.\r\n-8. Select **Create**.\r\n-\r\n-After the exemption is submitted, Microsoft Defender processes the exemption and updates matching findings. Changes to finding status, exposure calculations, and related posture metrics might not be reflected immediately.\r\n-\r\n-To view or manage existing exemptions, return to **Exposure Management** &gt; **Policies** &gt; **Exemption**. You can edit or delete an exemption as needed.\r\n-\r\n-## Next step\r\n-\r\n-## Related content\r\n-\r\n-- [Manage false-positive security recommendations for Defender for Storage](defender-for-storage-false-positive-recommendations)\r\n-\r\n-::: zone-end\n\\ No newline at end of file\n",
+      "baseCommitSha": "0293fc2254b4058ecee88326943ba5af1b38f579",
+      "commitSha": "f989edba4568521d28e423bbff9c647f73bdfed7",
+      "commitMessage": "Mirror Learn: 3 changed, 1 removed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-18 01:38:00 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-for-cloud/exempt-resources-at-scale.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/exempt-resources-at-scale",
+      "eventId": "defender-docs:f989edba4568521d28e423bbff9c647f73bdfed7:removed:defender-for-cloud/exempt-resources-at-scale.md",
+      "firstSeenAt": "2026-12-18T02:20:51.887Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "“Exempt resources at scale” documentation was removed",
+        "summary": "The page describing Defender for Cloud exemptions across management groups, subscriptions, and resources was deleted. It included the 5,000-resource-per-subscription limit and Defender portal preview information.",
+        "adminImpact": "Administrators can no longer use this page as a reference; no required action is stated.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    }
+  ],
+  "messageCenterItems": [],
+  "summary": {
+    "totalCommits": 1,
+    "totalFiles": 4,
+    "authors": [
+      "github-actions[bot]"
+    ]
+  },
+  "englishSummary": {
+    "overview": "Today's report includes 0 new, 3 updated, and 1 removed Microsoft Defender documentation files across 2 documentation areas.",
+    "groups": [
+      {
+        "category": "Doc update",
+        "title": "Defender for Cloud",
+        "summary": "The page now documents creating exemptions from Environment settings, applying them to selected recommendations or categories across management groups, subscriptions, or resources, and editing or deleting existing exemptions. The transition guidance now directs readers to the consolidated Manage exemptions page instead of separate pages for at-scale and recommendation exemptions. The page describing Defender for Cloud exemptions across management groups, subscriptions, and resources was deleted. It included the 5,000-resource-per-subscription limit and Defender portal preview information.",
+        "sourceFiles": [
+          "defender-for-cloud/exempt-resource.md",
+          "defender-for-cloud/transition-disable-rules-exemptions.md",
+          "defender-for-cloud/exempt-resources-at-scale.md"
+        ]
+      },
+      {
+        "category": "Doc update",
+        "title": "Microsoft Sentinel",
+        "summary": "The procedure now directs administrators to open **Normalization** instead of **Parsers**. It also explains that a disabled tab means the selected source table has no supported parsers.",
+        "sourceFiles": [
+          "sentinel/normalization-manage-ingest-time-parsers.md"
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "category": "Doc update",
+        "headline": "Defender for Cloud",
+        "detail": "The page now documents creating exemptions from Environment settings, applying them to selected recommendations or categories across management groups, subscriptions, or resources, and editing or deleting existing exemptions. The transition guidance now directs readers to the consolidated Manage exemptions page instead of separate pages for at-scale and recommendation exemptions. The page describing Defender for Cloud exemptions across management groups, subscriptions, and resources was deleted. It included the 5,000-resource-per-subscription limit and Defender portal preview information."
+      },
+      {
+        "category": "Doc update",
+        "headline": "Microsoft Sentinel",
+        "detail": "The procedure now directs administrators to open **Normalization** instead of **Parsers**. It also explains that a disabled tab means the selected source table has no supported parsers."
+      }
+    ],
+    "generatedBy": "fallback"
+  }
+}
