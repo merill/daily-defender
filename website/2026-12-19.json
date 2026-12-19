@@ -26,26 +26,80 @@
         "generatedBy": "openai",
         "model": "gpt-5.6-luna"
       }
+    },
+    {
+      "filename": "defender-xdr/phishing-triage-agent.md",
+      "status": "modified",
+      "additions": 9,
+      "deletions": 3,
+      "changes": 12,
+      "patch": "diff --git a/defender-xdr/phishing-triage-agent.md b/defender-xdr/phishing-triage-agent.md\nindex 4bf799c..a8e2a20 100644\n--- a/defender-xdr/phishing-triage-agent.md\n+++ b/defender-xdr/phishing-triage-agent.md\n@@ -20,10 +20,10 @@ ms.collection:\n - security-copilot\n - magic-ai-copilot\n ms.topic: how-to\n-ms.date: 2026-07-02T00:00:00Z\n+ms.date: 2026-12-18T00:00:00Z\n ms.update-cycle: 180-days\n ai-usage: ai-assisted\n-ms.custom: msecd-doc-authoring-1016\n+ms.custom: msecd-doc-authoring-1033\n document_id: 8528362c-f271-05b9-f99c-83f19ffa69e9\n document_version_independent_id: 8528362c-f271-05b9-f99c-83f19ffa69e9\n original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-xdr/phishing-triage-agent.md\n@@ -221,7 +221,13 @@ For every alert it processes, the agent provides a detailed explanation of its v\n \r\n ### Collaborate with the agent\r\n \r\n-To maintain transparency, the agent routinely updates incident fields during the triage process. When triaging starts, the agent assigns the alert to itself and adds an **Agent** tag to the corresponding incident. Analysts can filter the incident queue to see only incidents tagged by the agent, which simplifies oversight and prioritization.\r\n+To maintain transparency, the agent routinely updates incident fields during the triage process. When triaging starts, the agent assigns the alert to itself. The agent can add an **Agent** tag to the corresponding incident only if it has access to all alerts in that incident. Analysts can filter the incident queue to see only incidents tagged by the agent, which simplifies oversight and prioritization.\r\n+\r\n+Important\r\n+\r\n+If the agent can't access all alerts in an incident, the incident isn't tagged. The agent's activity also isn't shown on the incident page. You can still view the agent's runs on the Phishing Triage Agent page.\r\n+\r\n+To resolve this issue, update the permissions assigned to the agent's identity so it can access all alerts in the incident.\r\n \r\n Tip\r\n \r\n",
+      "baseCommitSha": "66a21e417b7d198c0fdb68a9bf120f724178cb02",
+      "commitSha": "163cdfd1580e2519efcfe29e5dd3bc81ab9618eb",
+      "commitMessage": "Mirror Learn: 2 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-19 19:40:03 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-xdr/phishing-triage-agent.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-xdr/phishing-triage-agent",
+      "eventId": "defender-docs:163cdfd1580e2519efcfe29e5dd3bc81ab9618eb:modified:defender-xdr/phishing-triage-agent.md",
+      "firstSeenAt": "2026-12-19T20:17:58.500Z",
+      "englishSummary": {
+        "category": "Feature update",
+        "headline": "Phishing Triage Agent tagging depends on access to all incident alerts",
+        "summary": "The agent adds the Agent tag only when it can access every alert in an incident. Without that access, no tag or agent activity appears on the incident page, although runs remain visible on the Phishing Triage Agent page.",
+        "adminImpact": "Update the agent identity’s permissions to access all alerts when incident tagging and activity visibility are required.",
+        "actionRequired": true,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-xdr/security-alert-triage-agent.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "patch": "diff --git a/defender-xdr/security-alert-triage-agent.md b/defender-xdr/security-alert-triage-agent.md\nindex 79ea824..cd755fe 100644\n--- a/defender-xdr/security-alert-triage-agent.md\n+++ b/defender-xdr/security-alert-triage-agent.md\n@@ -70,7 +70,7 @@ The Security Alert Triage Agent currently supports the following subset of alert\n | Alert type | Alert name |\r\n | --- | --- |\r\n | **Email and collaboration alerts, including phishing (Generally Available)** | Email reported by user as malware or phish |\r\n-| **High-severity cloud alerts, including containers (Preview)** | View all cloud alerts<br><br>- Potential Backdoor Utilities or Proxy Binaries Detected (Preview)<br>- Potential backdoor installations from running processes (Preview)<br>- Possible executable detected in a command line, encoded in Base64 (Preview)<br>- Potential base64 encoded shell script execution (Preview)<br>- Unusual access to Bash profile file<br>- SSH server is running inside a container (Preview)<br>- Suspicious Cron operations in command line detected<br>- Process associated with digital currency mining detected<br>- Possible Cryptocoinminer download detected<br>- Kubernetes crypto-miner process kills detected (Preview)<br>- Possible access to a cryptocurrency mining pool detected (Preview)<br>- Digital currency mining related behavior detected<br>- Possible web service exploitation by using path traversal (Preview)<br>- Detected possible disabling of security tools (Preview)<br>- Blocked binary drift executing in the container (Preview)<br>- A drift binary detected executing in the container<br>- Suspicious file attribute changes using chattr detected (Preview)<br>- Docker build operation detected on a Kubernetes node (Preview)<br>- Access to cloud metadata service detected<br>- Possible Impairing of Command History Logging (Preview)<br>- Possible attack tool detected<br>- Possible credential access tool detected<br>- Access to kubelet kubeconfig file detected<br>- Attempt to create a new Linux namespace from a container detected<br>- Network Scanning Tool Detected (Preview)<br>- Account added to sudo group<br>- Usage of OAST domain detected (Preview)<br>- Kubernetes penetration testing tool detected (Preview)<br>- Possible exploitation of java based program has been detected (Preview)<br>- Command within a container running with high privileges<br>- Suspicious Proxyware or Traffic monetizers detected in command line<br>- Potential React2Shell command injection detected<br>- Unusual access to bash history file<br>- Potential reverse shell detected<br>- Possible Secret Reconnaissance Detected<br>- Detected possible tampering of security configurations (Preview)<br>- Detected suspicious termination of security process (Preview)<br>- Sensitive Files Access Detected<br>- Sha1-Hulud Campaign Detected: Possible command injection to exfiltrate credentials (Preview)<br>- Process seen accessing the SSH authorized keys file in an unusual way<br>- An uncommon connection attempt detected<br>- Detected file download from a known malicious source<br>- Suspicious PHP execution detected<br>- Potential port forwarding to external IP address<br>- Process Invocation By a DB Process Detected<br>- Suspicious Netcat activity detected on a Kubernetes node (Preview)<br>- Possible Log Tampering Activity Detected<br>- Suspicious file timestamp modification<br>- Possible malicious web shell detected<br>- Suspicious request to Kubernetes API<br>- Possible Web Shell Activity Detected<br>- Suspicious access to workload identity token or service account token detected<br>- Permissions to run a binary from a suspicious folder has been granted after download (Preview)<br>- A command line executed within a container contains a suspicious DNS<br>- A command line executed within a container contains a suspicious IP address<br>- Microsoft Defender for Cloud Kubernetes Malware execution detected (Preview)<br>- Microsoft Defender for Cloud Kubernetes Malware execution blocked (Preview) |\r\n+| **High- and medium-severity cloud alerts, including containers (Preview)** | View all cloud alerts<br><br>- Potential Backdoor Utilities or Proxy Binaries Detected (Preview)<br>- Potential backdoor installations from running processes (Preview)<br>- Possible executable detected in a command line, encoded in Base64 (Preview)<br>- Potential base64 encoded shell script execution (Preview)<br>- Unusual access to Bash profile file<br>- SSH server is running inside a container (Preview)<br>- Suspicious Cron operations in command line detected<br>- Process associated with digital currency mining detected<br>- Possible Cryptocoinminer download detected<br>- Kubernetes crypto-miner process kills detected (Preview)<br>- Possible access to a cryptocurrency mining pool detected (Preview)<br>- Digital currency mining related behavior detected<br>- Possible web service exploitation by using path traversal (Preview)<br>- Detected possible disabling of security tools (Preview)<br>- Blocked binary drift executing in the container (Preview)<br>- A drift binary detected executing in the container<br>- Suspicious file attribute changes using chattr detected (Preview)<br>- Docker build operation detected on a Kubernetes node (Preview)<br>- Access to cloud metadata service detected<br>- Possible Impairing of Command History Logging (Preview)<br>- Possible attack tool detected<br>- Possible credential access tool detected<br>- Access to kubelet kubeconfig file detected<br>- Attempt to create a new Linux namespace from a container detected<br>- Network Scanning Tool Detected (Preview)<br>- Account added to sudo group<br>- Usage of OAST domain detected (Preview)<br>- Kubernetes penetration testing tool detected (Preview)<br>- Possible exploitation of java based program has been detected (Preview)<br>- Command within a container running with high privileges<br>- Suspicious Proxyware or Traffic monetizers detected in command line<br>- Potential React2Shell command injection detected<br>- Unusual access to bash history file<br>- Potential reverse shell detected<br>- Possible Secret Reconnaissance Detected<br>- Detected possible tampering of security configurations (Preview)<br>- Detected suspicious termination of security process (Preview)<br>- Sensitive Files Access Detected<br>- Sha1-Hulud Campaign Detected: Possible command injection to exfiltrate credentials (Preview)<br>- Process seen accessing the SSH authorized keys file in an unusual way<br>- An uncommon connection attempt detected<br>- Detected file download from a known malicious source<br>- Suspicious PHP execution detected<br>- Potential port forwarding to external IP address<br>- Process Invocation By a DB Process Detected<br>- Suspicious Netcat activity detected on a Kubernetes node (Preview)<br>- Possible Log Tampering Activity Detected<br>- Suspicious file timestamp modification<br>- Possible malicious web shell detected<br>- Suspicious request to Kubernetes API<br>- Possible Web Shell Activity Detected<br>- Suspicious access to workload identity token or service account token detected<br>- Permissions to run a binary from a suspicious folder has been granted after download (Preview)<br>- A command line executed within a container contains a suspicious DNS<br>- A command line executed within a container contains a suspicious IP address<br>- Microsoft Defender for Cloud Kubernetes Malware execution detected (Preview)<br>- Microsoft Defender for Cloud Kubernetes Malware execution blocked (Preview) |\r\n | **Identity alerts (Preview)** | View all identity alerts<br><br>- Password spray<br>- Possible BEC-related inbox rule<br>- Account compromised following a password-spray attack |\r\n \r\n ## Prerequisites\r\n",
+      "baseCommitSha": "66a21e417b7d198c0fdb68a9bf120f724178cb02",
+      "commitSha": "163cdfd1580e2519efcfe29e5dd3bc81ab9618eb",
+      "commitMessage": "Mirror Learn: 2 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-19 19:40:03 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-xdr/security-alert-triage-agent.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-xdr/security-alert-triage-agent",
+      "eventId": "defender-docs:163cdfd1580e2519efcfe29e5dd3bc81ab9618eb:modified:defender-xdr/security-alert-triage-agent.md",
+      "firstSeenAt": "2026-12-19T20:17:58.515Z",
+      "englishSummary": {
+        "category": "Feature update",
+        "headline": "Medium-severity cloud alerts added to triage coverage",
+        "summary": "The documentation now lists high- and medium-severity cloud alerts, including containers, instead of only high-severity alerts.",
+        "adminImpact": "Administrators should include medium-severity cloud alerts when assessing the triage agent’s documented coverage.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
     }
   ],
   "deletedFiles": [],
   "messageCenterItems": [],
   "summary": {
-    "totalCommits": 1,
-    "totalFiles": 1,
+    "totalCommits": 2,
+    "totalFiles": 3,
     "authors": [
       "github-actions[bot]"
     ]
   },
   "englishSummary": {
-    "overview": "Today's report includes 0 new, 1 updated, and 0 removed Microsoft Defender documentation files across 1 documentation area.",
+    "overview": "Today's report includes 0 new, 3 updated, and 0 removed Microsoft Defender documentation files across 1 documentation area.",
     "groups": [
       {
         "category": "Doc update",
         "title": "Defender XDR",
-        "summary": "The nation-state mapping now includes Qatar and Yemen, and the table adds Storm-1229, Storm-2453, Storm-3206, and Storm-3355 with associated details.",
+        "summary": "The nation-state mapping now includes Qatar and Yemen, and the table adds Storm-1229, Storm-2453, Storm-3206, and Storm-3355 with associated details. The agent adds the Agent tag only when it can access every alert in an incident. Without that access, no tag or agent activity appears on the incident page, although runs remain visible on the Phishing Triage Agent page. The documentation now lists high- and medium-severity cloud alerts, including containers, instead of only high-severity alerts.",
         "sourceFiles": [
-          "defender-xdr/microsoft-threat-actor-naming.md"
+          "defender-xdr/microsoft-threat-actor-naming.md",
+          "defender-xdr/phishing-triage-agent.md",
+          "defender-xdr/security-alert-triage-agent.md"
         ]
       }
     ],
@@ -53,7 +107,7 @@
       {
         "category": "Doc update",
         "headline": "Defender XDR",
-        "detail": "The nation-state mapping now includes Qatar and Yemen, and the table adds Storm-1229, Storm-2453, Storm-3206, and Storm-3355 with associated details."
+        "detail": "The nation-state mapping now includes Qatar and Yemen, and the table adds Storm-1229, Storm-2453, Storm-3206, and Storm-3355 with associated details. The agent adds the Agent tag only when it can access every alert in an incident. Without that access, no tag or agent activity appears on the incident page, although runs remain visible on the Phishing Triage Agent page. The documentation now lists high- and medium-severity cloud alerts, including containers, instead of only high-severity alerts."
       }
     ],
     "generatedBy": "fallback"
