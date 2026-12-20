@@ -26,19 +26,97 @@
         "generatedBy": "openai",
         "model": "gpt-5.6-luna"
       }
+    },
+    {
+      "filename": "defender-xdr/security-alert-triage-agent.md",
+      "status": "modified",
+      "additions": 21,
+      "deletions": 16,
+      "changes": 37,
+      "patch": "diff --git a/defender-xdr/security-alert-triage-agent.md b/defender-xdr/security-alert-triage-agent.md\nindex cd755fe..5d5c16e 100644\n--- a/defender-xdr/security-alert-triage-agent.md\n+++ b/defender-xdr/security-alert-triage-agent.md\n@@ -25,9 +25,9 @@ ms.topic: how-to\n search.appverid:\n - MOE150\n - MET150\n-ms.date: 2026-11-18T00:00:00Z\n+ms.date: 2026-12-20T00:00:00Z\n ai-usage: ai-assisted\n-ms.custom: msecd-doc-authoring-1023\n+ms.custom: msecd-doc-authoring-1033\n document_id: 15b2fcbe-fb0c-2014-f952-b915f6de2704\n document_version_independent_id: 15b2fcbe-fb0c-2014-f952-b915f6de2704\n original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-xdr/security-alert-triage-agent.md\n@@ -281,7 +281,13 @@ For every alert it processes, the agent provides a detailed explanation of its v\n \r\n ### Collaborate with the agent\r\n \r\n-To maintain transparency, the agent routinely updates incident fields during the triage process. When triaging starts, the agent assigns the alert to itself and adds an **Agent** tag to the corresponding incident. Analysts can filter the incident queue to see only incidents tagged by the agent, which simplifies oversight and prioritization.\r\n+To maintain transparency, the agent routinely updates incident fields during the triage process. When triaging starts, the agent assigns the alert to itself. The agent can add an **Agent** tag to the corresponding incident only if it has access to all alerts in that incident. Analysts can filter the incident queue to see only incidents tagged by the agent, which simplifies oversight and prioritization.\r\n+\r\n+Important\r\n+\r\n+If the agent can't access all alerts in an incident, the incident isn't tagged. The agent's activity also isn't shown on the incident page. You can still view the agent's runs on the Security Alert Triage Agent page.\r\n+\r\n+To resolve this issue, update the permissions assigned to the agent's identity so it can access all alerts in the incident.\r\n \r\n Tip\r\n \r\n@@ -298,15 +304,14 @@ For each alert it processes, the Security Alert Triage Agent provides a detailed\n To review the agent’s findings, follow these steps:\r\n \r\n 1. Select an incident from the incident queue.\r\n-2. On the incident page, look for the Security Alert Triage Agent card in the Copilot or Tasks side panel under the Guided Response Triage section. The task is marked as completed and assigned to the agent. The card presents the agent’s verdict based on its classification, highlighting key pieces of incriminating evidence that informed the decision.\r\n+2. On the incident page, open the **Tasks** panel and locate the agent's triage card, marked with the agent's icon and name as the provider.\r\n+3. Select **View classifications** to review the agent's classification and supporting explanation for each alert it processed.\r\n+4. To review the steps the agent took to reach the verdict, select **View agent activity**. This shows the logic behind the agent's final alert classification.\r\n+5. You can select the **More actions** (...) ellipsis on the **Triage** card to copy the agent's classification to the clipboard or select **Manage agent** to review the agent page and configurations, including feedback management.\r\n \r\n-    [![Screenshot of the incident page with the Security Alert Triage Agent card highlighted](media/security-alert-triage-agent/incident-main.png)](media/security-alert-triage-agent/incident-main.png#lightbox)\r\n-3. You can select the **More actions** ellipsis to view more alert details, copy the agent’s classification details to the clipboard, or manage feedback.\r\n+You can also review the agent's activity on the **Activities** tab of the incident page. Filter for activities with category **Agent**.\r\n \r\n-    [![Screenshot highlighting the more actions options within the Security Alert Triage Agent card](media/security-alert-triage-agent/more-actions-card.png)](media/security-alert-triage-agent/more-actions-card.png#lightbox)\r\n-4. To view the steps the agent took prior to reaching its classification, select **View agent activity** in the Security Alert Triage Agent card. This shows the logic behind the agent’s final classification.\r\n-\r\n-    [![Screenshot highlighting the View agent activity pane.](media/security-alert-triage-agent/view-agent-activity.png)](media/security-alert-triage-agent/view-agent-activity.png#lightbox)\r\n+Outside the incident page, you can also review the agent's runs. Go to **Security Copilot** &gt; **Agents**, open the Security Alert Triage Agent page, and select a run under **Activity**.\r\n \r\n ## Teach the agent your organization's context through feedback\r\n \r\n@@ -316,12 +321,12 @@ The feedback option is currently only available for email and collaboration aler\n \r\n For supported alert types, analysts can optionally provide feedback on agent classifications in plain, natural language, with no complex configurations required. Authorized users can review feedback, evaluate it, and explicitly apply it to influence how the agent classifies similar alerts in the future. This capability is currently available for email and collaboration alerts only.\r\n \r\n-To provide feedback and teach the agent, follow these steps:\r\n+In an incident with multiple alerts, provide feedback for each eligible alert separately. Feedback applies to the selected alert, not to the entire incident.\r\n \r\n-1. In the incident page, look for the Security Alert Triage Agent card in the Copilot or Tasks side panel under the Guided Response Triage section.\r\n-2. Review the agent's classification and reasoning displayed in the card's title and content. If the decision doesn't align with your organization's classification criteria, select **Change classification**. Alternatively, you can update the classification by selecting the specific alert from the **Alerts** tab, then choosing **Manage alert**.\r\n+To provide feedback and teach the agent, follow these steps:\r\n \r\n-    [![Screenshot highlighting the Change classification option in the Security Alert Triage Agent card](media/security-alert-triage-agent/change-classification.png)](media/security-alert-triage-agent/change-classification.png#lightbox)\r\n+1. On the incident page, open the **Tasks** panel, locate the **Triage** card, and select **View classifications**.\r\n+2. Review the classification and reasoning for the specific email or collaboration alert you want to give feedback on. If the decision doesn't align with your organization's classification criteria, select **Change classification** for that alert. Alternatively, select the alert on the **Alerts** tab, then choose **Manage alert**.\r\n 3. In the **Manage alert** pane, select the new classification from the **Classification** dropdown menu. Then, provide your reason for the change by filling out the **Why did you change this classification** field. This step records your input on the feedback management page for auditing purposes only. The agent won't use this feedback to improve its decision-making until you explicitly select **Use this feedback to teach the agent**. If you choose not to use this feedback for teaching the agent, you can select **Save**, which will only audit the feedback without inserting it into the agent's memory.\r\n \r\n     [![Screenshot highlighting the classification and feedback fields in the Manage alert pane](media/security-alert-triage-agent/manage-alert-why.png)](media/security-alert-triage-agent/manage-alert-why.png#lightbox)\r\n@@ -329,7 +334,7 @@ To provide feedback and teach the agent, follow these steps:\n \r\n     Note\r\n \r\n-    You can only provide feedback to the agent once per alert, and it can only be used to teach the agent how to classify email and collaboration alerts, specifically by selecting either True Positive (phishing) or False Positive (not malicious). Always review your feedback and verify the AI-generated response before saving the lesson.\r\n+    You can only provide feedback to the agent once per alert, and it can only be used to teach the agent how to classify email and collaboration alerts, specifically by selecting either True Positive (phishing) or False Positive (not malicious). After a user changes an alert's classification, they can't use **Change classification** on the agent card or teach the agent again for that alert. They can still change its classification through **Manage alert**. To review or reject previously submitted feedback, use the Agent feedback page. Always review your feedback and verify the AI-generated response before saving the lesson.\r\n 5. If the result meets your expectations, you can choose to insert the lesson into the agent's memory to influence its future decisions. Select **Save** to save the lesson and store it as a lesson in the agent's memory if applicable. All feedback is recorded for audit purposes, and lessons added to the agent's memory can be reviewed later in the feedback management page.\r\n \r\n The agent utilizes stored feedback to triage and classify similar alerts in the future. When a relevant alert that matches the feedback characteristics is received, the agent applies this feedback to determine its classification, incorporating it as supporting evidence in its decision-making process.\r\n@@ -471,7 +476,7 @@ To view and manage user-submitted feedback:\n 5. Check the details of the feedback provided, the agent’s lesson, the classification changes, and other important details.\r\n \r\n     [![Screenshot of the Review feedback pane](/en-us/defender/media/agents-in-defender/phishing-triage/review-feedback-pane.png)](/en-us/defender/media/agents-in-defender/phishing-triage/review-feedback-pane.png#lightbox)\r\n-6. To reject specific feedback, select **Reject feedback**. The agent stops using the feedback in future triage decisions.\r\n+6. To reject specific feedback, select **Reject feedback**. The agent stops using the feedback in future triage decisions. The entry remains on the **Agent feedback** page with the status **Not in use** for auditing; rejection doesn't delete the entry.\r\n \r\n     Note\r\n \r\n",
+      "baseCommitSha": "608b0def1aa49deaaa1f22d7ccf8638f2bdd585d",
+      "commitSha": "3047d88a15ce0366e3dc7d16275753eeddc80e01",
+      "commitMessage": "Mirror Learn: 3 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-20 13:38:45 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-xdr/security-alert-triage-agent.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-xdr/security-alert-triage-agent",
+      "eventId": "defender-docs:3047d88a15ce0366e3dc7d16275753eeddc80e01:modified:defender-xdr/security-alert-triage-agent.md",
+      "firstSeenAt": "2026-12-20T14:20:24.020Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Security Alert Triage Agent workflow documentation updated",
+        "summary": "The documentation now explains that incident tagging and page activity require access to all alerts, and adds updated steps for reviewing classifications, activity, runs, and per-alert feedback.",
+        "adminImpact": "If the agent cannot access every alert in an incident, update its identity permissions to enable tagging and incident activity visibility.",
+        "actionRequired": true,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-xdr/security-for-ai/ai-agent-detection-protection.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "patch": "diff --git a/defender-xdr/security-for-ai/ai-agent-detection-protection.md b/defender-xdr/security-for-ai/ai-agent-detection-protection.md\nindex 71136a0..b674ea7 100644\n--- a/defender-xdr/security-for-ai/ai-agent-detection-protection.md\n+++ b/defender-xdr/security-for-ai/ai-agent-detection-protection.md\n@@ -76,7 +76,7 @@ Microsoft Defender correlates AI agent alerts into incidents and surfaces the re\n \r\n ### Investigate incidents and alerts\r\n \r\n-Microsoft Defender correlates AI agent alerts from near‑real‑time detections into incidents. Real‑time protection audit and block events are recorded as behaviors in the `BehaviorInfo` table, which you can correlate with alerts during investigation.\r\n+Microsoft Defender correlates AI agent alerts from near‑real‑time detections into incidents. Real‑time protection block events are recorded as behaviors in the `BehaviorInfo` table, which you can correlate with alerts during investigation.\r\n \r\n Security analysts can use the incident graph and investigation experience to understand the full context of a potential attack, including relationships between involved entities and the blast radius of AI agent threats. For more information, see [Incidents and alerts in the Microsoft Defender portal](/en-us/defender-xdr/incidents-overview).\r\n \r\n@@ -105,5 +105,5 @@ The following Advanced Hunting tables provide visibility into [AI agent configur\n | [CloudAppEvents](/en-us/defender-xdr/advanced-hunting-cloudappevents-table) | Contains Agent 365 observability data for AI agent activity, including agent actions, tool invocations, and data access events. | Hunt for suspicious agent behavior, trace agent actions, and perform root-cause analysis using Agent 365 observability data. |\r\n | [AgentsInfo](/en-us/defender-xdr/advanced-hunting-agentsinfo-table) | Contains inventory and configuration details for AI agents, including agent identity, platform, ownership, and metadata. | Review agent posture, identify risky or misconfigured agents, and correlate agent identity with alerts and activity. |\r\n | [AlertEvidence](/en-us/defender-xdr/advanced-hunting-alertevidence-table) | Contains entities and artifacts associated with alerts, such as agents, users, tools, URLs, or resources. | Understand the scope of an alert and identify related entities involved in an AI agent incident. |\r\n-| [BehaviorInfo](/en-us/defender-xdr/advanced-hunting-behaviorinfo-table) | Contains behaviors that record real-time protection rule activity, including audit and block events, as queryable telemetry. | Build custom detections, hunting queries, and downstream automation based on real-time protection events. |\r\n+| [BehaviorInfo](/en-us/defender-xdr/advanced-hunting-behaviorinfo-table) | Contains behaviors that record real-time protection block events, as queryable telemetry. | Build custom detections, hunting queries, and downstream automation based on real-time protection events. |\r\n | [BehaviorEntities](/en-us/defender-xdr/advanced-hunting-behaviorentities-table) | Contains the entities and artifacts associated with behaviors, such as agents, users, tools, and resources. | Correlate behaviors with related entities to investigate the scope of real-time protection events. |\n\\ No newline at end of file\n",
+      "baseCommitSha": "608b0def1aa49deaaa1f22d7ccf8638f2bdd585d",
+      "commitSha": "3047d88a15ce0366e3dc7d16275753eeddc80e01",
+      "commitMessage": "Mirror Learn: 3 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-20 13:38:45 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-xdr/security-for-ai/ai-agent-detection-protection.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-detection-protection",
+      "eventId": "defender-docs:3047d88a15ce0366e3dc7d16275753eeddc80e01:modified:defender-xdr/security-for-ai/ai-agent-detection-protection.md",
+      "firstSeenAt": "2026-12-20T14:20:24.053Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "BehaviorInfo documentation now lists real-time protection block events only",
+        "summary": "The page no longer states that audit events are recorded in the BehaviorInfo table; it now describes real-time protection block events as queryable telemetry.",
+        "adminImpact": "Review hunting queries, custom detections, and automation that expected audit-event telemetry.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "exposure-management/manage-exemptions-defender.md",
+      "status": "modified",
+      "additions": 46,
+      "deletions": 2,
+      "changes": 48,
+      "patch": "diff --git a/exposure-management/manage-exemptions-defender.md b/exposure-management/manage-exemptions-defender.md\nindex a780cca..2f4a156 100644\n--- a/exposure-management/manage-exemptions-defender.md\n+++ b/exposure-management/manage-exemptions-defender.md\n@@ -102,8 +102,6 @@ If a finding affects assets managed in Azure, you have two options:\n \r\n To delegate exemption management, go to **System** &gt; **Permissions** &gt; **Microsoft Defender XDR** &gt; **Roles** in the Microsoft Defender portal and create or update a role with the required permission and scope.\r\n \r\n-[![Screenshot showing Security posture permissions for exemption management in Microsoft Defender unified RBAC.](media/manage-exemptions-defender/exemption-permissions.png)](media/manage-exemptions-defender/exemption-permissions.png#lightbox)\r\n-\r\n ## Create an exemption\r\n \r\n Go to **Exposure Management** &gt; **Policies** &gt; **Exemption**, and then select **Create Exemption**. The creation process includes four decisions:\r\n@@ -136,6 +134,52 @@ Tip\n \r\n If your goal is to exempt all assets that currently have a specific recommendation, switch to the **By recommendation title** view before creating the exemption. This makes it easier to review all impacted assets and apply a consistent exemption decision across the entire recommendation set.\r\n \r\n+## Create an exemption for vulnerabilities (CVEs)\r\n+\r\n+In addition to exempting recommendations, you can exempt specific vulnerabilities (CVEs) that were found on your cloud resources:\r\n+\r\n+Note\r\n+\r\n+CVE exemptions are available only for cloud resources in environments managed in Defender. For devices, use [exceptions in Microsoft Defender Vulnerability Management](/en-us/defender-vulnerability-management/tvm-exception).\r\n+\r\n+A CVE exemption targets the vulnerability itself, not the whole recommendation. Recommendations that contain the CVE are re-evaluated based on their remaining, non-exempted CVEs.\r\n+\r\n+### Create a CVE exemption\r\n+\r\n+To create a CVE exemption, go to **Exposure Management** &gt; **Policies** &gt; **Vulnerability**, and then select **Create exemption**.\r\n+\r\n+### CVE exemption conditions\r\n+\r\n+Each exemption rule uses a single condition. You can't combine multiple conditions in the same rule. Choose one of the following conditions:\r\n+\r\n+| Condition | What it exempts |\r\n+| --- | --- |\r\n+| **CVE ID** | The specific CVEs that you select. |\r\n+| **Severity** | CVEs with a severity lower than the level that you select. The selected level itself isn't exempted. For example, if you select **High**, Medium and Low CVEs are exempted. |\r\n+| **CVSS score (less than)** | CVEs with a CVSS score lower than the value that you specify. |\r\n+\r\n+Important\r\n+\r\n+Severity and CVSS conditions are dynamic. They also apply to new CVEs that match the condition in the future. To avoid exempting more than intended, combine these conditions with a narrow scope and a short duration.\r\n+\r\n+### How a CVE exemption affects your findings\r\n+\r\n+Note\r\n+\r\n+It can take several hours for a new, updated, or deleted CVE exemption to be reflected in your environment.\r\n+\r\n+While a CVE exemption is active:\r\n+\r\n+- The exempted CVE doesn't appear in the vulnerabilities list or on the asset and software pages for the selected scope.\r\n+- The exempted CVE doesn't contribute to exposure, risk, or secure score calculations.\r\n+- If **all** the CVEs in a recommendation are exempted, the recommendation doesn't appear in your environment.\r\n+- If only **some** of the CVEs in a recommendation are exempted, the recommendation stays active. Only the non-exempted CVEs count toward its severity, exposure, and score.\r\n+- If a new CVE that isn't covered by the exemption is added to a recommendation whose CVEs were all exempted, the recommendation appears again.\r\n+\r\n+Because exempted CVEs don't appear in the vulnerability, asset, or software views, review your exemption rules under **Exposure Management** &gt; **Policies** &gt; **Vulnerability** to see which CVEs are exempted and where each rule applies.\r\n+\r\n+When a CVE exemption is deleted or expires, Microsoft Defender re-evaluates the affected CVEs. CVEs that still apply return to an active state and count again in posture and risk calculations.\r\n+\r\n ## Manage exemption lifecycle\r\n \r\n Use the **Exemption rules** page to review the organization's exemption decisions and manage their lifecycle.\r\n",
+      "baseCommitSha": "608b0def1aa49deaaa1f22d7ccf8638f2bdd585d",
+      "commitSha": "3047d88a15ce0366e3dc7d16275753eeddc80e01",
+      "commitMessage": "Mirror Learn: 3 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-20 13:38:45 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/exposure-management/manage-exemptions-defender.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/security-exposure-management/manage-exemptions-defender",
+      "eventId": "defender-docs:3047d88a15ce0366e3dc7d16275753eeddc80e01:modified:exposure-management/manage-exemptions-defender.md",
+      "firstSeenAt": "2026-12-20T14:20:24.060Z",
+      "englishSummary": {
+        "category": "New feature",
+        "headline": "CVE exemptions are documented for cloud resources",
+        "summary": "The documentation adds instructions for creating CVE exemptions under Exposure Management > Policies > Vulnerability, including CVE ID, severity, and CVSS conditions. It explains how exemptions affect findings, recommendations, exposure, risk, and secure score calculations.",
+        "adminImpact": "Exemptions can hide matching CVEs and dynamically affect future findings, so administrators should use narrow scopes and review exemption rules regularly.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
     }
   ],
   "deletedFiles": [],
   "messageCenterItems": [],
   "summary": {
-    "totalCommits": 1,
-    "totalFiles": 1,
+    "totalCommits": 2,
+    "totalFiles": 4,
     "authors": [
       "github-actions[bot]"
     ]
   },
   "englishSummary": {
-    "overview": "Today's report includes 0 new, 1 updated, and 0 removed Microsoft Defender documentation files across 1 documentation area.",
+    "overview": "Today's report includes 0 new, 4 updated, and 0 removed Microsoft Defender documentation files across 3 documentation areas.",
     "groups": [
       {
         "category": "Feature update",
@@ -47,6 +125,23 @@
         "sourceFiles": [
           "defender-for-cloud/regional-availability.md"
         ]
+      },
+      {
+        "category": "Doc update",
+        "title": "Defender XDR",
+        "summary": "The documentation now explains that incident tagging and page activity require access to all alerts, and adds updated steps for reviewing classifications, activity, runs, and per-alert feedback. The page no longer states that audit events are recorded in the BehaviorInfo table; it now describes real-time protection block events as queryable telemetry.",
+        "sourceFiles": [
+          "defender-xdr/security-alert-triage-agent.md",
+          "defender-xdr/security-for-ai/ai-agent-detection-protection.md"
+        ]
+      },
+      {
+        "category": "New feature",
+        "title": "Exposure Management",
+        "summary": "The documentation adds instructions for creating CVE exemptions under Exposure Management > Policies > Vulnerability, including CVE ID, severity, and CVSS conditions. It explains how exemptions affect findings, recommendations, exposure, risk, and secure score calculations.",
+        "sourceFiles": [
+          "exposure-management/manage-exemptions-defender.md"
+        ]
       }
     ],
     "highlights": [
@@ -54,6 +149,16 @@
         "category": "Feature update",
         "headline": "Defender for Cloud",
         "detail": "The Defender for Cloud regional availability page adds Malaysia South to its unsupported-regions lists and updates the page date to December 19, 2026."
+      },
+      {
+        "category": "Doc update",
+        "headline": "Defender XDR",
+        "detail": "The documentation now explains that incident tagging and page activity require access to all alerts, and adds updated steps for reviewing classifications, activity, runs, and per-alert feedback. The page no longer states that audit events are recorded in the BehaviorInfo table; it now describes real-time protection block events as queryable telemetry."
+      },
+      {
+        "category": "New feature",
+        "headline": "Exposure Management",
+        "detail": "The documentation adds instructions for creating CVE exemptions under Exposure Management > Policies > Vulnerability, including CVE ID, severity, and CVSS conditions. It explains how exemptions affect findings, recommendations, exposure, risk, and secure score calculations."
       }
     ],
     "generatedBy": "fallback"
