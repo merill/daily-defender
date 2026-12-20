@@ -104,35 +104,142 @@
         "generatedBy": "openai",
         "model": "gpt-5.6-luna"
       }
+    },
+    {
+      "filename": "defender-for-cloud/exempt-resource.md",
+      "status": "modified",
+      "additions": 46,
+      "deletions": 0,
+      "changes": 46,
+      "patch": "diff --git a/defender-for-cloud/exempt-resource.md b/defender-for-cloud/exempt-resource.md\nindex 1a14be7..979913f 100644\n--- a/defender-for-cloud/exempt-resource.md\n+++ b/defender-for-cloud/exempt-resource.md\n@@ -313,6 +313,52 @@ Tip\n \r\n If your goal is to exempt all assets that currently have a specific recommendation, switch to the **By recommendation title** view before creating the exemption. This makes it easier to review all impacted assets and apply a consistent exemption decision across the entire recommendation set.\r\n \r\n+## Exempt vulnerabilities (CVEs) (preview)\r\n+\r\n+In addition to exempting recommendations, you can exempt specific vulnerabilities (CVEs) that were found on your cloud resources.\r\n+\r\n+Note\r\n+\r\n+CVE exemptions are available only for cloud resources in environments managed in Defender. For devices, use [exceptions in Microsoft Defender Vulnerability Management](/en-us/defender-vulnerability-management/tvm-exception).\r\n+\r\n+A CVE exemption targets the vulnerability itself, not the whole recommendation. Recommendations that contain the CVE are re-evaluated based on their remaining, non-exempted CVEs.\r\n+\r\n+### Create a CVE exemption\r\n+\r\n+To create a CVE exemption, go to **Exposure Management** &gt; **Policies** &gt; **Vulnerability**, and then select **Create exemption**.\r\n+\r\n+### CVE exemption conditions\r\n+\r\n+Each exemption rule uses a single condition. You can't combine multiple conditions in the same rule. Choose one of the following conditions:\r\n+\r\n+| Condition | What it exempts |\r\n+| --- | --- |\r\n+| **CVE ID** | The specific CVEs that you select. |\r\n+| **Severity** | CVEs with a severity lower than the level that you select. The selected level itself isn't exempted. For example, if you select **High**, Medium and Low CVEs are exempted. |\r\n+| **CVSS score (less than)** | CVEs with a CVSS score lower than the value that you specify. |\r\n+\r\n+Important\r\n+\r\n+Severity and CVSS conditions are dynamic. They also apply to new CVEs that match the condition in the future. To avoid exempting more than intended, combine these conditions with a narrow scope and a short duration.\r\n+\r\n+### How a CVE exemption affects your findings\r\n+\r\n+Note\r\n+\r\n+It can take several hours for a new, updated, or deleted CVE exemption to be reflected in your environment.\r\n+\r\n+While a CVE exemption is active:\r\n+\r\n+- The exempted CVE doesn't appear in the vulnerabilities list or on the asset and software pages for the selected scope.\r\n+- The exempted CVE doesn't contribute to exposure, risk, or secure score calculations.\r\n+- If **all** the CVEs in a recommendation are exempted, the recommendation doesn't appear in your environment.\r\n+- If only **some** of the CVEs in a recommendation are exempted, the recommendation stays active. Only the non-exempted CVEs count toward its severity, exposure, and score.\r\n+- If a new CVE that isn't covered by the exemption is added to a recommendation whose CVEs were all exempted, the recommendation appears again.\r\n+\r\n+Because exempted CVEs don't appear in the vulnerability, asset, or software views, review your exemption rules under **Exposure Management** &gt; **Policies** &gt; **Exemptions** to see which CVEs are exempted and where each rule applies.\r\n+\r\n+When a CVE exemption is deleted or expires, Microsoft Defender re-evaluates the affected CVEs. CVEs that still apply return to an active state and count again in posture and risk calculations.\r\n+\r\n ## Manage exemption lifecycle\r\n \r\n Use the **Exemption rules** page to review the organization's exemption decisions and manage their lifecycle.\r\n",
+      "baseCommitSha": "3047d88a15ce0366e3dc7d16275753eeddc80e01",
+      "commitSha": "120828dcc4a28eb593d5dee6791aec45b5d84526",
+      "commitMessage": "Mirror Learn: 4 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-20 19:37:57 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-for-cloud/exempt-resource.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/exempt-resource",
+      "eventId": "defender-docs:120828dcc4a28eb593d5dee6791aec45b5d84526:modified:defender-for-cloud/exempt-resource.md",
+      "firstSeenAt": "2026-12-20T20:21:02.929Z",
+      "englishSummary": {
+        "category": "New feature",
+        "headline": "CVE exemptions for cloud vulnerabilities are documented",
+        "summary": "The documentation adds CVE exemptions for cloud resources managed in Defender. Administrators can exempt specific CVEs or use severity and CVSS conditions; exemptions affect findings and risk calculations and may take several hours to apply.",
+        "adminImpact": "Exemptions can remove CVEs from vulnerability views and exposure, risk, and secure score calculations. Dynamic conditions may affect future CVEs, so review scope and duration carefully.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-for-cloud/support-matrix-defender-for-containers.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "patch": "diff --git a/defender-for-cloud/support-matrix-defender-for-containers.md b/defender-for-cloud/support-matrix-defender-for-containers.md\nindex 7882939..686575e 100644\n--- a/defender-for-cloud/support-matrix-defender-for-containers.md\n+++ b/defender-for-cloud/support-matrix-defender-for-containers.md\n@@ -319,7 +319,7 @@ For additional requirements for Kubernetes workload protection, see [existing li\n \r\n Defender for Containers relies on the Defender sensor for several features. The Defender sensor latest capabilities are supported with Linux Kernel 5.15 and above (Linux Kernel 5.4 and above is supported with limited functionality), on the following host operating systems:\r\n \r\n-- Amazon Linux 2\r\n+- Amazon Linux 2023\r\n - AWS Bottlerocket (provisioning via Helm only)\r\n - CentOS 8 (CentOS reached end of service on June 30, 2024. For more information, see the [CentOS End Of Life guidance](/en-us/azure/virtual-machines/workloads/centos/centos-end-of-life).)\r\n - Debian 10\r\n",
+      "baseCommitSha": "3047d88a15ce0366e3dc7d16275753eeddc80e01",
+      "commitSha": "120828dcc4a28eb593d5dee6791aec45b5d84526",
+      "commitMessage": "Mirror Learn: 4 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-20 19:37:57 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-for-cloud/support-matrix-defender-for-containers.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/support-matrix-defender-for-containers",
+      "eventId": "defender-docs:120828dcc4a28eb593d5dee6791aec45b5d84526:modified:defender-for-cloud/support-matrix-defender-for-containers.md",
+      "firstSeenAt": "2026-12-20T20:21:02.939Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Updated supported Amazon Linux version",
+        "summary": "The Defender for Containers support matrix now lists Amazon Linux 2023 instead of Amazon Linux 2.",
+        "adminImpact": "Review your container host operating system against the updated support matrix.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-for-identity/investigate-domain.md",
+      "status": "modified",
+      "additions": 28,
+      "deletions": 2,
+      "changes": 30,
+      "patch": "diff --git a/defender-for-identity/investigate-domain.md b/defender-for-identity/investigate-domain.md\nindex 290d6a3..387a452 100644\n--- a/defender-for-identity/investigate-domain.md\n+++ b/defender-for-identity/investigate-domain.md\n@@ -14,9 +14,9 @@ ms.author: maschvar\n ms.collection: M365-security-compliance\n ms.service: microsoft-defender-for-identity\n ms.suite: ems\n-ms.date: 2026-07-30T00:00:00Z\n+ms.date: 2026-12-20T00:00:00Z\n ms.topic: concept-article\n-ms.custom: msecd-doc-authoring-106\n+ms.custom: msecd-doc-authoring-1034\n ai-usage: ai-assisted\n document_id: aea0d7dd-9615-ec1f-6e09-457e4850db3b\n document_version_independent_id: aea0d7dd-9615-ec1f-6e09-457e4850db3b\n@@ -95,6 +95,32 @@ The tab includes default filters for **Status** (New, In progress) and **Alert s\n | **Impacted assets** | The assets affected by the incident. |\r\n | **Active alerts** | The number of active alerts in the incident. |\r\n \r\n+## Identity Explorer tab\r\n+\r\n+Use the **Identity Explorer** tab to explore identity relationships and potential attack paths from the domain page. Identity Explorer uses interactive graphs in [advanced hunting](/en-us/defender-xdr/advanced-hunting-graph). Graph nodes represent entities, and edges show their relationships.\r\n+\r\n+Identity Explorer requires access to Microsoft Sentinel data lake and the hunting graph. You also need the required Microsoft Entra ID role and at least read-only access to Microsoft Security Exposure Management. Check the [hunting graph access requirements](/en-us/defender-xdr/advanced-hunting-graph#get-access) for eligibility and permissions. These requirements are additional to the prerequisites for viewing the domain page.\r\n+\r\n+To investigate the domain with Identity Explorer:\r\n+\r\n+1. Open the domain page and select **Identity Explorer**.\r\n+2. Use [predefined scenarios](/en-us/defender-xdr/advanced-hunting-graph#use-predefined-scenarios-in-the-hunting-graph) to choose an identity-focused scenario.\r\n+3. In the hunting graph, provide any required scenario inputs, review the filters, and select **Run scenario**.\r\n+4. Select nodes and edges in the resulting graph to review entities and relationships. Expand or focus on entities to investigate the paths further.\r\n+\r\n+### Search with predefined scenarios\r\n+\r\n+Predefined scenarios help you investigate lateral movement paths, privilege escalation routes, and credential-access risks. The following table lists the four scenarios available in Identity Explorer on the domain page. Each row includes a description and the scenario's [MITRE ATT&CK](https://attack.mitre.org/) mapping.\r\n+\r\n+| Scenario | Description | MITRE Technique |\r\n+| --- | --- | --- |\r\n+| **Kerberoast paths to critical assets** | Find Kerberoastable users with paths to critical assets. Offline password attacks against these accounts could lead to privilege escalation. | Privilege Escalation, Credential Access |\r\n+| **Paths to domain compromise (DCSync)** | Find paths from non-privileged users that could enable full Active Directory domain compromise through DCSync. Attackers could use these paths to extract domain credentials. | Lateral Movement, Privilege Escalation, Credential Access |\r\n+| **AS-REP roast paths to critical assets** | Find AS-REP roastable accounts with paths to critical assets. These accounts lack Kerberos pre-authentication and could be targeted through offline password cracking. | Privilege Escalation, Credential Access |\r\n+| **Paths to domain admins** | Find paths from non-privileged users to the Domain Admins group in fewer than five steps that could lead to privilege escalation. | Privilege Escalation, Lateral Movement |\r\n+\r\n+For scenario inputs, filters, and graph controls, see [Use predefined scenarios in the hunting graph](/en-us/defender-xdr/advanced-hunting-graph#use-predefined-scenarios-in-the-hunting-graph).\r\n+\r\n ## Security recommendations (Preview)\r\n \r\n For scoped users, the domain page shows security recommendations for the domains included in their assigned scope. This view helps scoped users focus on the identity risks that are relevant to the domains they're responsible for. Customers can use this experience to provide domain-level recommendation context without granting broader access across the environment. Each recommendation includes relevant risk information, affected assets, and suggested remediation actions to help scoped users understand what needs attention.\r\n",
+      "baseCommitSha": "3047d88a15ce0366e3dc7d16275753eeddc80e01",
+      "commitSha": "120828dcc4a28eb593d5dee6791aec45b5d84526",
+      "commitMessage": "Mirror Learn: 4 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-20 19:37:57 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-for-identity/investigate-domain.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-for-identity/investigate-domain",
+      "eventId": "defender-docs:120828dcc4a28eb593d5dee6791aec45b5d84526:modified:defender-for-identity/investigate-domain.md",
+      "firstSeenAt": "2026-12-20T20:21:02.948Z",
+      "englishSummary": {
+        "category": "New feature",
+        "headline": "Identity Explorer guidance added to domain investigations",
+        "summary": "The domain investigation page now documents an Identity Explorer tab with interactive graphs, access prerequisites, investigation steps, and four predefined scenarios for analyzing attack paths.",
+        "adminImpact": "Administrators can use Identity Explorer to investigate lateral movement, privilege escalation, credential-access risks, and paths to domain compromise. Access requires Microsoft Sentinel data lake and hunting graph access, the required Microsoft Entra ID role, and read-only Security Exposure Management access.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-xdr/security-for-ai/ai-agent-real-time-protection.md",
+      "status": "modified",
+      "additions": 13,
+      "deletions": 5,
+      "changes": 18,
+      "patch": "diff --git a/defender-xdr/security-for-ai/ai-agent-real-time-protection.md b/defender-xdr/security-for-ai/ai-agent-real-time-protection.md\nindex e80caf1..f88cd43 100644\n--- a/defender-xdr/security-for-ai/ai-agent-real-time-protection.md\n+++ b/defender-xdr/security-for-ai/ai-agent-real-time-protection.md\n@@ -46,7 +46,17 @@ Real-time protection policies currently support Microsoft Foundry agents, Micros\n \r\n Important\r\n \r\n-**Action required by December 23, 2026 to keep real-time protection for Copilot Studio agents enabled** If you set up Microsoft Defender real-time protection for Copilot Studio through the existing onboarding experience, your blocking settings won’t migrate when that experience retires on December 23, 2026. To keep blocking enabled, first disable the existing onboarding under **Settings &gt; Security for AI &gt; Get started &gt; Copilot Studio**, then re-create and enable your blocking rules before December 23. See **Configure real-time protection rules** on this page. Automatic tenant-level onboarding begins rolling out in public preview on November 22, 2026, for supported Copilot Studio agents in tenants with Security for AI agents enabled. After retirement, agents without an enabled blocking rule operate in audit mode, which generates security alerts without blocking actions.\r\n+\\*\\*Action required by December 23, 2026, to keep blocking enabled for Copilot Studio agents The existing Microsoft Defender real-time protection onboarding experience for Copilot Studio retires on December 23, 2026. Automatic tenant-level onboarding began rolling out in public preview on November 22, 2026, for supported Copilot Studio agents in tenants with Security for AI agents enabled. Existing blocking settings won't migrate automatically. To maintain blocking, complete the following steps before December 23, 2026:\r\n+\r\n+1. Disable the existing onboarding under Settings &gt; Security for AI &gt; Get started &gt; Copilot Studio.\r\n+2. If you configured Microsoft Defender as a threat detection provider in the Power Platform admin center:\r\n+\r\n+- Go to Security &gt; Threat detection &gt; Additional threat detection and protection for Copilot Studio agents.\r\n+- Select the configured environment or environment group.\r\n+- Clear the Endpoint link (\\*\\*https://mcsaiagents.security.core.microsoft/v1/protection) and the Azure Entra App ID registered for Defender.\r\n+- Select Save and repeat for each configured environment or environment group.\r\n+\r\n+1. Re-create and enable your blocking rules as described in \\*\\*Configure real-time protection rules on this page. After retirement, real-time protection is managed exclusively through the new real-time protection rules. Agents not covered by an enabled blocking rule operate in audit mode, generating security alerts without blocking actions.\r\n \r\n ## Prerequisites\r\n \r\n@@ -67,10 +77,8 @@ Real-time protection for Copilot Studio agents is supported only for agents buil\n \r\n There are two types of real-time protection rules:\r\n \r\n-- **Default rule**: Audits all agents, recording matching activity as a behavior without stopping the action. This gives you visibility before you enforce blocking.\r\n-- **Custom rules**: Block matching actions before they execute and record the behavior. Create custom rules for high-confidence threats and scope them to specific agents.\r\n-\r\n-When Microsoft Defender audits or blocks an action, it records the event as a behavior in the `BehaviorInfo` table, including what happened, why the action was considered risky, and which agent, user, and tool were involved. Security teams can query these behaviors to build custom detections, hunting queries, and downstream automation.\r\n+- **Default rule**: Audits all agents, generating security alerts without blocking actions. This gives you visibility into threats before you enforce blocking.\r\n+- **Custom rules**: Block matching actions before they execute and log them as behaviors in the `BehaviorInfo` table, enabling security teams to investigate threats, build custom detections, run hunting queries, and automate responses.\r\n \r\n Note\r\n \r\n",
+      "baseCommitSha": "3047d88a15ce0366e3dc7d16275753eeddc80e01",
+      "commitSha": "120828dcc4a28eb593d5dee6791aec45b5d84526",
+      "commitMessage": "Mirror Learn: 4 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-20 19:37:57 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-xdr/security-for-ai/ai-agent-real-time-protection.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-real-time-protection",
+      "eventId": "defender-docs:120828dcc4a28eb593d5dee6791aec45b5d84526:modified:defender-xdr/security-for-ai/ai-agent-real-time-protection.md",
+      "firstSeenAt": "2026-12-20T20:21:02.955Z",
+      "englishSummary": {
+        "category": "Retirement",
+        "headline": "Migrate Copilot Studio blocking rules by December 23, 2026",
+        "summary": "The existing Microsoft Defender real-time protection onboarding experience for Copilot Studio ends on December 23, 2026. Existing blocking settings will not migrate; protection must use the new real-time protection rules afterward.",
+        "adminImpact": "Before the deadline, disable the existing onboarding, remove its Power Platform configuration where applicable, and recreate and enable blocking rules. Agents not covered by an enabled rule will operate in audit mode.",
+        "actionRequired": true,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
     }
   ],
   "deletedFiles": [],
   "messageCenterItems": [],
   "summary": {
-    "totalCommits": 2,
-    "totalFiles": 4,
+    "totalCommits": 3,
+    "totalFiles": 8,
     "authors": [
       "github-actions[bot]"
     ]
   },
   "englishSummary": {
-    "overview": "Today's report includes 0 new, 4 updated, and 0 removed Microsoft Defender documentation files across 3 documentation areas.",
+    "overview": "Today's report includes 0 new, 8 updated, and 0 removed Microsoft Defender documentation files across 4 documentation areas.",
     "groups": [
       {
         "category": "Feature update",
         "title": "Defender for Cloud",
-        "summary": "The Defender for Cloud regional availability page adds Malaysia South to its unsupported-regions lists and updates the page date to December 19, 2026.",
+        "summary": "The Defender for Cloud regional availability page adds Malaysia South to its unsupported-regions lists and updates the page date to December 19, 2026. The documentation adds CVE exemptions for cloud resources managed in Defender. Administrators can exempt specific CVEs or use severity and CVSS conditions; exemptions affect findings and risk calculations and may take several hours to apply. The Defender for Containers support matrix now lists Amazon Linux 2023 instead of Amazon Linux 2.",
         "sourceFiles": [
-          "defender-for-cloud/regional-availability.md"
+          "defender-for-cloud/regional-availability.md",
+          "defender-for-cloud/exempt-resource.md",
+          "defender-for-cloud/support-matrix-defender-for-containers.md"
         ]
       },
       {
         "category": "Doc update",
         "title": "Defender XDR",
-        "summary": "The documentation now explains that incident tagging and page activity require access to all alerts, and adds updated steps for reviewing classifications, activity, runs, and per-alert feedback. The page no longer states that audit events are recorded in the BehaviorInfo table; it now describes real-time protection block events as queryable telemetry.",
+        "summary": "The documentation now explains that incident tagging and page activity require access to all alerts, and adds updated steps for reviewing classifications, activity, runs, and per-alert feedback. The page no longer states that audit events are recorded in the BehaviorInfo table; it now describes real-time protection block events as queryable telemetry. The existing Microsoft Defender real-time protection onboarding experience for Copilot Studio ends on December 23, 2026. Existing blocking settings will not migrate; protection must use the new real-time protection rules afterward.",
         "sourceFiles": [
           "defender-xdr/security-alert-triage-agent.md",
-          "defender-xdr/security-for-ai/ai-agent-detection-protection.md"
+          "defender-xdr/security-for-ai/ai-agent-detection-protection.md",
+          "defender-xdr/security-for-ai/ai-agent-real-time-protection.md"
         ]
       },
       {
@@ -142,23 +249,36 @@
         "sourceFiles": [
           "exposure-management/manage-exemptions-defender.md"
         ]
+      },
+      {
+        "category": "New feature",
+        "title": "Defender for Identity",
+        "summary": "The domain investigation page now documents an Identity Explorer tab with interactive graphs, access prerequisites, investigation steps, and four predefined scenarios for analyzing attack paths.",
+        "sourceFiles": [
+          "defender-for-identity/investigate-domain.md"
+        ]
       }
     ],
     "highlights": [
       {
         "category": "Feature update",
         "headline": "Defender for Cloud",
-        "detail": "The Defender for Cloud regional availability page adds Malaysia South to its unsupported-regions lists and updates the page date to December 19, 2026."
+        "detail": "The Defender for Cloud regional availability page adds Malaysia South to its unsupported-regions lists and updates the page date to December 19, 2026. The documentation adds CVE exemptions for cloud resources managed in Defender. Administrators can exempt specific CVEs or use severity and CVSS conditions; exemptions affect findings and risk calculations and may take several hours to apply. The Defender for Containers support matrix now lists Amazon Linux 2023 instead of Amazon Linux 2."
       },
       {
         "category": "Doc update",
         "headline": "Defender XDR",
-        "detail": "The documentation now explains that incident tagging and page activity require access to all alerts, and adds updated steps for reviewing classifications, activity, runs, and per-alert feedback. The page no longer states that audit events are recorded in the BehaviorInfo table; it now describes real-time protection block events as queryable telemetry."
+        "detail": "The documentation now explains that incident tagging and page activity require access to all alerts, and adds updated steps for reviewing classifications, activity, runs, and per-alert feedback. The page no longer states that audit events are recorded in the BehaviorInfo table; it now describes real-time protection block events as queryable telemetry. The existing Microsoft Defender real-time protection onboarding experience for Copilot Studio ends on December 23, 2026. Existing blocking settings will not migrate; protection must use the new real-time protection rules afterward."
       },
       {
         "category": "New feature",
         "headline": "Exposure Management",
         "detail": "The documentation adds instructions for creating CVE exemptions under Exposure Management > Policies > Vulnerability, including CVE ID, severity, and CVSS conditions. It explains how exemptions affect findings, recommendations, exposure, risk, and secure score calculations."
+      },
+      {
+        "category": "New feature",
+        "headline": "Defender for Identity",
+        "detail": "The domain investigation page now documents an Identity Explorer tab with interactive graphs, access prerequisites, investigation steps, and four predefined scenarios for analyzing attack paths."
       }
     ],
     "generatedBy": "fallback"
