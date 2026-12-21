@@ -9841,6 +9841,34 @@
         "outputTokens": 6582,
         "costUsd": 0.008282
       }
+    },
+    "2026-12-21": {
+      "headline": "Defender for Servers matrix now lists Fileless security alerts as supported",
+      "overview": "The Defender for Servers support matrix now links Endpoint protection assessment entries to endpoint detection and response recommendations and marks Fileless security alerts as supported where earlier entries showed no support. Defender XDR also clarifies the Security operator scope in its role comparison.",
+      "adminImpact": "Use the revised Defender for Servers matrix and linked guidance when checking coverage. Use the updated Defender XDR role comparison when validating Security operator permissions; no administrator action is indicated for that change.",
+      "keyChanges": [
+        {
+          "title": "Defender for Servers matrix adds Fileless security alert support entries",
+          "detail": "The support matrix now marks Fileless security alerts as supported in entries that previously showed no support. Endpoint protection assessment entries also link to the endpoint detection and response recommendations page.",
+          "product": "Defender for Cloud",
+          "sourceId": "doc-2026-12-21-support-matrix-defender-for-servers-01"
+        },
+        {
+          "title": "Security operator scope now includes an explicit workload exception",
+          "detail": "The Defender XDR role comparison adds an “All workloads except …” scope note to the Security operator row alongside its listed permissions.",
+          "product": "Defender XDR",
+          "sourceId": "doc-2026-12-21-compare-rbac-roles-02"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-21T14:19:12.705Z",
+      "usage": {
+        "inputTokens": 1128,
+        "outputTokens": 787,
+        "costUsd": 0.00117
+      }
     }
   },
   "weeks": {
@@ -11914,6 +11942,34 @@
         "outputTokens": 3366,
         "costUsd": 0.006368
       }
+    },
+    "2026-12-21": {
+      "headline": "Defender for Servers matrix now marks Fileless security alerts as supported",
+      "overview": "The week brought two targeted reference updates: a Defender for Servers coverage-matrix revision and a clarification of Security operator scope in the Defender XDR role comparison.",
+      "adminImpact": "Administrators checking Defender for Servers coverage should use the revised matrix and its Endpoint protection assessment guidance link. Teams reviewing Security operator permissions should consult the updated role comparison, particularly its expanded scope note.",
+      "keyChanges": [
+        {
+          "title": "Defender for Servers support matrix adds coverage detail",
+          "detail": "The matrix now links Endpoint protection assessment entries to the endpoint detection and response recommendations page. It also marks Fileless security alerts as supported in entries that previously showed no support.",
+          "product": "Defender for Cloud",
+          "sourceId": "doc-2026-12-21-support-matrix-defender-for-servers-01"
+        },
+        {
+          "title": "Security operator scope now includes an exclusion note",
+          "detail": "The Defender XDR RBAC comparison now adds “All workloads except …” to the Security operator row alongside its listed permissions, giving administrators a more precise scope reference when validating the role.",
+          "product": "Defender XDR",
+          "sourceId": "doc-2026-12-21-compare-rbac-roles-02"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-21T14:19:12.705Z",
+      "usage": {
+        "inputTokens": 950,
+        "outputTokens": 682,
+        "costUsd": 0.001008
+      }
     }
   },
   "months": {
@@ -12382,54 +12438,54 @@
       }
     },
     "2026-12": {
-      "headline": "Defender shifts policy targeting and EDR delivery as Sentinel portal deadline nears",
-      "overview": "December’s substantive changes combine two operational behavior shifts with a major access deadline. Defender for Office 365 is moving modified recipient conditions from Match all (AND) to Match any (OR), while Defender for Endpoint EDR updates move to KB5005292. Sentinel guidance sets March 31, 2027, as the point after which Sentinel will only be available through the Defender portal; supported Defender for Cloud Apps connectors also begin enabling SSPM recommendations by default, and Defender XDR documents preview custom vulnerability rules.",
-      "adminImpact": "Audit Defender for Office 365 recipient conditions before modifying policies, configure update policies to include KB5005292, and connect Sentinel workspaces to the Defender portal before March 31, 2027. For custom Vulnerability Shielding rules, verify device onboarding, Advanced Hunting access, and remediation permissions. The supplied SSPM notice specifies that no enablement action is required.",
+      "headline": "EDR updates shift to KB5005292 as recipient targeting moves to OR",
+      "overview": "December’s most consequential changes affect update delivery and policy evaluation. Defender for Endpoint EDR updates will move from monthly Windows servicing to KB5005292, while modified Defender for Office 365 recipient conditions will use Match any (OR) instead of Match all (AND). The period also set a March 31, 2027 Sentinel portal deadline, documented Safe Deployment Process channels, and introduced preview custom vulnerability rules for Defender Vulnerability Shielding. With 222 of 238 records marked updated, these operational changes stood out from an otherwise documentation-heavy period.",
+      "adminImpact": "Include KB5005292 in update policies and review Endpoint channel settings for possible deprecation. Before modifying Defender for Office 365 threat-protection policies, recheck recipient conditions because Match any can broaden targeting; unchanged policies retain their current behavior. Connect Sentinel workspaces to the Defender portal before March 31, 2027. For custom vulnerability rules, confirm device onboarding, Advanced Hunting access, and remediation permissions before using them in Vulnerability Shielding.",
       "keyChanges": [
         {
-          "title": "Recipient matching changes from AND to OR when policies are modified",
-          "detail": "Microsoft Defender for Office 365 is changing threat-protection policy recipient inclusion from Match all (AND) to Match any (OR). Existing policies retain their current behavior until modified, and warnings appear during changes; OR matching can broaden policy scope. Rollout began in early December 2026.",
-          "product": "Microsoft Defender for Office 365",
-          "sourceId": "MC1546447"
-        },
-        {
-          "title": "Defender for Endpoint EDR updates move to KB5005292 delivery",
-          "detail": "EDR updates are no longer bundled with monthly Windows updates and instead arrive through KB5005292 via Microsoft Update, WSUS, SCCM, and ADL. Update policies must include KB5005292 for organizations to continue receiving EDR updates.",
-          "product": "Microsoft Defender for Endpoint",
+          "title": "Defender for Endpoint EDR updates move to KB5005292",
+          "detail": "EDR updates will no longer be bundled with monthly Windows updates. They will be delivered through Microsoft Update, WSUS, SCCM, and ADL as KB5005292. Organizations must include KB5005292 in their update policies to continue receiving EDR updates.",
+          "product": "Defender for Endpoint",
           "sourceId": "MC1575673"
         },
         {
-          "title": "Sentinel access shifts to the Defender portal after March 31, 2027",
-          "detail": "Updated Sentinel guidance states that Sentinel will only be available in the Defender portal after March 31, 2027. Redirection does not change data, workspaces, billing, or costs; administrators should connect workspaces to Defender, while the temporary per-user opt-out lasts two weeks.",
+          "title": "Defender for Office 365 recipient conditions switch from AND to OR",
+          "detail": "Starting in early December 2026, modified threat protection policies will use Match any (OR) instead of Match all (AND) for recipient inclusion. Existing policies retain their current behavior until modified, and warnings appear during changes; the new logic can expand policy scope.",
+          "product": "Defender for Office 365",
+          "sourceId": "MC1546447"
+        },
+        {
+          "title": "Sentinel portal guidance sets a March 31, 2027 transition deadline",
+          "detail": "The Microsoft Sentinel portal guidance now states that Sentinel will only be available in the Defender portal after March 31, 2027. Redirection does not change data, workspaces, billing, or costs, and users can temporarily opt out for two weeks. Workspaces should be connected to the Defender portal for continued access.",
           "product": "Microsoft Sentinel",
           "sourceId": "doc-2026-12-15-microsoft-sentinel-in-the-microsoft-defender-portal-microsoft-learn-133"
         },
         {
-          "title": "SSPM recommendations become enabled by default for supported connectors",
-          "detail": "Microsoft Defender for Cloud Apps is enabling SaaS Security Posture Management by default for supported app connectors, including existing connectors, starting in mid-December 2026. The resulting security recommendations appear in Microsoft Secure Score and Security Exposure Management, with no action required.",
-          "product": "Microsoft Defender for Cloud Apps",
-          "sourceId": "MC1578588"
+          "title": "Endpoint guidance adds Safe Deployment Process update channels",
+          "detail": "The updated Endpoint guidance documents validation, release, delayed, and default Safe Deployment Process channels for Windows monthly platform and engine updates and Linux platform updates. These replace existing monthly update channels, whose Group Policy, Intune, and Security settings management configurations may be marked for deprecation.",
+          "product": "Defender for Endpoint",
+          "sourceId": "doc-2026-12-15-manage-the-gradual-rollout-process-for-microsoft-defender-updates-microsoft-defender-for-endpoin-16"
         },
         {
-          "title": "Defender Shielding gains preview rules for vulnerabilities without CVEs",
-          "detail": "Defender XDR documents custom vulnerability rules that use KQL over Advanced Hunting data to identify vulnerable devices and executable paths, including vulnerabilities without CVEs, for Vulnerability Shielding. The prerequisites are device onboarding, Advanced Hunting access, and remediation permissions.",
-          "product": "Microsoft Defender XDR",
+          "title": "Defender XDR previews custom vulnerability rules for Vulnerability Shielding",
+          "detail": "A new capability uses KQL over Advanced Hunting data to identify vulnerable devices and executable paths, including vulnerabilities without CVEs, and use them in Vulnerability Shielding. Prerequisites include device onboarding, Advanced Hunting access, and remediation permissions.",
+          "product": "Defender XDR",
           "sourceId": "doc-2026-12-17-create-custom-vulnerability-rules-in-microsoft-defender-microsoft-defender-xdr-microsoft-learn-04"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-20T20:21:11.687Z",
+      "generatedAt": "2026-12-21T14:19:12.705Z",
       "usage": {
-        "inputTokens": 6951,
-        "outputTokens": 5239,
-        "costUsd": 0.007677
+        "inputTokens": 7051,
+        "outputTokens": 5415,
+        "costUsd": 0.007908
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-20T20:21:11.687Z",
+  "generatedAt": "2026-12-21T14:19:12.705Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
@@ -12590,18 +12646,24 @@
       "outputTokens": 35374,
       "requests": 9,
       "costUsd": 0.054445
+    },
+    "2026-12-21": {
+      "inputTokens": 9129,
+      "outputTokens": 6884,
+      "requests": 3,
+      "costUsd": 0.010087
     }
   },
   "lastRun": {
-    "inputTokens": 20512,
-    "outputTokens": 15187,
+    "inputTokens": 9129,
+    "outputTokens": 6884,
     "requests": 3,
-    "costUsd": 0.022327
+    "costUsd": 0.010087
   },
   "totalUsage": {
-    "inputTokens": 2350270,
-    "outputTokens": 2178942,
-    "requests": 470,
-    "costUsd": 3.084781
+    "inputTokens": 2359399,
+    "outputTokens": 2185826,
+    "requests": 473,
+    "costUsd": 3.094868
   }
 }
