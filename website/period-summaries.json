@@ -9921,6 +9921,28 @@
         "outputTokens": 1456,
         "costUsd": 0.002011
       }
+    },
+    "2026-12-23": {
+      "headline": "iOS 27 Connectivity Assist can bypass Defender for Endpoint web protection",
+      "overview": "Apple’s Connectivity Assist can allow blocked websites to open in Microsoft Defender for Endpoint on iOS 27 when Wi-Fi and cellular data are both enabled.",
+      "adminImpact": "Tell affected users to disable Connectivity Assist in their device Wi-Fi settings to maintain web protection until Apple fixes the issue.",
+      "keyChanges": [
+        {
+          "title": "Connectivity Assist creates an iOS 27 web-protection bypass",
+          "detail": "Microsoft reports that Connectivity Assist can bypass Microsoft Defender for Endpoint Web Protection when Wi-Fi and cellular data are on. The documented workaround is to disable Connectivity Assist in iOS Wi-Fi settings until Apple provides a fix.",
+          "product": "Microsoft Defender for Endpoint",
+          "sourceId": "MC1603750"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-23T08:20:38.411Z",
+      "usage": {
+        "inputTokens": 1021,
+        "outputTokens": 564,
+        "costUsd": 0.000881
+      }
     }
   },
   "weeks": {
@@ -11996,49 +12018,49 @@
       }
     },
     "2026-12-21": {
-      "headline": "Attack story guidance covers Vulnerability Shielding as Sentinel ingestion controls become table-specific",
-      "overview": "The period’s most consequential updates add detailed Attack story guidance for Vulnerability Shielding cases, make Sentinel ingestion-cost optimization incremental by table, and expose new user attributes for Exposure Management investigations. Endpoint guidance also clarifies predictive shielding behavior, while Cloud Apps material increasingly uses SaaS security in Microsoft Defender terminology and directs administrators to migrate SaaS DLP file policies to Microsoft Purview.",
-      "adminImpact": "For Vulnerability Shielding investigations, verify tenant access and permissions for related incidents. Sentinel administrators can export Lower Defender data cost recommendations and dependent content to Excel, but the export requires Security data basics (read), includes only viewable workspaces, and is unavailable in multitenant management; validate dependencies before stopping ingestion for each table. Exposure Management users should query the new properties while validating AI-generated values. Review predictive-shielding alerts and affected devices when assessing registry-hive protection. Organizations using SaaS DLP file policies should recreate them as Purview DLP rules, validate and enable the rules, then disable the Defender policies to avoid enforcement conflicts.",
+      "headline": "Disable iOS 27 Connectivity Assist to preserve Defender for Endpoint Web Protection",
+      "overview": "An iOS 27 compatibility issue is the week's highest-priority administrator item: Apple's Connectivity Assist can let blocked sites open in Microsoft Defender for Endpoint when Wi-Fi and cellular data are both active. Other substantive changes include Attack story guidance for Vulnerability Shielding, Sentinel's table-level ingestion and cost-planning workflow, and Cloud Apps' migration guidance for SaaS DLP file policies. Most of the period's Cloud Apps updates were terminology, navigation, and metadata revisions rather than operational changes.",
+      "adminImpact": "For affected iOS devices, disable Connectivity Assist in the device Wi-Fi settings to maintain web protection until Apple fixes the issue. Follow the documented sequence for SaaS DLP migration: recreate Defender policies as Purview DLP rules, validate and enable them, then disable the Defender policies. Sentinel administrators should validate dependencies before stopping ingestion for individual tables and note the export's permission, workspace, and multitenant limitations. Attack story applies only to Vulnerability Shielding cases, while ISOC planners can account for the documented 500 MB-per-server-per-day ingestion benefit for eligible security tables.",
       "keyChanges": [
         {
-          "title": "Defender XDR adds detailed Attack story guidance for Vulnerability Shielding cases",
-          "detail": "New guidance describes automatically generated and updated Attack stories with AI-generated summaries, MITRE ATT&CK stages, an interactive graph and timeline, reasoning, evidence, and response activities. The experience applies only to cases involving Vulnerability Shielding.",
+          "title": "iOS 27 Connectivity Assist can bypass Web Protection",
+          "detail": "Microsoft Defender for Endpoint Web Protection can be bypassed on iOS 27 when Connectivity Assist has both Wi-Fi and cellular data available, allowing blocked websites to open. The Message Center guidance recommends disabling Connectivity Assist in the device's Wi-Fi settings until Apple fixes the issue.",
+          "product": "Microsoft Defender for Endpoint",
+          "sourceId": "MC1603750"
+        },
+        {
+          "title": "SaaS DLP file policies are moving to Microsoft Purview",
+          "detail": "Updated Cloud Apps guidance says SaaS DLP file policies are moving to Microsoft Purview and provides policy mappings and migration steps. Administrators should recreate the Defender policies as Purview DLP rules, validate and enable them, then disable the original Defender policies to avoid enforcement conflicts.",
+          "product": "Microsoft Defender for Cloud Apps and Microsoft Purview",
+          "sourceId": "doc-2026-12-21-migrate-file-policies-to-purview-61"
+        },
+        {
+          "title": "Sentinel optimization shifts to per-table ingestion decisions",
+          "detail": "The updated transition guidance documents exporting all Lower Defender data cost recommendations and dependent content to Excel, then stopping ingestion table by table after validating each table's dependencies. The export requires Security data basics (read), includes only viewable workspaces, is unavailable in multitenant management, and may show guidance only for applicable tables and tenants.",
+          "product": "Microsoft Sentinel",
+          "sourceId": "doc-2026-12-21-transition-soc-optimization-recommendations-144"
+        },
+        {
+          "title": "Attack story guidance focuses on Vulnerability Shielding cases",
+          "detail": "New Defender XDR guidance describes automatically generated and updated Attack stories for Vulnerability Shielding cases, including AI summaries, MITRE ATT&CK stages, an interactive graph and timeline, reasoning, evidence, and response activities. The experience applies only to those cases, so administrators should verify tenant access and permissions for related incidents.",
           "product": "Defender XDR",
           "sourceId": "doc-2026-12-21-investigate-attacks-with-attack-story-in-microsoft-defender-microsoft-defender-xdr-microsoft-lea-01"
         },
         {
-          "title": "Sentinel documents incremental, table-by-table ingestion-cost optimization",
-          "detail": "Updated guidance documents exporting all Lower Defender data cost recommendations and dependent content to Excel, then validating dependencies and stopping ingestion per table. Some guidance appears only for certain tables and tenants; the export requires Security data basics (read), covers only viewable workspaces, and is unavailable in multitenant management.",
-          "product": "Sentinel",
-          "sourceId": "doc-2026-12-21-transition-soc-optimization-recommendations-144"
-        },
-        {
-          "title": "Exposure Management exposes effective business roles and departments in hunting",
-          "detail": "User nodes now include effectiveBusinessRoles and effectiveDepartments properties derived from Microsoft Entra ID or Active Directory data. Administrators can query them through the ExposureGraphNodes table in advanced hunting, with confidence and inference details available; the values are AI-generated and are not currently used for asset criticality assessment.",
-          "product": "Exposure Management",
-          "sourceId": "doc-2026-12-21-whats-new-136"
-        },
-        {
-          "title": "Endpoint guidance clarifies predictive shielding’s registry-hive protection",
-          "detail": "The updated alert-response guidance states that predictive shielding can block remote computers from saving registry hives on a device at risk of credential theft. The Remote Registry service and local registry operations remain enabled, clarifying the scope of the protection.",
-          "product": "Endpoint",
-          "sourceId": "doc-2026-12-21-respond-machine-alerts-05"
-        },
-        {
-          "title": "Cloud Apps guidance directs SaaS DLP file-policy migration to Purview",
-          "detail": "The migration guidance now states that SaaS DLP file policies are moving to Microsoft Purview and updates the policy mappings. Administrators are instructed to recreate Defender policies as Purview DLP rules, validate and enable them, then disable the Defender policies to avoid enforcement conflicts.",
-          "product": "Cloud Apps",
-          "sourceId": "doc-2026-12-21-migrate-file-policies-to-purview-61"
+          "title": "ISOC retains a 500 MB-per-server daily ingestion benefit",
+          "detail": "The updated billing and retention guidance states that the 500 MB per server per day data-ingestion benefit continues after moving to Integrated Security Operations and applies to eligible security tables in the ISOC analytics tier.",
+          "product": "Defender XDR",
+          "sourceId": "doc-2026-12-21-integrated-security-operations-data-billing-retention-133"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-22T20:17:57.932Z",
+      "generatedAt": "2026-12-23T08:20:38.411Z",
       "usage": {
-        "inputTokens": 10574,
-        "outputTokens": 2813,
-        "costUsd": 0.00549
+        "inputTokens": 10578,
+        "outputTokens": 5400,
+        "costUsd": 0.008596
       }
     }
   },
@@ -12508,65 +12530,59 @@
       }
     },
     "2026-12": {
-      "headline": "Defender for Endpoint EDR updates shift to KB5005292, requiring policy coverage",
-      "overview": "December was update-heavy, but several changes carry direct operational consequences: Defender for Endpoint EDR updates are moving out of monthly Windows updates into KB5005292 delivery; Defender for Office 365 recipient targeting changes from AND to OR when policies are modified; and Sentinel’s Defender portal transition has a March 31, 2027 access deadline. Defender for Cloud Apps is also rolling out default SSPM recommendations, while Defender XDR now documents preview custom vulnerability rules for Vulnerability Shielding.",
-      "adminImpact": "Include KB5005292 in the update policies and channels used for EDR delivery. Treat Defender for Office 365 policy edits as a targeting review point because Match any can broaden recipients; unchanged policies retain their existing behavior until modified. Connect Sentinel workspaces to the Defender portal before March 31, 2027. SSPM requires no enablement action, while custom vulnerability rules require onboarded devices, Advanced Hunting access, and remediation permissions.",
+      "headline": "KB5005292 EDR delivery, broader policy targeting, and iOS 27 bypass demand review",
+      "overview": "December’s highest-impact changes affect Endpoint EDR update delivery, Defender for Office 365 policy targeting, and iOS web protection: EDR updates are moving from monthly Windows-update bundling to KB5005292 distribution; modified recipient conditions will use Match any (OR) rather than Match all (AND); and iOS 27 Connectivity Assist can let blocked sites open when Wi-Fi and cellular are both active. Sentinel guidance now sets March 31, 2027 as the date after which Sentinel will only be available in the Defender portal, while Defender XDR guidance describes preview custom vulnerabilities for Vulnerability Shielding.",
+      "adminImpact": "Ensure update policies include KB5005292, disable Connectivity Assist on affected iOS 27 devices, and review recipient-targeted policy edits for potentially broader scope; unchanged policies retain their current behavior until modified. Connect Sentinel workspaces to the Defender portal ahead of March 31, 2027, and evaluate preview custom vulnerabilities where organization-specific coverage is needed.",
       "keyChanges": [
         {
-          "title": "EDR delivery moves from monthly Windows updates to KB5005292",
-          "detail": "Microsoft Defender for Endpoint EDR updates will no longer be bundled with monthly Windows updates. They will be delivered through Microsoft Update, WSUS, SCCM, and ADL using KB5005292. Update policies must include KB5005292 to continue receiving EDR updates.",
+          "title": "Endpoint EDR updates move to KB5005292 distribution",
+          "detail": "Microsoft Defender for Endpoint EDR updates will no longer be bundled with monthly Windows updates. They will instead be delivered through KB5005292 via Microsoft Update, WSUS, SCCM, and ADL; update policies must include KB5005292 to continue receiving EDR updates.",
           "product": "Defender for Endpoint",
           "sourceId": "MC1575673"
         },
         {
-          "title": "Modified Defender for Office 365 policies switch recipient matching to OR",
-          "detail": "Recipient inclusion logic changes from Match all (AND) to Match any (OR) when threat protection policies are modified, potentially expanding policy scope. Existing policies retain their current behavior until modified, and warnings appear during changes.",
+          "title": "Recipient policy edits switch inclusion logic from AND to OR",
+          "detail": "Defender for Office 365 threat protection policies will use Match any (OR) instead of Match all (AND) for recipient inclusion when policies are modified. Existing policies retain their current behavior until changed, with warnings shown during edits; targeting may therefore expand.",
           "product": "Defender for Office 365",
           "sourceId": "MC1546447"
         },
         {
-          "title": "Sentinel access in the Defender portal gets a March 31, 2027 deadline",
-          "detail": "Microsoft Sentinel will only be available in the Defender portal after March 31, 2027. Redirection does not change data, workspaces, billing, or costs; users can temporarily opt out for two weeks. Workspaces should be connected to the Defender portal for continued access.",
+          "title": "iOS 27 Connectivity Assist can bypass Web Protection",
+          "detail": "When Wi-Fi and cellular data are both active on iOS 27, Apple Connectivity Assist can bypass Microsoft Defender for Endpoint Web Protection and allow blocked websites to open. Disabling Connectivity Assist in the device Wi-Fi settings preserves protection until Apple fixes the issue.",
+          "product": "Defender for Endpoint",
+          "sourceId": "MC1603750"
+        },
+        {
+          "title": "Sentinel access becomes Defender-portal-only after March 31, 2027",
+          "detail": "Microsoft Sentinel guidance now states that Sentinel will only be available in the Defender portal after March 31, 2027. Redirection does not change data, workspaces, billing, or costs; users can temporarily opt out for two weeks, and workspaces should be connected to the Defender portal for continued access.",
           "product": "Sentinel",
           "sourceId": "doc-2026-12-15-microsoft-sentinel-in-the-microsoft-defender-portal-microsoft-learn-133"
         },
         {
-          "title": "SSPM enables by default for supported Defender for Cloud Apps connectors",
-          "detail": "Starting mid-December 2026, SaaS Security Posture Management will be enabled by default for supported app connectors, including existing connectors through automatic rollout. Resulting security recommendations will appear in Microsoft Secure Score and Security Exposure Management; no action is required.",
-          "product": "Defender for Cloud Apps",
-          "sourceId": "MC1578588"
-        },
-        {
-          "title": "Defender XDR documents preview KQL rules for custom vulnerabilities",
-          "detail": "Administrators can use KQL over Advanced Hunting data to identify vulnerable devices and executable paths, including vulnerabilities without CVEs, for Vulnerability Shielding. The documented prerequisites are device onboarding, Advanced Hunting access, and remediation permissions.",
+          "title": "Preview custom vulnerabilities cover assets beyond tracked CVEs",
+          "detail": "Defender XDR guidance adds Shield custom vulnerabilities (Preview), allowing organizations to identify vulnerable applications and assets that Defender does not track, including vulnerabilities without a CVE. Vulnerability Shielding considers these alongside tracked CVEs.",
           "product": "Defender XDR",
-          "sourceId": "doc-2026-12-17-create-custom-vulnerability-rules-in-microsoft-defender-microsoft-defender-xdr-microsoft-learn-04"
+          "sourceId": "doc-2026-12-17-shield-predict-threats-18"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-22T20:17:57.932Z",
+      "generatedAt": "2026-12-23T08:20:38.411Z",
       "usage": {
-        "inputTokens": 7221,
-        "outputTokens": 4836,
-        "costUsd": 0.007247
+        "inputTokens": 7223,
+        "outputTokens": 4778,
+        "costUsd": 0.007178
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-22T20:17:57.932Z",
+  "generatedAt": "2026-12-23T08:20:38.411Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
   },
   "usageByDay": {
-    "2026-11-17": {
-      "inputTokens": 46090,
-      "outputTokens": 30018,
-      "requests": 6,
-      "costUsd": 0.04524
-    },
     "2026-11-18": {
       "inputTokens": 44643,
       "outputTokens": 30583,
@@ -12722,18 +12738,24 @@
       "outputTokens": 9105,
       "requests": 3,
       "costUsd": 0.014749
+    },
+    "2026-12-23": {
+      "inputTokens": 18822,
+      "outputTokens": 10742,
+      "requests": 3,
+      "costUsd": 0.016655
     }
   },
   "lastRun": {
-    "inputTokens": 19115,
-    "outputTokens": 9105,
+    "inputTokens": 18822,
+    "outputTokens": 10742,
     "requests": 3,
-    "costUsd": 0.014749
+    "costUsd": 0.016655
   },
   "totalUsage": {
-    "inputTokens": 2402523,
-    "outputTokens": 2213126,
-    "requests": 479,
-    "costUsd": 3.136253
+    "inputTokens": 2421345,
+    "outputTokens": 2223868,
+    "requests": 482,
+    "costUsd": 3.152908
   }
 }
