@@ -9923,25 +9923,49 @@
       }
     },
     "2026-12-23": {
-      "headline": "iOS 27 Connectivity Assist can bypass Defender for Endpoint web protection",
-      "overview": "Apple’s Connectivity Assist can allow blocked websites to open in Microsoft Defender for Endpoint on iOS 27 when Wi-Fi and cellular data are both enabled.",
-      "adminImpact": "Tell affected users to disable Connectivity Assist in their device Wi-Fi settings to maintain web protection until Apple fixes the issue.",
+      "headline": "iOS 27 Web Protection bypass joins SQL retirement deadline in Defender",
+      "overview": "Two administrator priorities stand out: on iOS 27, Apple’s Connectivity Assist can let blocked websites open when Wi-Fi and cellular data are both enabled; and MMA-based Defender for SQL on Machines protection retires in Azure Public and Azure Government on February 23, 2027. The period also documents a preview Microsoft Entra Agent ID path for discovered local agents, including user- and device-linked identities, risk context, and new Windows-build and licensing prerequisites. Just-In-Time Access guidance records a limit of more than two connection attempts to the same resource within five seconds.",
+      "adminImpact": "Disable Connectivity Assist in affected iOS Wi-Fi settings until Apple fixes the issue. Inventory non-Azure SQL Server instances protected through MMA and connect them to Azure Arc before February 23, 2027; otherwise protection and billing stop, with pricing changing from per-vCore to per-instance after migration. For the Agent ID preview, verify supported agents, sign-in flows, required Windows updates or builds, and licensing; the documented options are Microsoft 365 E7 or Microsoft Agent 365 with Microsoft 365 E5. Design Just-In-Time troubleshooting and connection workflows around the documented two-attempt, five-second limit.",
       "keyChanges": [
         {
-          "title": "Connectivity Assist creates an iOS 27 web-protection bypass",
-          "detail": "Microsoft reports that Connectivity Assist can bypass Microsoft Defender for Endpoint Web Protection when Wi-Fi and cellular data are on. The documented workaround is to disable Connectivity Assist in iOS Wi-Fi settings until Apple provides a fix.",
-          "product": "Microsoft Defender for Endpoint",
+          "title": "iOS 27 Connectivity Assist can bypass Defender for Endpoint Web Protection",
+          "detail": "When both Wi-Fi and cellular data are enabled, Apple’s Connectivity Assist can let blocked websites open despite Microsoft Defender for Endpoint Web Protection. Microsoft advises disabling Connectivity Assist in device Wi-Fi settings until Apple fixes the issue.",
+          "product": "Defender XDR",
           "sourceId": "MC1603750"
+        },
+        {
+          "title": "MMA-based Defender for SQL protection retires on February 23, 2027",
+          "detail": "The retirement applies in Azure Public and Azure Government clouds. Non-Azure SQL Server instances must connect to Azure Arc to retain protection; otherwise protection and billing stop, and pricing changes from per-vCore to per-instance after migration.",
+          "product": "Defender for Cloud",
+          "sourceId": "doc-2026-12-23-release-notes-06"
+        },
+        {
+          "title": "Preview Agent ID integration links discovered local agents to identities",
+          "detail": "Defender Security for AI now describes preview integration for discovered local agents: Defender creates identities linked to users and devices and shares context for risk, governance, and Conditional Access. Coverage depends on supported agents, sign-in flows, and licensing.",
+          "product": "Defender XDR",
+          "sourceId": "doc-2026-12-23-defender-security-for-ai-08"
+        },
+        {
+          "title": "Agent ID discovery adds Windows-build and licensing prerequisites",
+          "detail": "The local-agent guidance adds Windows update and build prerequisites and licensing requirements for Microsoft Entra Agent ID in preview. Basic agent discovery remains available with Defender for Endpoint Plan 2; the documented licensing options are Microsoft 365 E7 or Microsoft Agent 365 with Microsoft 365 E5.",
+          "product": "Endpoint",
+          "sourceId": "doc-2026-12-23-discover-local-ai-agents-02"
+        },
+        {
+          "title": "Just-In-Time Access guidance documents a two-attempt, five-second limit",
+          "detail": "The updated guidance states that more than two connection attempts to the same resource within five seconds are blocked. Administrators should account for this limit when troubleshooting or designing connection workflows.",
+          "product": "Defender for Cloud",
+          "sourceId": "doc-2026-12-23-just-in-time-access-overview-05"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-23T08:20:38.411Z",
+      "generatedAt": "2026-12-23T20:18:43.229Z",
       "usage": {
-        "inputTokens": 1021,
-        "outputTokens": 564,
-        "costUsd": 0.000881
+        "inputTokens": 2033,
+        "outputTokens": 11842,
+        "costUsd": 0.014617
       }
     }
   },
@@ -12018,49 +12042,49 @@
       }
     },
     "2026-12-21": {
-      "headline": "Disable iOS 27 Connectivity Assist to preserve Defender for Endpoint Web Protection",
-      "overview": "An iOS 27 compatibility issue is the week's highest-priority administrator item: Apple's Connectivity Assist can let blocked sites open in Microsoft Defender for Endpoint when Wi-Fi and cellular data are both active. Other substantive changes include Attack story guidance for Vulnerability Shielding, Sentinel's table-level ingestion and cost-planning workflow, and Cloud Apps' migration guidance for SaaS DLP file policies. Most of the period's Cloud Apps updates were terminology, navigation, and metadata revisions rather than operational changes.",
-      "adminImpact": "For affected iOS devices, disable Connectivity Assist in the device Wi-Fi settings to maintain web protection until Apple fixes the issue. Follow the documented sequence for SaaS DLP migration: recreate Defender policies as Purview DLP rules, validate and enable them, then disable the Defender policies. Sentinel administrators should validate dependencies before stopping ingestion for individual tables and note the export's permission, workspace, and multitenant limitations. Attack story applies only to Vulnerability Shielding cases, while ISOC planners can account for the documented 500 MB-per-server-per-day ingestion benefit for eligible security tables.",
+      "headline": "MMA-based Defender for SQL protection retires February 23, 2027",
+      "overview": "Administrators should prioritize the documented retirement of MMA-based protection for Defender for SQL on Machines and an iOS 27 Web Protection bypass that can expose sites blocked by Defender for Endpoint. Defender XDR also documents preview identity and runtime-risk integration for discovered local agents, while Sentinel guidance adds export and per-table ingestion-planning detail. New Attack story guidance is limited to Vulnerability Shielding cases. Most remaining updates were a broad Cloud Apps terminology refresh to “SaaS security in Microsoft Defender,” with no configuration action stated.",
+      "adminImpact": "Review affected non-Azure SQL Server instances and the retirement guidance; disable iOS Connectivity Assist where Web Protection must remain effective; verify supported agents, sign-in flows, and licensing before using the AI-agent integration; and validate Sentinel table dependencies before stopping ingestion. Attack story users should verify tenant access and permissions for related incidents. The Cloud Apps updates mainly affect terminology, links, and navigation.",
       "keyChanges": [
         {
-          "title": "iOS 27 Connectivity Assist can bypass Web Protection",
-          "detail": "Microsoft Defender for Endpoint Web Protection can be bypassed on iOS 27 when Connectivity Assist has both Wi-Fi and cellular data available, allowing blocked websites to open. The Message Center guidance recommends disabling Connectivity Assist in the device's Wi-Fi settings until Apple fixes the issue.",
-          "product": "Microsoft Defender for Endpoint",
+          "title": "MMA-based Defender for SQL protection retires February 23, 2027",
+          "detail": "An updated Defender for Cloud article states that MMA-based protection for Defender for SQL on Machines retires on February 23, 2027, in Azure Public and Azure Government clouds. Administrators should review affected non-Azure SQL Server instances against the linked retirement guidance.",
+          "product": "Defender for Cloud",
+          "sourceId": "doc-2026-12-23-identify-sql-servers-protected-by-monitor-agent-04"
+        },
+        {
+          "title": "iOS 27 can bypass Defender for Endpoint Web Protection",
+          "detail": "Microsoft's Message Center says Apple Connectivity Assist can bypass Web Protection when Wi-Fi and cellular data are both enabled, allowing blocked websites to open. The guidance is to disable Connectivity Assist in the device's Wi-Fi settings until Apple fixes the issue.",
+          "product": "Defender XDR",
           "sourceId": "MC1603750"
         },
         {
-          "title": "SaaS DLP file policies are moving to Microsoft Purview",
-          "detail": "Updated Cloud Apps guidance says SaaS DLP file policies are moving to Microsoft Purview and provides policy mappings and migration steps. Administrators should recreate the Defender policies as Purview DLP rules, validate and enable them, then disable the original Defender policies to avoid enforcement conflicts.",
-          "product": "Microsoft Defender for Cloud Apps and Microsoft Purview",
-          "sourceId": "doc-2026-12-21-migrate-file-policies-to-purview-61"
+          "title": "Defender Security for AI documents preview local-agent identities and runtime risk",
+          "detail": "The updated Defender XDR page describes preview integration for discovered local agents: Defender creates identities tied to users and devices and shares runtime-risk context for governance and Conditional Access. Coverage depends on supported agents, sign-in flows, and licensing.",
+          "product": "Defender XDR",
+          "sourceId": "doc-2026-12-23-defender-security-for-ai-08"
         },
         {
-          "title": "Sentinel optimization shifts to per-table ingestion decisions",
-          "detail": "The updated transition guidance documents exporting all Lower Defender data cost recommendations and dependent content to Excel, then stopping ingestion table by table after validating each table's dependencies. The export requires Security data basics (read), includes only viewable workspaces, is unavailable in multitenant management, and may show guidance only for applicable tables and tenants.",
-          "product": "Microsoft Sentinel",
+          "title": "Sentinel guidance adds Excel export and per-table Defender ingestion controls",
+          "detail": "The updated guidance says administrators can export all Lower Defender data cost recommendations and dependent content to Excel, then validate dependencies and stop ingestion table by table. The export requires Security data basics (read), includes only viewable workspaces, and is unavailable in multitenant management.",
+          "product": "Sentinel",
           "sourceId": "doc-2026-12-21-transition-soc-optimization-recommendations-144"
         },
         {
-          "title": "Attack story guidance focuses on Vulnerability Shielding cases",
-          "detail": "New Defender XDR guidance describes automatically generated and updated Attack stories for Vulnerability Shielding cases, including AI summaries, MITRE ATT&CK stages, an interactive graph and timeline, reasoning, evidence, and response activities. The experience applies only to those cases, so administrators should verify tenant access and permissions for related incidents.",
+          "title": "Attack story guidance targets Vulnerability Shielding investigations",
+          "detail": "New Defender XDR guidance describes automatically generated and updated Attack stories for Vulnerability Shielding cases, with AI summaries, MITRE ATT&CK stages, an interactive graph and timeline, reasoning, evidence, and response activities. The experience applies only to cases involving Vulnerability Shielding.",
           "product": "Defender XDR",
           "sourceId": "doc-2026-12-21-investigate-attacks-with-attack-story-in-microsoft-defender-microsoft-defender-xdr-microsoft-lea-01"
-        },
-        {
-          "title": "ISOC retains a 500 MB-per-server daily ingestion benefit",
-          "detail": "The updated billing and retention guidance states that the 500 MB per server per day data-ingestion benefit continues after moving to Integrated Security Operations and applies to eligible security tables in the ISOC analytics tier.",
-          "product": "Defender XDR",
-          "sourceId": "doc-2026-12-21-integrated-security-operations-data-billing-retention-133"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-23T08:20:38.411Z",
+      "generatedAt": "2026-12-23T20:18:43.229Z",
       "usage": {
-        "inputTokens": 10578,
-        "outputTokens": 5400,
-        "costUsd": 0.008596
+        "inputTokens": 10645,
+        "outputTokens": 5888,
+        "costUsd": 0.009195
       }
     }
   },
@@ -12530,54 +12554,54 @@
       }
     },
     "2026-12": {
-      "headline": "KB5005292 EDR delivery, broader policy targeting, and iOS 27 bypass demand review",
-      "overview": "December’s highest-impact changes affect Endpoint EDR update delivery, Defender for Office 365 policy targeting, and iOS web protection: EDR updates are moving from monthly Windows-update bundling to KB5005292 distribution; modified recipient conditions will use Match any (OR) rather than Match all (AND); and iOS 27 Connectivity Assist can let blocked sites open when Wi-Fi and cellular are both active. Sentinel guidance now sets March 31, 2027 as the date after which Sentinel will only be available in the Defender portal, while Defender XDR guidance describes preview custom vulnerabilities for Vulnerability Shielding.",
-      "adminImpact": "Ensure update policies include KB5005292, disable Connectivity Assist on affected iOS 27 devices, and review recipient-targeted policy edits for potentially broader scope; unchanged policies retain their current behavior until modified. Connect Sentinel workspaces to the Defender portal ahead of March 31, 2027, and evaluate preview custom vulnerabilities where organization-specific coverage is needed.",
+      "headline": "KB5005292, broader Defender policy targeting, and Sentinel’s March deadline reshape administration",
+      "overview": "December’s 393 recorded changes were mostly maintenance—374 updates versus 10 new pages—but several items have direct operational consequences. Defender for Endpoint EDR updates are moving out of monthly Windows updates to KB5005292; Defender for Office 365 is changing recipient matching on edited threat-protection policies from AND to OR; and Sentinel guidance sets March 31, 2027, as the point after which Sentinel will be available only in the Defender portal. A separate iOS 27 issue can let Apple Connectivity Assist bypass Web Protection, while SaaS Security Posture Management recommendations begin appearing by default for supported Defender for Cloud Apps connectors.",
+      "adminImpact": "Add KB5005292 to the update policies used by Microsoft Update, WSUS, SCCM, or ADL. Before modifying Defender for Office 365 recipient conditions, assess the potentially broader Match any scope; unchanged policies retain their current behavior. Connect Sentinel workspaces to the Defender portal ahead of March 31, 2027, and disable iOS 27 Connectivity Assist where Web Protection must remain effective. SSPM requires no enablement action, but administrators should expect recommendations in Microsoft Secure Score and Security Exposure Management.",
       "keyChanges": [
         {
-          "title": "Endpoint EDR updates move to KB5005292 distribution",
-          "detail": "Microsoft Defender for Endpoint EDR updates will no longer be bundled with monthly Windows updates. They will instead be delivered through KB5005292 via Microsoft Update, WSUS, SCCM, and ADL; update policies must include KB5005292 to continue receiving EDR updates.",
-          "product": "Defender for Endpoint",
+          "title": "Defender for Endpoint EDR updates move to KB5005292 delivery",
+          "detail": "EDR updates will no longer be bundled with monthly Windows updates. They will instead be delivered through Microsoft Update, WSUS, SCCM, and ADL as KB5005292; update policies must include KB5005292 to continue receiving them.",
+          "product": "Endpoint",
           "sourceId": "MC1575673"
         },
         {
-          "title": "Recipient policy edits switch inclusion logic from AND to OR",
-          "detail": "Defender for Office 365 threat protection policies will use Match any (OR) instead of Match all (AND) for recipient inclusion when policies are modified. Existing policies retain their current behavior until changed, with warnings shown during edits; targeting may therefore expand.",
-          "product": "Defender for Office 365",
+          "title": "Defender for Office 365 edits switch recipient matching from AND to OR",
+          "detail": "When threat protection policies are modified, recipient inclusion changes from Match all (AND) to Match any (OR), potentially expanding policy scope. Existing policies retain their current behavior until edited, and warnings appear during changes.",
+          "product": "Defender XDR",
           "sourceId": "MC1546447"
         },
         {
-          "title": "iOS 27 Connectivity Assist can bypass Web Protection",
-          "detail": "When Wi-Fi and cellular data are both active on iOS 27, Apple Connectivity Assist can bypass Microsoft Defender for Endpoint Web Protection and allow blocked websites to open. Disabling Connectivity Assist in the device Wi-Fi settings preserves protection until Apple fixes the issue.",
-          "product": "Defender for Endpoint",
-          "sourceId": "MC1603750"
-        },
-        {
-          "title": "Sentinel access becomes Defender-portal-only after March 31, 2027",
-          "detail": "Microsoft Sentinel guidance now states that Sentinel will only be available in the Defender portal after March 31, 2027. Redirection does not change data, workspaces, billing, or costs; users can temporarily opt out for two weeks, and workspaces should be connected to the Defender portal for continued access.",
+          "title": "Sentinel portal guidance sets a March 31, 2027 access deadline",
+          "detail": "Updated Microsoft Sentinel in the Defender portal guidance states that Sentinel will only be available in the Defender portal after March 31, 2027. Redirection does not change data, workspaces, billing, or costs; users can temporarily opt out for two weeks at a time.",
           "product": "Sentinel",
           "sourceId": "doc-2026-12-15-microsoft-sentinel-in-the-microsoft-defender-portal-microsoft-learn-133"
         },
         {
-          "title": "Preview custom vulnerabilities cover assets beyond tracked CVEs",
-          "detail": "Defender XDR guidance adds Shield custom vulnerabilities (Preview), allowing organizations to identify vulnerable applications and assets that Defender does not track, including vulnerabilities without a CVE. Vulnerability Shielding considers these alongside tracked CVEs.",
+          "title": "iOS 27 Connectivity Assist can bypass Defender for Endpoint Web Protection",
+          "detail": "When Wi-Fi and cellular data are both enabled, Apple’s Connectivity Assist can allow blocked websites to open despite Microsoft Defender for Endpoint Web Protection. Microsoft advises disabling Connectivity Assist in device Wi-Fi settings until Apple fixes the issue.",
           "product": "Defender XDR",
-          "sourceId": "doc-2026-12-17-shield-predict-threats-18"
+          "sourceId": "MC1603750"
+        },
+        {
+          "title": "SSPM recommendations turn on by default for supported Cloud Apps connectors",
+          "detail": "Starting in mid-December 2026, SaaS Security Posture Management will be enabled by default for supported Microsoft Defender for Cloud Apps connectors, including existing connectors. Recommendations will appear in Microsoft Secure Score and Security Exposure Management; the notice requires no administrator action.",
+          "product": "Cloud Apps",
+          "sourceId": "MC1578588"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-23T08:20:38.411Z",
+      "generatedAt": "2026-12-23T20:18:43.229Z",
       "usage": {
-        "inputTokens": 7223,
-        "outputTokens": 4778,
-        "costUsd": 0.007178
+        "inputTokens": 7203,
+        "outputTokens": 4723,
+        "costUsd": 0.007108
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-23T08:20:38.411Z",
+  "generatedAt": "2026-12-23T20:18:43.229Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
@@ -12740,22 +12764,22 @@
       "costUsd": 0.014749
     },
     "2026-12-23": {
-      "inputTokens": 18822,
-      "outputTokens": 10742,
-      "requests": 3,
-      "costUsd": 0.016655
+      "inputTokens": 40736,
+      "outputTokens": 45195,
+      "requests": 7,
+      "costUsd": 0.062381
     }
   },
   "lastRun": {
-    "inputTokens": 18822,
-    "outputTokens": 10742,
-    "requests": 3,
-    "costUsd": 0.016655
+    "inputTokens": 21914,
+    "outputTokens": 34453,
+    "requests": 4,
+    "costUsd": 0.045726
   },
   "totalUsage": {
-    "inputTokens": 2421345,
-    "outputTokens": 2223868,
-    "requests": 482,
-    "costUsd": 3.152908
+    "inputTokens": 2443259,
+    "outputTokens": 2258321,
+    "requests": 486,
+    "costUsd": 3.198634
   }
 }

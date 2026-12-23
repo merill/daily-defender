@@ -1,6 +1,215 @@
 {
   "newFiles": [],
-  "modifiedFiles": [],
+  "modifiedFiles": [
+    {
+      "filename": "defender-endpoint/ai-agent-support-matrix.md",
+      "status": "modified",
+      "additions": 84,
+      "deletions": 74,
+      "changes": 158,
+      "patch": "diff --git a/defender-endpoint/ai-agent-support-matrix.md b/defender-endpoint/ai-agent-support-matrix.md\nindex cf38f14..1a120ba 100644\n--- a/defender-endpoint/ai-agent-support-matrix.md\n+++ b/defender-endpoint/ai-agent-support-matrix.md\n@@ -15,7 +15,7 @@ feedback_product_url: https://techcommunity.microsoft.com/t5/security-compliance\n ms.service: defender-endpoint\n ms.topic: concept-article\n ms.custom: msecd-doc-authoring-1030\n-ms.date: 2026-11-12T00:00:00Z\n+ms.date: 2026-12-09T00:00:00Z\n ai-usage: ai-generated\n document_id: abe9e026-5716-699f-a004-f1f31a28907b\n document_version_independent_id: abe9e026-5716-699f-a004-f1f31a28907b\n@@ -58,8 +58,6 @@ Note\n \r\n For runtime protection support, see AI agent runtime protection support.\r\n \r\n-^1^ The marked VS Code extensions on **Windows and macOS** use the onboarded Defender for Endpoint client for **agent inventory discovery**. The client must be running and reporting. It periodically collects installed extension data; the extension doesn't need to run, and antivirus active mode isn't required for this inventory collection. **MCP server configuration discovery** still requires antivirus active mode and real-time protection. This footnote doesn't indicate runtime protection support or change the preview status shown in the tables.\r\n-\r\n ### Windows\r\n \r\n | `Name` | `Vendor` | Discovers agent | Discovers MCP |\r\n@@ -74,9 +72,9 @@ For runtime protection support, see AI agent runtime protection support.\n | Claude Code | Anthropic | ✓ | ✓ |\r\n | Claude Desktop | Anthropic | ✓ | ✓ |\r\n | Clawpilot | Microsoft | ✓ | - |\r\n-| Cline CLI | Cline | ✓ | - |\r\n-| CoCo CLI | Snowflake | ✓ | - |\r\n-| CoCo Desktop | Snowflake | ✓ | - |\r\n+| Cline CLI | Cline | ✓ | ✓ |\r\n+| CoCo CLI | Snowflake | ✓ | ✓ |\r\n+| CoCo Desktop | Snowflake | ✓ | ✓ |\r\n | Codex CLI | OpenAI | ✓ | ✓ |\r\n | Codex Desktop | OpenAI | ✓ | ✓ |\r\n | Cursor | Anysphere | ✓ | ✓ |\r\n@@ -92,94 +90,102 @@ For runtime protection support, see AI agent runtime protection support.\n | Goose CLI | Agentic AI Foundation | ✓ | - |\r\n | Goose Desktop | Agentic AI Foundation | ✓ | - |\r\n | Grok Bot | SpaceXAI | ✓ | - |\r\n-| Grok Build | SpaceXAI | ✓ | - |\r\n-| Hermes Agent | Nous Research | ✓ | - |\r\n+| Grok Build | SpaceXAI | ✓ | ✓ |\r\n+| Hermes Agent | Nous Research | ✓ | ✓ |\r\n | Junie CLI | JetBrains | ✓ | ✓ |\r\n-| Kilo CLI | Kilo Code | ✓ | - |\r\n-| Kimi Code CLI | Moonshot AI | ✓ | - |\r\n+| Kilo CLI | Kilo Code | ✓ | ✓ |\r\n+| Kimi Code CLI | Moonshot AI | ✓ | ✓ |\r\n | Kimi Work | Moonshot AI | ✓ | - |\r\n | Kiro CLI | Amazon | ✓ | ✓ |\r\n | Kiro IDE | Amazon | ✓ | ✓ |\r\n-| LM Studio | Element Labs | ✓ | - |\r\n-| LM Studio Bionic | Element Labs | ✓ | - |\r\n+| LM Studio | Element Labs | ✓ | ✓ |\r\n+| LM Studio Bionic | Element Labs | ✓ | ✓ |\r\n | Microsoft Scout | Microsoft | ✓ | - |\r\n | Nanobot | Claw | ✓ | - |\r\n | Oh My Pi | Stencil | ✓ | - |\r\n | Ollama Desktop | Ollama | ✓ | - |\r\n | OpenClaw | OpenClaw Foundation | ✓ | ✓ |\r\n | OpenCode | Anomaly | ✓ | ✓ |\r\n+| Osaurus | Osaurus | ✓ | - |\r\n | Perplexity Desktop | Perplexity | ✓ | - |\r\n | Pi Coder | Earendil Works | ✓ | - |\r\n | Poe Desktop | Quora | ✓ | - |\r\n | QClaw | Tencent | ✓ | - |\r\n-| Qwen Code | Alibaba Cloud | ✓ | - |\r\n-| Qwen Code Desktop | Alibaba Cloud | ✓ | - |\r\n+| Qwen Code | Alibaba Cloud | ✓ | ✓ |\r\n+| Qwen Code Desktop | Alibaba Cloud | ✓ | ✓ |\r\n | Qwen Studio | Alibaba Cloud | ✓ | - |\r\n | Replit Agent | Replit | ✓ | - |\r\n-| Trae IDE | ByteDance | ✓ | - |\r\n-| VS Code AI Foundry Extension | Microsoft | ✓^1^ | - |\r\n-| VS Code Windows AI Studio Extension | Microsoft | ✓^1^ | ✓ |\r\n-| VSCode Claude Code Extension | Anthropic | ✓^1^ | ✓ |\r\n-| VSCode Cline Extension | Cline | ✓^1^ | ✓ |\r\n-| VSCode Codex Extension | OpenAI | ✓^1^ | ✓ |\r\n-| VSCode Gemini Code Assist Extension | Google | ✓^1^ | ✓ |\r\n-| VSCode GitHub Copilot Extension | GitHub | ✓^1^ | ✓ |\r\n-| VSCode Kimi Code Extension | Moonshot AI | ✓^1^ | - |\r\n-| VSCode Roo Code Extension | Roo Code | ✓^1^ | ✓ |\r\n+| Trae IDE | ByteDance | ✓ | ✓ |\r\n+| Unsloth Desktop | Unsloth AI | ✓ | - |\r\n+| VS Code AI Foundry Extension | Microsoft | ✓^1,2^ | - |\r\n+| VS Code Windows AI Studio Extension | Microsoft | ✓^1,2^ | ✓ |\r\n+| VSCode Claude Code Extension | Anthropic | ✓^1,2^ | ✓ |\r\n+| VSCode Cline Extension | Cline | ✓^1,2^ | ✓ |\r\n+| VSCode Codex Extension | OpenAI | ✓^1,2^ | ✓ |\r\n+| VSCode Gemini Code Assist Extension | Google | ✓^1,2^ | ✓ |\r\n+| VSCode GitHub Copilot Extension | GitHub | ✓^1,2^ | ✓ |\r\n+| VSCode Kimi Code Extension | Moonshot AI | ✓^1,2^ | ✓ |\r\n+| VSCode Roo Code Extension | Roo Code | ✓^1,2^ | ✓ |\r\n | Warp | Warp | ✓ | ✓ |\r\n | Windsurf | Cognition | ✓ | ✓ |\r\n | ZCode | Z.ai | ✓ | - |\r\n | ZeroClaw | Claw | ✓ | ✓ |\r\n \r\n+^1^ The marked VS Code extensions on **Windows and macOS** use the onboarded Defender for Endpoint client for **agent inventory discovery**. The client must be running and reporting. It periodically collects installed extension data; the extension doesn't need to run, and antivirus active mode isn't required for this inventory collection. **MCP server configuration discovery** still requires antivirus active mode and real-time protection. This footnote doesn't indicate runtime protection support or change the preview status shown in the tables.\r\n+\r\n+^2^ Microsoft Entra Agent ID tagging isn't supported for VS Code extensions or agents running in WSL. Agent discovery is still supported as shown in the tables. For details, see [Integration with Microsoft Entra Agent ID](/en-us/defender-xdr/security-for-ai/defender-security-for-ai#integration-with-microsoft-entra-agent-id).\r\n+\r\n ### Windows Subsystem for Linux (WSL) (preview)\r\n \r\n Microsoft Defender for Endpoint supports discovery of the following local AI agents running in supported Windows Subsystem for Linux (WSL) environments. MCP server discovery isn't currently supported on WSL.\r\n \r\n | Name | Discovers Agent | Discovers MCP |\r\n | --- | --- | --- |\r\n-| Amp CLI | ✓ | - |\r\n-| Antigravity CLI | ✓ | - |\r\n-| Antigravity Desktop | ✓ | - |\r\n-| Antigravity IDE | ✓ | - |\r\n-| Buzz | ✓ | - |\r\n-| ChatGPT Desktop | ✓ | - |\r\n-| Claude Code | ✓ | - |\r\n-| Claude Desktop | ✓ | - |\r\n-| Cline CLI | ✓ | - |\r\n-| CoCo CLI | ✓ | - |\r\n-| Codex CLI | ✓ | - |\r\n-| Cursor | ✓ | - |\r\n-| DeepSeek Harness | ✓ | - |\r\n-| Devin CLI | ✓ | - |\r\n-| Devin Desktop | ✓ | - |\r\n-| Gemini CLI | ✓ | - |\r\n-| GitHub Copilot App | ✓ | - |\r\n-| GitHub Copilot CLI | ✓ | - |\r\n-| Goose CLI | ✓ | - |\r\n-| Goose Desktop | ✓ | - |\r\n-| Grok Bot | ✓ | - |\r\n-| Grok Build | ✓ | - |\r\n-| Hermes Agent | ✓ | - |\r\n-| Junie CLI | ✓ | - |\r\n-| Kilo CLI | ✓ | - |\r\n-| Kimi Code CLI | ✓ | - |\r\n-| Kiro CLI | ✓ | - |\r\n-| Kiro IDE | ✓ | - |\r\n-| LM Studio | ✓ | - |\r\n-| Nanobot | ✓ | - |\r\n-| Oh My Pi | ✓ | - |\r\n-| Ollama Desktop | ✓ | - |\r\n-| OpenClaw | ✓ | - |\r\n-| OpenCode | ✓ | - |\r\n-| Pi Coder | ✓ | - |\r\n-| Qwen Code | ✓ | - |\r\n-| Qwen Code Desktop | ✓ | - |\r\n-| Trae IDE | ✓ | - |\r\n-| VSCode GitHub Copilot Extension | ✓ | - |\r\n-| Warp | ✓ | - |\r\n-| Windsurf | ✓ | - |\r\n-| ZCode | ✓ | - |\r\n-| ZeroClaw | ✓ | - |\r\n+| Amp CLI | ✓^2^ | - |\r\n+| Antigravity CLI | ✓^2^ | - |\r\n+| Antigravity Desktop | ✓^2^ | - |\r\n+| Antigravity IDE | ✓^2^ | - |\r\n+| Buzz | ✓^2^ | - |\r\n+| ChatGPT Desktop | ✓^2^ | - |\r\n+| Claude Code | ✓^2^ | - |\r\n+| Claude Desktop | ✓^2^ | - |\r\n+| Cline CLI | ✓^2^ | - |\r\n+| CoCo CLI | ✓^2^ | - |\r\n+| Codex CLI | ✓^2^ | - |\r\n+| Cursor | ✓^2^ | - |\r\n+| DeepSeek Harness | ✓^2^ | - |\r\n+| Devin CLI | ✓^2^ | - |\r\n+| Devin Desktop | ✓^2^ | - |\r\n+| Gemini CLI | ✓^2^ | - |\r\n+| GitHub Copilot App | ✓^2^ | - |\r\n+| GitHub Copilot CLI | ✓^2^ | - |\r\n+| Goose CLI | ✓^2^ | - |\r\n+| Goose Desktop | ✓^2^ | - |\r\n+| Grok Bot | ✓^2^ | - |\r\n+| Grok Build | ✓^2^ | - |\r\n+| Hermes Agent | ✓^2^ | - |\r\n+| Junie CLI | ✓^2^ | - |\r\n+| Kilo CLI | ✓^2^ | - |\r\n+| Kimi Code CLI | ✓^2^ | - |\r\n+| Kiro CLI | ✓^2^ | - |\r\n+| Kiro IDE | ✓^2^ | - |\r\n+| LM Studio | ✓^2^ | - |\r\n+| Nanobot | ✓^2^ | - |\r\n+| Oh My Pi | ✓^2^ | - |\r\n+| Ollama Desktop | ✓^2^ | - |\r\n+| OpenClaw | ✓^2^ | - |\r\n+| OpenCode | ✓^2^ | - |\r\n+| Pi Coder | ✓^2^ | - |\r\n+| Qwen Code | ✓^2^ | - |\r\n+| Qwen Code Desktop | ✓^2^ | - |\r\n+| Trae IDE | ✓^2^ | - |\r\n+| VSCode GitHub Copilot Extension | ✓^2^ | - |\r\n+| Warp | ✓^2^ | - |\r\n+| Windsurf | ✓^2^ | - |\r\n+| ZCode | ✓^2^ | - |\r\n+| ZeroClaw | ✓^2^ | - |\r\n+\r\n+^2^ Microsoft Entra Agent ID tagging isn't supported for VS Code extensions or agents running in WSL. Agent discovery is still supported as shown in the tables. For details, see [Integration with Microsoft Entra Agent ID](/en-us/defender-xdr/security-for-ai/defender-security-for-ai#integration-with-microsoft-entra-agent-id).\r\n \r\n ### macOS\r\n \r\n@@ -235,18 +241,22 @@ A checkmark in **Preview** means discovery of that agent is in preview.\n | Qwen Code | Alibaba Cloud | ✓ | - | - |\r\n | Qwen Studio | Alibaba Cloud | ✓ | - | - |\r\n | Trae IDE | ByteDance | ✓ | - | - |\r\n-| VSCode Claude Code Extension | Anthropic | ✓^1^ | ✓ | ✓ |\r\n-| VSCode Cline Extension | Cline | ✓^1^ | ✓ | ✓ |\r\n-| VSCode Codex Extension | OpenAI | ✓^1^ | ✓ | ✓ |\r\n-| VSCode Gemini Code Assist Extension | Google | ✓^1^ | ✓ | ✓ |\r\n-| VSCode GitHub Copilot Extension | GitHub | ✓^1^ | ✓ | ✓ |\r\n-| VSCode Kimi Code Extension | Moonshot AI | ✓^1^ | - | ✓ |\r\n-| VSCode Roo Code Extension | Roo Code | ✓^1^ | - | ✓ |\r\n+| VSCode Claude Code Extension | Anthropic | ✓^1,2^ | ✓ | ✓ |\r\n+| VSCode Cline Extension | Cline | ✓^1,2^ | ✓ | ✓ |\r\n+| VSCode Codex Extension | OpenAI | ✓^1,2^ | ✓ | ✓ |\r\n+| VSCode Gemini Code Assist Extension | Google | ✓^1,2^ | ✓ | ✓ |\r\n+| VSCode GitHub Copilot Extension | GitHub | ✓^1,2^ | ✓ | ✓ |\r\n+| VSCode Kimi Code Extension | Moonshot AI | ✓^1,2^ | - | ✓ |\r\n+| VSCode Roo Code Extension | Roo Code | ✓^1,2^ | ✓ | ✓ |\r\n | Warp | Warp | ✓ | ✓ | - |\r\n | Windsurf | Cognition | ✓ | ✓ | - |\r\n | ZCode | Z.ai | ✓ | - | - |\r\n | ZeroClaw | Claw | ✓ | - | - |\r\n \r\n+^1^ The marked VS Code extensions on **Windows and macOS** use the onboarded Defender for Endpoint client for **agent inventory discovery**. The client must be running and reporting. It periodically collects installed extension data; the extension doesn't need to run, and antivirus active mode isn't required for this inventory collection. **MCP server configuration discovery** still requires antivirus active mode and real-time protection. This footnote doesn't indicate runtime protection support or change the preview status shown in the tables.\r\n+\r\n+^2^ Microsoft Entra Agent ID tagging isn't supported for VS Code extensions or agents running in WSL. Agent discovery is still supported as shown in the tables. For details, see [Integration with Microsoft Entra Agent ID](/en-us/defender-xdr/security-for-ai/defender-security-for-ai#integration-with-microsoft-entra-agent-id).\r\n+\r\n ### Linux (preview)\r\n \r\n Microsoft Defender for Endpoint supports discovery of the local AI agents listed in the following table on supported Linux devices.\r\n",
+      "baseCommitSha": "fdb881aac7ae236771631bf28ef4db8a2859301f",
+      "commitSha": "0b7442d22a2f1a6487b402c0fbff8e3f05ed8270",
+      "commitMessage": "Mirror Learn: 8 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-23 19:37:44 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-endpoint/ai-agent-support-matrix.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-endpoint/ai-agent-support-matrix",
+      "eventId": "defender-docs:0b7442d22a2f1a6487b402c0fbff8e3f05ed8270:modified:defender-endpoint/ai-agent-support-matrix.md",
+      "firstSeenAt": "2026-12-23T20:18:20.761Z",
+      "englishSummary": {
+        "category": "Feature update",
+        "headline": "AI agent support matrix expands coverage and clarifies tagging limits",
+        "summary": "The matrix adds support entries for many AI agents, including new Osaurus and Unsloth Desktop entries. It also clarifies that Microsoft Entra Agent ID tagging isn't supported for VS Code extensions or agents running in WSL, while agent discovery remains supported.",
+        "adminImpact": "Use the updated matrix when assessing agent coverage and account for the Entra Agent ID tagging limitation for VS Code and WSL deployments.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-endpoint/discover-local-ai-agents.md",
+      "status": "modified",
+      "additions": 14,
+      "deletions": 3,
+      "changes": 17,
+      "patch": "diff --git a/defender-endpoint/discover-local-ai-agents.md b/defender-endpoint/discover-local-ai-agents.md\nindex 620da43..ae7cc6b 100644\n--- a/defender-endpoint/discover-local-ai-agents.md\n+++ b/defender-endpoint/discover-local-ai-agents.md\n@@ -15,7 +15,7 @@ feedback_product_url: https://techcommunity.microsoft.com/t5/security-compliance\n ms.service: defender-endpoint\n ms.topic: how-to\n ms.custom: msecd-doc-authoring-1030\n-ms.date: 2026-11-02T00:00:00Z\n+ms.date: 2026-12-09T00:00:00Z\n ai-usage: ai-assisted\n document_id: 3ab263d3-69ba-bccb-3caf-8a3d135be6b6\n document_version_independent_id: 3ab263d3-69ba-bccb-3caf-8a3d135be6b6\n@@ -52,7 +52,7 @@ Before you can discover local AI agents on endpoints, make sure you meet the fol\n \r\n | Operating system | Minimum Defender version |\r\n | --- | --- |\r\n-| Windows | Microsoft Defender Antivirus platform version `4.18.26090.9` (2609) or later. |\r\n+| Windows | Microsoft Defender Antivirus platform version `4.18.26090.9` (2609) or later. Microsoft Entra Agent ID for discovered agents (preview) has additional requirements. |\r\n | macOS | Microsoft Defender for Endpoint version `101.26072.0017` or later. |\r\n | Linux (Preview) | Microsoft Defender for Endpoint version `101.26102.0001` or later. |\r\n \r\n@@ -64,15 +64,26 @@ Keep Defender and its security intelligence up to date. On Windows, install curr\n \r\n You don't need additional deployment, configuration, or scripts beyond the device onboarding requirements. If the device meets all of the prerequisites, agent discovery begins automatically.\r\n \r\n+### Microsoft Entra Agent ID for discovered agents (preview)\r\n+\r\n+In addition to the discovery prerequisites, Microsoft Entra Agent ID for discovered agents requires:\r\n+\r\n+| Requirement | Details |\r\n+| --- | --- |\r\n+| Operating system | Windows 11 with [KB5132061](https://support.microsoft.com/en-us/servicing/os/windows-11/2026/11/kb5132061-windows-11-24h2-25h2-26h2-security-update) or a later cumulative update: version 26H2, build `26300.9974` or later; version 25H2, build `26200.9974` or later; or version 24H2 (Enterprise and Education), build `26100.9974` or later. |\r\n+\r\n+These additional requirements apply to the Agent ID preview, not to basic agent discovery. For supported scenarios and limitations, see [Integration with Microsoft Entra Agent ID](/en-us/defender-xdr/security-for-ai/defender-security-for-ai#integration-with-microsoft-entra-agent-id).\r\n+\r\n ### Licensing\r\n \r\n-Microsoft Defender for Endpoint Plan 2 is the minimum license for local AI agent discovery. Security posture capabilities for the agents that Defender discovers require another license, as described in the following table.\r\n+Microsoft Defender for Endpoint Plan 2 is the minimum license for local AI agent discovery. Security posture capabilities and Microsoft Entra Agent ID for discovered agents require additional licenses, as described in the following table.\r\n \r\n | Capability | Required license |\r\n | --- | --- |\r\n | Discover local AI agents and view them in the AI agent inventory, including the agent details, the device and account, and the configured MCP servers | Microsoft Defender for Endpoint Plan 2 |\r\n | Query local AI agents in advanced hunting, including the `AgentsInfo` table | Microsoft Defender for Endpoint Plan 2 |\r\n | View the risk level, risk indicators, and security recommendations for discovered local AI agents | Microsoft 365 E7, or Microsoft Agent 365 together with Microsoft Defender for Endpoint Plan 2 |\r\n+| Microsoft Entra Agent ID for discovered agents (preview) | Microsoft 365 E7, or Microsoft Agent 365 together with Microsoft 365 E5 |\r\n \r\n Microsoft 365 E5 and Microsoft 365 E7 both include Microsoft Defender for Endpoint Plan 2. If your organization has Microsoft Defender for Endpoint Plan 2 without Microsoft 365 E7 or Microsoft Agent 365, you can discover local AI agents, view the inventory, and query agents in advanced hunting, but the risk level, risk indicators, and security recommendations aren't available.\r\n \r\n",
+      "baseCommitSha": "fdb881aac7ae236771631bf28ef4db8a2859301f",
+      "commitSha": "0b7442d22a2f1a6487b402c0fbff8e3f05ed8270",
+      "commitMessage": "Mirror Learn: 8 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-23 19:37:44 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-endpoint/discover-local-ai-agents.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-endpoint/discover-local-ai-agents",
+      "eventId": "defender-docs:0b7442d22a2f1a6487b402c0fbff8e3f05ed8270:modified:defender-endpoint/discover-local-ai-agents.md",
+      "firstSeenAt": "2026-12-23T20:18:20.780Z",
+      "englishSummary": {
+        "category": "New feature",
+        "headline": "Microsoft Entra Agent ID requirements added",
+        "summary": "The documentation now covers Microsoft Entra Agent ID for discovered agents (preview), including additional Windows update/build prerequisites and licensing. Basic agent discovery remains available with Defender for Endpoint Plan 2.",
+        "adminImpact": "Admins evaluating Agent ID should verify the required Windows updates/builds and obtain Microsoft 365 E7 or Microsoft Agent 365 with Microsoft 365 E5.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-endpoint/local-agent-discovery-overview.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "patch": "diff --git a/defender-endpoint/local-agent-discovery-overview.md b/defender-endpoint/local-agent-discovery-overview.md\nindex efc610c..c63366a 100644\n--- a/defender-endpoint/local-agent-discovery-overview.md\n+++ b/defender-endpoint/local-agent-discovery-overview.md\n@@ -40,6 +40,8 @@ Microsoft Defender discovers local AI agents and their configured MCP servers on\n \r\n Local AI agent discovery is available in preview on Linux and Windows Subsystem for Linux (WSL).\r\n \r\n+For how discovery connects supported agents to identity, risk, and governance, see [Integration with Microsoft Entra Agent ID](/en-us/defender-xdr/security-for-ai/defender-security-for-ai#integration-with-microsoft-entra-agent-id).\r\n+\r\n [![Screenshot showing the local AI agents inventory in the Microsoft Defender portal with discovered agents listed.](media/local-agent-discovery-overview/discovery-overview.png)](media/local-agent-discovery-overview/discovery-overview.png#lightbox)\r\n \r\n Learn how local AI agent discovery works, review coverage for agents and MCP server configurations, and view discovered agents in the Microsoft Defender portal.\r\n",
+      "baseCommitSha": "fdb881aac7ae236771631bf28ef4db8a2859301f",
+      "commitSha": "0b7442d22a2f1a6487b402c0fbff8e3f05ed8270",
+      "commitMessage": "Mirror Learn: 8 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-23 19:37:44 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-endpoint/local-agent-discovery-overview.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-endpoint/local-agent-discovery-overview",
+      "eventId": "defender-docs:0b7442d22a2f1a6487b402c0fbff8e3f05ed8270:modified:defender-endpoint/local-agent-discovery-overview.md",
+      "firstSeenAt": "2026-12-23T20:18:20.790Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Added integration guidance for agent discovery",
+        "summary": "The local agent discovery overview now links to guidance on connecting supported agents with identity, risk, and governance through Microsoft Entra Agent ID.",
+        "adminImpact": "Administrators can use the new link to find related integration guidance; no action is required.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-for-cloud/identify-sql-servers-protected-by-monitor-agent.md",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 1,
+      "changes": 6,
+      "patch": "diff --git a/defender-for-cloud/identify-sql-servers-protected-by-monitor-agent.md b/defender-for-cloud/identify-sql-servers-protected-by-monitor-agent.md\nindex b9c810c..c7f9bd8 100644\n--- a/defender-for-cloud/identify-sql-servers-protected-by-monitor-agent.md\n+++ b/defender-for-cloud/identify-sql-servers-protected-by-monitor-agent.md\n@@ -16,7 +16,7 @@ author: CESANU\n ms.author: cesanu\n ms.service: defender-for-cloud\n ms.topic: how-to\n-ms.date: 2026-11-25T00:00:00Z\n+ms.date: 2026-12-23T00:00:00Z\n ms.custom: msecd-doc-authoring-1032\n ai-usage: ai-assisted\n document_id: a3f709bd-79a3-a57a-8f8c-c3756ed607c9\n@@ -37,6 +37,10 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/defender-docs/\n \n Microsoft Defender for Cloud's Defender for SQL Server on Machines plan provides database security to protect SQL Server instances hosted on Azure, Amazon Web Services (AWS), Google Cloud Platform (GCP), and on-premises machines. With the retirement of the Microsoft Monitoring Agent (MMA) on August 1, 2024, the Defender for SQL Server on Machines plan requires that you meet prerequisites and deploy Azure Arc on all non-Azure SQL Server instances. For prerequisites, see [Defender for SQL prerequisites](defender-for-sql-usage#prerequisites).\r\n \r\n+Important\r\n+\r\n+On **February 23, 2027**, [MMA-based protection retires](release-notes#defender-for-sql-on-machines-protection-based-on-microsoft-monitoring-agent-mma-retirement) only for the Defender for SQL on Machines plan in Azure Public and Azure Government clouds. If your non-Azure SQL Server instances are protected through MMA, connect each affected machine to Azure Arc before that date to keep protection. Otherwise, protection and billing under this plan stop for those instances.\r\n+\r\n Once Azure Arc is deployed and following the [release on the updated agent](release-notes-archive#update-to-defender-for-sql-servers-on-machines-plan), your SQL Server instances migrate automatically to the updated agent. To ensure your SQL servers are correctly protected, install Azure Arc. For setup steps, see [Connect on-premises machines by using Azure Arc](quickstart-onboard-machines#connect-on-premises-machines-by-using-azure-arc).\r\n \r\n Note\r\n",
+      "baseCommitSha": "fdb881aac7ae236771631bf28ef4db8a2859301f",
+      "commitSha": "0b7442d22a2f1a6487b402c0fbff8e3f05ed8270",
+      "commitMessage": "Mirror Learn: 8 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-23 19:37:44 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-for-cloud/identify-sql-servers-protected-by-monitor-agent.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/identify-sql-servers-protected-by-monitor-agent",
+      "eventId": "defender-docs:0b7442d22a2f1a6487b402c0fbff8e3f05ed8270:modified:defender-for-cloud/identify-sql-servers-protected-by-monitor-agent.md",
+      "firstSeenAt": "2026-12-23T20:18:20.799Z",
+      "englishSummary": {
+        "category": "Retirement",
+        "headline": "MMA-based SQL protection retirement date added",
+        "summary": "The documentation now states that MMA-based protection for Defender for SQL on Machines retires on February 23, 2027, in Azure Public and Azure Government clouds.",
+        "adminImpact": "Administrators should review affected non-Azure SQL Server instances and the linked retirement guidance before the retirement date.",
+        "actionRequired": true,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-for-cloud/just-in-time-access-overview.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "patch": "diff --git a/defender-for-cloud/just-in-time-access-overview.md b/defender-for-cloud/just-in-time-access-overview.md\nindex e1d7ee3..3568af7 100644\n--- a/defender-for-cloud/just-in-time-access-overview.md\n+++ b/defender-for-cloud/just-in-time-access-overview.md\n@@ -51,6 +51,7 @@ In Azure, enable just-in-time access to block inbound traffic on specific ports.\n - These rules restrict access to your Azure VMs' management ports and defend them from attack.\r\n - If other rules already exist for the selected ports, those existing rules take priority over the new *deny all inbound traffic* rules.\r\n - If no existing rules are on the selected ports, the new rules take top priority in the NSG and Azure Firewall.\r\n+- A rate limit policy blocks connection attempts when more than 2 requests are made within a 5 second window to the same resource.\r\n \r\n ### Just-in-time access for AWS resources\r\n \r\n@@ -61,6 +62,7 @@ In Amazon Web Services (AWS), enable just-in-time access to revoke the relevant\n - In AWS, Defender for Cloud creates a new EC2 security group that allows inbound traffic to the specified ports.\r\n - After the approved access period expires, Defender for Cloud restores the NSGs to their previous states.\r\n - Connections that are already established aren't interrupted.\r\n+- A rate limit policy blocks connection attempts when more than 2 requests are made within a 5 second window to the same resource.\r\n \r\n Note\r\n \r\n",
+      "baseCommitSha": "fdb881aac7ae236771631bf28ef4db8a2859301f",
+      "commitSha": "0b7442d22a2f1a6487b402c0fbff8e3f05ed8270",
+      "commitMessage": "Mirror Learn: 8 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-23 19:37:44 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-for-cloud/just-in-time-access-overview.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/just-in-time-access-overview",
+      "eventId": "defender-docs:0b7442d22a2f1a6487b402c0fbff8e3f05ed8270:modified:defender-for-cloud/just-in-time-access-overview.md",
+      "firstSeenAt": "2026-12-23T20:18:20.808Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "JIT access documentation adds a rate-limit detail",
+        "summary": "The documentation now states that more than two connection attempts within five seconds to the same resource are blocked.",
+        "adminImpact": "Administrators should account for this limit when troubleshooting or designing connection workflows.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-for-cloud/release-notes.md",
+      "status": "modified",
+      "additions": 20,
+      "deletions": 2,
+      "changes": 22,
+      "patch": "diff --git a/defender-for-cloud/release-notes.md b/defender-for-cloud/release-notes.md\nindex 8826a95..3480c82 100644\n--- a/defender-for-cloud/release-notes.md\n+++ b/defender-for-cloud/release-notes.md\n@@ -16,8 +16,8 @@ author: noa-cafri-microsoft\n ms.author: noacafri\n ms.service: defender-for-cloud\n ms.topic: overview\n-ms.custom: references_regions, msecd-doc-authoring-1032\n-ms.date: 2026-12-11T00:00:00Z\n+ms.custom: references_regions, msecd-doc-authoring-1034\n+ms.date: 2026-12-23T00:00:00Z\n ai-usage: ai-assisted\n document_id: 0cdaa215-1c9d-088d-65a0-67efec1dc3b9\n document_version_independent_id: d0259860-396b-ad91-513a-9468671000bb\n@@ -47,6 +47,24 @@ Get notified when this page is updated by copying and pasting the following URL\n \r\n `https://aka.ms/mdc/rss`\r\n \r\n+## December 2026\r\n+\r\n+| Date | Category | Update |\r\n+| --- | --- | --- |\r\n+| December 23, 2026 | Upcoming deprecation | Defender for SQL on Machines protection based on Microsoft Monitoring Agent (MMA) retirement |\r\n+\r\n+### Defender for SQL on Machines protection based on Microsoft Monitoring Agent (MMA) retirement\r\n+\r\n+December 23, 2026\r\n+\r\n+On **February 23, 2027**, MMA-based protection retires only for the Defender for SQL on Machines plan in Azure Public and Azure Government clouds.\r\n+\r\n+If your non-Azure SQL Server instances are protected through MMA, connect each affected machine to Azure Arc before that date to keep protection. Otherwise, protection and billing under this plan stop for those instances. You can restore protection later by completing the migration.\r\n+\r\n+Before you migrate, note that pricing changes from per vCore to per instance, which might change your [bill](https://azure.microsoft.com/pricing/details/defender-for-cloud/).\r\n+\r\n+[Identify affected instances](identify-sql-servers-protected-by-monitor-agent), then [connect each machine to Azure Arc](/en-us/azure/azure-arc/servers/quick-enable-hybrid-vm) or [onboard at scale](/en-us/azure/azure-arc/servers/onboard-service-principal). If you use a different subscription from the one that hosts your Log Analytics workspace, make sure Defender for SQL Servers on Machines is enabled there. [Verify protection for each instance](verify-machine-protection).\r\n+\r\n ## November 2026\r\n \r\n | Date | Category | Update |\r\n",
+      "baseCommitSha": "fdb881aac7ae236771631bf28ef4db8a2859301f",
+      "commitSha": "0b7442d22a2f1a6487b402c0fbff8e3f05ed8270",
+      "commitMessage": "Mirror Learn: 8 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-23 19:37:44 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-for-cloud/release-notes.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/release-notes",
+      "eventId": "defender-docs:0b7442d22a2f1a6487b402c0fbff8e3f05ed8270:modified:defender-for-cloud/release-notes.md",
+      "firstSeenAt": "2026-12-23T20:18:20.819Z",
+      "englishSummary": {
+        "category": "Retirement",
+        "headline": "MMA-based Defender for SQL on Machines protection ends February 23, 2027",
+        "summary": "MMA-based protection for Defender for SQL on Machines retires in Azure Public and Azure Government clouds. Non-Azure SQL Server instances must be connected to Azure Arc to retain protection.",
+        "adminImpact": "Identify affected instances and connect each to Azure Arc before the deadline. Otherwise, protection and billing stop; pricing changes from per-vCore to per-instance after migration.",
+        "actionRequired": true,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-vulnerability-management/fixed-reported-inaccuracies.md",
+      "status": "modified",
+      "additions": 13,
+      "deletions": 0,
+      "changes": 13,
+      "patch": "diff --git a/defender-vulnerability-management/fixed-reported-inaccuracies.md b/defender-vulnerability-management/fixed-reported-inaccuracies.md\nindex 96b7070..ad75b73 100644\n--- a/defender-vulnerability-management/fixed-reported-inaccuracies.md\n+++ b/defender-vulnerability-management/fixed-reported-inaccuracies.md\n@@ -69,6 +69,19 @@ The following tables present the relevant vulnerability assessment information o\n | - | Fixed incorrect recommendations in Lenovo ThinkStation P620 Firmware Vulnerability - CVE-2024-6364 | 01-December-26 |\r\n | 157655 | Fixed incorrect recommendations in Oracle JRE Vulnerability - CVE-2026-91403 | 07-November-26 |\r\n | - | Fixed Windows 11 Hotpatch incorrect recommendations for November vulnerabilities | 07-December-26 |\r\n+| - | Improved detection logic for IBM Gaming Services | 10-December-26 |\r\n+| 149299 | Improved detection logic for Zoom Workplace | 12-December-26 |\r\n+| - | Fixed incorrect WireGuard and FlashBack Pro 5 detections under Notepad++ | 13-December-26 |\r\n+| 161389 | Fixed incorrect Windows Apps package detections under Windows Apps Client | 13-December-26 |\r\n+| 159414 | Improved detection logic for Inductive Automation Ignition | 15-December-26 |\r\n+| - | Improved detection logic for Microsoft Paint | 15-December-26 |\r\n+| 150741 | Improved detection logic for Mobotix Mxcontrolcenter | 15-December-26 |\r\n+| 161021 | Added MDVM support for Sophos Connect | 15-December-26 |\r\n+| 160247 | Added MDVM support for Amazon Corretto | 15-December-26 |\r\n+| - | Fixed Windows Hotpatch incorrect recommendations for December vulnerabilities | 16-December-26 |\r\n+| 160617 | Fixed inaccurate published date in CVE-2026-12345 | 22-December-26 |\r\n+| 158239 | Fixed incorrect recommendations in Rapid7 Insight Agent Vulnerability - CVE-2026-115805 | 22-December-26 |\r\n+| - | Improved Java version detection in Xplat manifests | 22-December-26 |\r\n \r\n ## November 2026\r\n \r\n",
+      "baseCommitSha": "fdb881aac7ae236771631bf28ef4db8a2859301f",
+      "commitSha": "0b7442d22a2f1a6487b402c0fbff8e3f05ed8270",
+      "commitMessage": "Mirror Learn: 8 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-23 19:37:44 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-vulnerability-management/fixed-reported-inaccuracies.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-vulnerability-management/fixed-reported-inaccuracies",
+      "eventId": "defender-docs:0b7442d22a2f1a6487b402c0fbff8e3f05ed8270:modified:defender-vulnerability-management/fixed-reported-inaccuracies.md",
+      "firstSeenAt": "2026-12-23T20:18:20.830Z",
+      "englishSummary": {
+        "category": "Feature update",
+        "headline": "Vulnerability detection and recommendation updates",
+        "summary": "The documentation records improved detection for several products, corrections to inaccurate detections and recommendations, improved Java version detection, and MDVM support for Sophos Connect and Amazon Corretto.",
+        "adminImpact": "Affected vulnerability results and recommendations may be more accurate, with additional product coverage now documented.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-xdr/security-for-ai/defender-security-for-ai.md",
+      "status": "modified",
+      "additions": 37,
+      "deletions": 1,
+      "changes": 38,
+      "patch": "diff --git a/defender-xdr/security-for-ai/defender-security-for-ai.md b/defender-xdr/security-for-ai/defender-security-for-ai.md\nindex c05c999..a3a93aa 100644\n--- a/defender-xdr/security-for-ai/defender-security-for-ai.md\n+++ b/defender-xdr/security-for-ai/defender-security-for-ai.md\n@@ -15,7 +15,7 @@ feedback_product_url: https://techcommunity.microsoft.com/t5/microsoft-365-defen\n ms.reviewer: itaicohen\n ms.service: microsoft-defender\n ms.update-cycle: 180-days\n-ms.date: 2026-11-16T00:00:00Z\n+ms.date: 2026-12-16T00:00:00Z\n audience: Admin\n ms.topic: concept-article\n ai-usage: ai-assisted\n@@ -88,6 +88,42 @@ To get started, see [Enable security for AI agents using Microsoft Defender](get\n | **Threat detection, investigation, and hunting** | Near-real-time detections analyze Agent 365 observability data for threats such as indirect prompt injection, evasion techniques, malicious content propagation, secret leakage, large language model (LLM) reconnaissance, and suspicious IP access. Microsoft Defender correlates alerts into incidents, and advanced hunting lets analysts query agent activity with other security data. | [Detect and investigate threats to AI agents using Microsoft Defender](/en-us/defender-xdr/security-for-ai/ai-agent-detection-protection) |\r\n | **Identity compromise detection in trusted agent workflows** | Detects identity-based attack patterns in trusted agent workflows by correlating communication, identity, authorization, and resource signals to support high-confidence SOC investigation and disruption. | [Protect AI agents from trusted-identity attacks](protect-ai-agents-from-trusted-identity-attacks) |\r\n \r\n+## Integration with Microsoft Entra Agent ID\r\n+\r\n+Note\r\n+\r\n+Integration with Microsoft Entra Agent ID for discovered local agents is in preview.\r\n+\r\n+[Microsoft Entra Agent ID](/en-us/entra/agent-id/what-is-microsoft-entra-agent-id) gives AI agents an identity. Defender links discovered agents to this identity. This link brings agents into a shared framework for risk and governance.\r\n+\r\n+For the additional Windows, antivirus, and licensing requirements for discovered agents, see [Microsoft Entra Agent ID for discovered agents (preview)](/en-us/defender-endpoint/discover-local-ai-agents#microsoft-entra-agent-id-for-discovered-agents-preview).\r\n+\r\n+### Agent discovery and identity\r\n+\r\n+When Defender discovers a supported local agent, it creates the agent's identity in Microsoft Entra Agent ID. The identity links the agent to its user and device. It gives Defender and Entra a common way to refer to the agent.\r\n+\r\n+Agent ID tagging links an agent's activity to its identity. An agent can support discovery without tagging. For example, Defender discovers supported VS Code extensions, but those extensions don't support Agent ID tagging.\r\n+\r\n+For details, see [Local AI agent discovery](/en-us/defender-endpoint/local-agent-discovery-overview) and the [AI agent support matrix](/en-us/defender-endpoint/ai-agent-support-matrix#ai-agent-discovery-support).\r\n+\r\n+### Agent risk and governance\r\n+\r\n+The shared identity connects the agent to risk and governance tools. Defender assesses risk using agent settings, device and user context, and active alerts. Use this context to review risk and decide which controls the agent needs. For details, see [AI agent posture risk in Microsoft Defender](ai-agent-risk-assessment).\r\n+\r\n+Defender runtime signals help assess [dynamic agent risk](/en-us/entra/id-protection/concept-risky-agents). These include detections of malicious prompts and risky actions. This applies to supported local agents on Windows. Microsoft Entra Conditional Access can evaluate this risk. A policy can then block access through a high-risk assistive agent.\r\n+\r\n+These policies target the human user, not an agent user account. Existing user policies still apply.\r\n+\r\n+For setup steps, see [Secure assistive agents with Conditional Access (preview)](/en-us/entra/identity/conditional-access/policy-assistive-agents).\r\n+\r\n+### Coverage and access controls\r\n+\r\n+An identity alone doesn't turn on tagging or enforce a policy. Assistive-agent policies need a supported sign-in flow. The flow must pass the agent's identity to Entra. Not every agent or request meets this requirement.\r\n+\r\n+Keep existing user access policies in place. Test new policies in report-only mode before you enforce them. Blocking a new token request doesn't guarantee that existing tokens or sessions end at once.\r\n+\r\n+License needs also differ for discovery, posture risk, and access controls. See [Discovery licenses](/en-us/defender-endpoint/discover-local-ai-agents#licensing) and [Policy prerequisites](/en-us/entra/identity/conditional-access/policy-assistive-agents#prerequisites).\r\n+\r\n ## Protect AI infrastructure using Microsoft Defender\r\n \r\n It’s critical to protect the generative AI models, services, and infrastructure that AI applications and agents depend on. Compromised models, insecure configurations, or exposed dependencies can introduce supply‑chain risks that affect multiple AI workloads.\r\n",
+      "baseCommitSha": "fdb881aac7ae236771631bf28ef4db8a2859301f",
+      "commitSha": "0b7442d22a2f1a6487b402c0fbff8e3f05ed8270",
+      "commitMessage": "Mirror Learn: 8 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-23 19:37:44 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-xdr/security-for-ai/defender-security-for-ai.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/defender-security-for-ai",
+      "eventId": "defender-docs:0b7442d22a2f1a6487b402c0fbff8e3f05ed8270:modified:defender-xdr/security-for-ai/defender-security-for-ai.md",
+      "firstSeenAt": "2026-12-23T20:18:20.838Z",
+      "englishSummary": {
+        "category": "New feature",
+        "headline": "Defender documents Microsoft Entra Agent ID integration for local agents",
+        "summary": "The page now describes preview integration for discovered local agents. Defender creates identities linked to users and devices and shares context for risk, governance, and Conditional Access. Coverage, tagging, sign-in, and licensing requirements are also documented.",
+        "adminImpact": "Administrators can use agent identity and runtime risk in governance decisions, but coverage depends on supported agents, sign-in flows, and licensing.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    }
+  ],
   "deletedFiles": [],
   "messageCenterItems": [
     {
@@ -42,14 +251,74 @@
     }
   ],
   "summary": {
-    "totalCommits": 0,
-    "totalFiles": 0,
-    "authors": []
+    "totalCommits": 1,
+    "totalFiles": 8,
+    "authors": [
+      "github-actions[bot]"
+    ]
   },
   "englishSummary": {
-    "overview": "No substantive Microsoft Defender documentation changes were detected for this report.",
-    "groups": [],
-    "highlights": [],
+    "overview": "Today's report includes 0 new, 8 updated, and 0 removed Microsoft Defender documentation files across 4 documentation areas.",
+    "groups": [
+      {
+        "category": "Feature update",
+        "title": "Defender for Endpoint",
+        "summary": "The matrix adds support entries for many AI agents, including new Osaurus and Unsloth Desktop entries. It also clarifies that Microsoft Entra Agent ID tagging isn't supported for VS Code extensions or agents running in WSL, while agent discovery remains supported. The documentation now covers Microsoft Entra Agent ID for discovered agents (preview), including additional Windows update/build prerequisites and licensing. Basic agent discovery remains available with Defender for Endpoint Plan 2. The local agent discovery overview now links to guidance on connecting supported agents with identity, risk, and governance through Microsoft Entra Agent ID.",
+        "sourceFiles": [
+          "defender-endpoint/ai-agent-support-matrix.md",
+          "defender-endpoint/discover-local-ai-agents.md",
+          "defender-endpoint/local-agent-discovery-overview.md"
+        ]
+      },
+      {
+        "category": "Retirement",
+        "title": "Defender for Cloud",
+        "summary": "The documentation now states that MMA-based protection for Defender for SQL on Machines retires on February 23, 2027, in Azure Public and Azure Government clouds. The documentation now states that more than two connection attempts within five seconds to the same resource are blocked. MMA-based protection for Defender for SQL on Machines retires in Azure Public and Azure Government clouds. Non-Azure SQL Server instances must be connected to Azure Arc to retain protection.",
+        "sourceFiles": [
+          "defender-for-cloud/identify-sql-servers-protected-by-monitor-agent.md",
+          "defender-for-cloud/just-in-time-access-overview.md",
+          "defender-for-cloud/release-notes.md"
+        ]
+      },
+      {
+        "category": "Feature update",
+        "title": "Defender Vulnerability Management",
+        "summary": "The documentation records improved detection for several products, corrections to inaccurate detections and recommendations, improved Java version detection, and MDVM support for Sophos Connect and Amazon Corretto.",
+        "sourceFiles": [
+          "defender-vulnerability-management/fixed-reported-inaccuracies.md"
+        ]
+      },
+      {
+        "category": "New feature",
+        "title": "Defender XDR",
+        "summary": "The page now describes preview integration for discovered local agents. Defender creates identities linked to users and devices and shares context for risk, governance, and Conditional Access. Coverage, tagging, sign-in, and licensing requirements are also documented.",
+        "sourceFiles": [
+          "defender-xdr/security-for-ai/defender-security-for-ai.md"
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "category": "Feature update",
+        "headline": "Defender for Endpoint",
+        "detail": "The matrix adds support entries for many AI agents, including new Osaurus and Unsloth Desktop entries. It also clarifies that Microsoft Entra Agent ID tagging isn't supported for VS Code extensions or agents running in WSL, while agent discovery remains supported. The documentation now covers Microsoft Entra Agent ID for discovered agents (preview), including additional Windows update/build prerequisites and licensing. Basic agent discovery remains available with Defender for Endpoint Plan 2. The local agent discovery overview now links to guidance on connecting supported agents with identity, risk, and governance through Microsoft Entra Agent ID."
+      },
+      {
+        "category": "Retirement",
+        "headline": "Defender for Cloud",
+        "detail": "The documentation now states that MMA-based protection for Defender for SQL on Machines retires on February 23, 2027, in Azure Public and Azure Government clouds. The documentation now states that more than two connection attempts within five seconds to the same resource are blocked. MMA-based protection for Defender for SQL on Machines retires in Azure Public and Azure Government clouds. Non-Azure SQL Server instances must be connected to Azure Arc to retain protection."
+      },
+      {
+        "category": "Feature update",
+        "headline": "Defender Vulnerability Management",
+        "detail": "The documentation records improved detection for several products, corrections to inaccurate detections and recommendations, improved Java version detection, and MDVM support for Sophos Connect and Amazon Corretto."
+      },
+      {
+        "category": "New feature",
+        "headline": "Defender XDR",
+        "detail": "The page now describes preview integration for discovered local agents. Defender creates identities linked to users and devices and shares context for risk, governance, and Conditional Access. Coverage, tagging, sign-in, and licensing requirements are also documented."
+      }
+    ],
     "generatedBy": "fallback"
   }
 }
