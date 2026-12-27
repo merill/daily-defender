@@ -10053,6 +10053,46 @@
         "outputTokens": 5107,
         "costUsd": 0.006521
       }
+    },
+    "2026-12-27": {
+      "headline": "Advanced Hunting gains preview SOCHealth records for Defender automation health",
+      "overview": "The period is centered on new and updated guidance for the preview SOCHealth table in Microsoft Defender XDR. SOCHealth records supported Defender actions and playbooks, including operation outcomes and failure reasons, giving administrators a way to investigate automation failures and create alerts. Related Sentinel guidance separates Defender portal actions from Sentinel automation, while Defender for Cloud guidance adds important malware-scanning coverage limitations.",
+      "adminImpact": "No setup is required to query SOCHealth, but administrators need Advanced Hunting access; creating failure alerts requires custom detection rule permissions. Account for 90-day retention and the table's unavailability in government and sovereign clouds. For malware scanning, coverage is unsupported for tenants using the EU Data Boundary for Azure nonregional services and for storage accounts associated with an enforced network security perimeter.",
+      "keyChanges": [
+        {
+          "title": "Defender XDR documents preview SOCHealth monitoring",
+          "detail": "New guidance describes SOCHealth in Advanced Hunting as a no-setup table for tracking supported Defender actions and playbooks. It reports operation outcomes and failure reasons, supports investigation of failed automations, and can be used with custom detection rules for failure alerts.",
+          "product": "Defender XDR",
+          "sourceId": "doc-2026-12-27-monitor-automation-health-in-microsoft-defender-microsoft-defender-xdr-microsoft-learn-02"
+        },
+        {
+          "title": "SOCHealth guidance defines retention and cloud availability limits",
+          "detail": "The Advanced Hunting schema guidance specifies 90-day data retention and says SOCHealth is unavailable in government and sovereign clouds. It also documents the table's statuses, reasons, query behavior, and schema columns.",
+          "product": "Defender XDR",
+          "sourceId": "doc-2026-12-27-sochealth-table-in-the-advanced-hunting-schema-microsoft-defender-xdr-microsoft-learn-01"
+        },
+        {
+          "title": "Sentinel guidance separates Defender portal automation from Sentinel automation",
+          "detail": "Updated guidance distinguishes Sentinel automation rules and playbooks from Microsoft Defender actions. Actions that run in the Defender portal report health to SOCHealth, so administrators should use that table when checking those operations; no configuration change is stated.",
+          "product": "Sentinel",
+          "sourceId": "doc-2026-12-27-monitor-automation-health-09"
+        },
+        {
+          "title": "Defender for Cloud guidance adds malware-scanning exclusions",
+          "detail": "The updated malware-scanning guidance states that scanning is unsupported for tenants using the EU Data Boundary for Azure nonregional services and for storage accounts associated with an enforced network security perimeter. Administrators should account for those configurations when evaluating scanning coverage.",
+          "product": "Defender for Cloud",
+          "sourceId": "doc-2026-12-27-introduction-malware-scanning-04"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-27T20:18:30.799Z",
+      "usage": {
+        "inputTokens": 2067,
+        "outputTokens": 2561,
+        "costUsd": 0.003487
+      }
     }
   },
   "weeks": {
@@ -12128,49 +12168,49 @@
       }
     },
     "2026-12-21": {
-      "headline": "MMA protection for Defender for SQL on Machines retires February 23, 2027",
-      "overview": "The week’s clearest deadline is the retirement of MMA-based protection for Defender for SQL on Machines on February 23, 2027. Most of the 122 Cloud Apps records are a terminology and navigation realignment to “SaaS security in Microsoft Defender,” with existing procedures generally retained; the meaningful operational exceptions include an iOS 27 Web Protection bypass, preview identity context for local AI agents, SOCHealth telemetry, and more granular Sentinel ingestion guidance.",
-      "adminImpact": "Inventory non-Azure SQL Server instances and connect them to Azure Arc before February 23, 2027; otherwise protection and billing stop. Inform iOS users that disabling Connectivity Assist prevents the documented Web Protection bypass. For the previews, verify supported agents, sign-in flows, licensing, and cloud availability. For Sentinel transitions, export recommendations and validate table dependencies before stopping ingestion.",
+      "headline": "MMA-based SQL protection retires February 23, 2027 while iOS 27 can bypass web blocks",
+      "overview": "Two immediate operational risks stand out. Microsoft says MMA-based protection for Defender for SQL on Machines retires in Azure Public and Azure Government on February 23, 2027; non-Azure SQL Server instances need Azure Arc to retain protection, with protection and billing stopping otherwise and pricing moving from per-vCore to per-instance after migration. Separately, iOS 27’s Apple Connectivity Assist can allow blocked sites to open when Wi-Fi and cellular are both enabled, bypassing Defender for Endpoint Web Protection. Defender XDR also documented previews for local-agent identities and SOCHealth automation telemetry. Sentinel guidance now directs administrators to validate dependencies table by table when changing XDR ingestion. A broad Cloud Apps pass changes the language to Defender and SaaS security in Microsoft Defender; its concrete DLP guidance says to recreate policies in Purview, validate and enable them, then disable the originals.",
+      "adminImpact": "Inventory affected SQL instances and complete Azure Arc migration before the retirement date. Communicate the iOS setting change to users and disable Connectivity Assist where Web Protection enforcement is required. For the local-agent preview, verify supported-agent coverage, sign-in flows, and licensing; for SOCHealth, use Advanced Hunting access and custom detection permissions for failure alerts while accounting for 90-day retention and cloud limitations. Before stopping Sentinel ingestion, validate each table’s dependencies, retention, and DCR status. Apply the documented Purview DLP migration sequence and use the revised Cloud Apps and SaaS security terminology when locating procedures.",
       "keyChanges": [
         {
-          "title": "Azure Arc becomes required to retain MMA SQL-on-Machines protection",
-          "detail": "Defender for Cloud’s release guidance says MMA-based protection for Defender for SQL on Machines is retiring in Azure Public and Azure Government. Non-Azure SQL Server instances must connect to Azure Arc to retain protection; otherwise protection and billing stop, and pricing changes from per-vCore to per-instance after migration.",
-          "product": "Defender for Cloud",
+          "title": "Defender for SQL on Machines sets a hard MMA retirement deadline",
+          "detail": "MMA-based protection retires in Azure Public and Azure Government on February 23, 2027. Non-Azure SQL Server instances must be connected to Azure Arc to retain protection; otherwise protection and billing stop, and pricing changes from per-vCore to per-instance after migration.",
+          "product": "Defender for SQL on Machines",
           "sourceId": "doc-2026-12-23-release-notes-06"
         },
         {
-          "title": "iOS 27 Connectivity Assist can bypass Defender for Endpoint Web Protection",
-          "detail": "When Wi-Fi and cellular data are both enabled, Apple’s Connectivity Assist can allow blocked websites to open. Microsoft advises users to disable Connectivity Assist; the notice says no Microsoft data changes occur.",
-          "product": "Endpoint",
+          "title": "iOS 27 Connectivity Assist can undermine Defender for Endpoint Web Protection",
+          "detail": "When Wi-Fi and cellular data are both enabled, Apple’s Connectivity Assist can bypass Web Protection and allow blocked websites to open. The documented device-level mitigation is to disable Connectivity Assist; the notice states that Microsoft data is not changed.",
+          "product": "Microsoft Defender for Endpoint",
           "sourceId": "MC1603750"
         },
         {
-          "title": "Defender Security for AI preview ties discovered local agents to user and device identities",
-          "detail": "The preview integration creates identities for discovered local agents and links them to users and devices, providing runtime-risk context for governance and Conditional Access. Coverage depends on supported agents, tagging, sign-in flows, and licensing.",
+          "title": "Defender Security for AI preview covers identities for discovered local agents",
+          "detail": "The preview integration creates agent identities linked to users and devices and shares runtime context for risk, governance, and Conditional Access decisions. Coverage depends on supported agents, sign-in flows, and licensing requirements.",
           "product": "Defender XDR",
           "sourceId": "doc-2026-12-23-defender-security-for-ai-08"
         },
         {
-          "title": "SOCHealth preview records 90 days of workload operations and failures",
-          "detail": "The tenant-wide SOCHealth advanced hunting table records workload operations, outcomes, and failure reasons for 90 days. No activation is required; administrators can query runs, create detections for failures, and combine the data with Microsoft Sentinel health information. The table is unavailable in US government and sovereign clouds.",
+          "title": "SOCHealth preview brings Defender automation failures into Advanced Hunting",
+          "detail": "The SOCHealth table records Defender actions and playbook outcomes, including failure reasons, for querying and failure alerting. The documented scope includes tenant-wide visibility, 90-day retention, monitored workloads, and cloud availability limitations.",
           "product": "Defender XDR",
-          "sourceId": "doc-2026-12-24-sochealth-in-microsoft-defender-preview-microsoft-defender-xdr-microsoft-learn-03"
+          "sourceId": "doc-2026-12-27-sochealth-in-microsoft-defender-preview-microsoft-defender-xdr-microsoft-learn-03"
         },
         {
-          "title": "Sentinel transition guidance now supports table-by-table ingestion decisions",
-          "detail": "Updated guidance allows administrators to export Lower Defender data cost recommendations and dependent content to Excel, then stop ingestion per table after validating dependencies. The export requires Security data basics (read), includes only viewable workspaces, and is unavailable in multitenant management.",
-          "product": "Sentinel",
-          "sourceId": "doc-2026-12-21-transition-soc-optimization-recommendations-144"
+          "title": "Sentinel guidance shifts XDR ingestion decisions to per-table validation",
+          "detail": "The guidance changes from stopping ingestion for all tables together to validating dependencies and stopping each table individually. The Configure workspace option still affects all supported tables, excluding tables with analytics retention over 90 days, while DCR-backed tables should remain streaming.",
+          "product": "Microsoft Sentinel",
+          "sourceId": "doc-2026-12-21-transition-optimize-xdr-ingestion-143"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-25T02:22:01.959Z",
+      "generatedAt": "2026-12-27T20:18:30.799Z",
       "usage": {
-        "inputTokens": 10666,
-        "outputTokens": 11529,
-        "costUsd": 0.015968
+        "inputTokens": 10739,
+        "outputTokens": 11839,
+        "costUsd": 0.016355
       }
     }
   },
@@ -12641,70 +12681,58 @@
     },
     "2026-12": {
       "headline": "Defender EDR delivery shifts to KB5005292 as policy targeting broadens",
-      "overview": "December’s consequential changes alter how Defender receives EDR updates, how Defender for Office 365 evaluates recipient conditions, and where Sentinel users access the service. A Sentinel deprecation date and automatic SSPM rollout for supported Defender for Cloud Apps connectors add near-term planning and visibility changes.",
-      "adminImpact": "Prioritize update-policy coverage for KB5005292, review Defender for Office 365 threat-protection policies before editing recipient conditions, and prepare Sentinel users and workspaces for the March 31, 2027 portal deadline. Check monitoring that depends on the anomaly types scheduled for January 1, 2027. SSPM recommendations require no enablement action, but they will appear in Secure Score and Security Exposure Management for supported connectors.",
+      "overview": "December’s clearest operational changes affect update servicing and policy scope. Microsoft Defender for Endpoint EDR updates are moving out of monthly Windows bundles to KB5005292, while modified Defender for Office 365 threat-protection policies will use Match any instead of Match all, potentially widening recipient scope. The period also sets a March 31, 2027 Sentinel portal deadline, documents an iOS 27 Web Protection bypass condition, and enables SSPM recommendations by default for supported Cloud Apps connectors.",
+      "adminImpact": "Prioritize update policy coverage for KB5005292 and review recipient conditions before editing threat-protection policies. Plan Sentinel workspace access in the Defender portal before March 31, 2027. For iOS 27 devices where Web Protection enforcement must hold, have users disable Connectivity Assist. SSPM requires no enablement; expect recommendations in Microsoft Secure Score and Security Exposure Management for supported connectors.",
       "keyChanges": [
         {
-          "title": "EDR updates leave the monthly Windows update bundle",
-          "detail": "Microsoft Defender for Endpoint EDR updates will be delivered as KB5005292 through Microsoft Update, WSUS, SCCM, and ADL instead of being bundled with monthly Windows updates. Organizations must configure update policies to include KB5005292 to continue receiving EDR updates.",
-          "product": "Defender for Endpoint",
+          "title": "EDR updates leave monthly Windows bundles",
+          "detail": "Microsoft Defender for Endpoint EDR updates will be delivered through KB5005292 via Microsoft Update, WSUS, SCCM, and ADL instead of being bundled with monthly Windows updates. Update policies must include KB5005292 to continue receiving EDR updates.",
+          "product": "Microsoft Defender for Endpoint",
           "sourceId": "MC1575673"
         },
         {
-          "title": "Recipient matching changes from AND to OR when policies are modified",
-          "detail": "Microsoft Defender for Office 365 changes recipient inclusion logic in threat protection policies from Match all (AND) to Match any (OR). Existing policies retain their current behavior until modified; warnings appear during changes, and the OR logic can broaden policy scope.",
-          "product": "Defender for Office 365",
+          "title": "Threat-protection recipient matching changes from AND to OR",
+          "detail": "When administrators modify Defender for Office 365 threat-protection policies, recipient inclusion changes from Match all (AND) to Match any (OR), which can broaden policy scope. Existing policies retain their current behavior until modified, with warnings shown during changes.",
+          "product": "Microsoft Defender for Office 365",
           "sourceId": "MC1546447"
         },
         {
-          "title": "Sentinel becomes available only in the Defender portal after March 31, 2027",
-          "detail": "Microsoft Sentinel will only be available in the Defender portal after March 31, 2027. Redirection does not change data, workspaces, billing, or costs; users can temporarily opt out for two weeks, and administrators should connect workspaces to the Defender portal.",
-          "product": "Sentinel",
+          "title": "Sentinel access becomes Defender-portal-only after March 31, 2027",
+          "detail": "Microsoft Sentinel will only be available in the Defender portal after March 31, 2027. Redirection does not change data, workspaces, billing, or costs, and users can temporarily opt out for two weeks at a time.",
+          "product": "Microsoft Sentinel",
           "sourceId": "doc-2026-12-15-microsoft-sentinel-in-the-microsoft-defender-portal-microsoft-learn-133"
         },
         {
-          "title": "Several Sentinel anomaly types are scheduled for January 1 deprecation",
-          "detail": "The anomalies reference states that several anomaly types will be deprecated on January 1, 2027. Administrators whose monitoring or workflows depend on those types should review the affected dependencies before the deadline.",
-          "product": "Sentinel",
-          "sourceId": "doc-2026-12-03-anomalies-detected-by-the-microsoft-sentinel-machine-learning-engine-microsoft-learn-10"
+          "title": "iOS 27 Connectivity Assist can bypass Web Protection",
+          "detail": "On iOS 27, Apple Connectivity Assist can allow blocked websites to open when both Wi-Fi and cellular data are enabled. Disabling Connectivity Assist prevents this bypass condition.",
+          "product": "Microsoft Defender for Endpoint",
+          "sourceId": "MC1603750"
         },
         {
           "title": "SSPM recommendations turn on by default for supported app connectors",
-          "detail": "Starting in mid-December 2026, Microsoft Defender for Cloud Apps will enable SaaS Security Posture Management by default for supported app connectors, including existing connectors. Recommendations will appear in Microsoft Secure Score and Security Exposure Management; the notice states that no action is required.",
-          "product": "Cloud Apps",
+          "detail": "Starting in mid-December 2026, Defender for Cloud Apps will enable SaaS Security Posture Management by default for supported app connectors, including existing connectors. Resulting security recommendations will appear in Microsoft Secure Score and Security Exposure Management.",
+          "product": "Microsoft Defender for Cloud Apps",
           "sourceId": "MC1578588"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-25T02:22:01.959Z",
+      "generatedAt": "2026-12-27T20:18:30.799Z",
       "usage": {
-        "inputTokens": 7195,
-        "outputTokens": 4778,
-        "costUsd": 0.007173
+        "inputTokens": 7328,
+        "outputTokens": 3941,
+        "costUsd": 0.006195
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-25T02:22:01.959Z",
+  "generatedAt": "2026-12-27T20:18:30.799Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
   },
   "usageByDay": {
-    "2026-11-20": {
-      "inputTokens": 36676,
-      "outputTokens": 25089,
-      "requests": 6,
-      "costUsd": 0.037442
-    },
-    "2026-11-21": {
-      "inputTokens": 37030,
-      "outputTokens": 36905,
-      "requests": 6,
-      "costUsd": 0.051692
-    },
     "2026-11-22": {
       "inputTokens": 18568,
       "outputTokens": 14319,
@@ -12854,18 +12882,24 @@
       "outputTokens": 33414,
       "requests": 4,
       "costUsd": 0.046195
+    },
+    "2026-12-27": {
+      "inputTokens": 30873,
+      "outputTokens": 30341,
+      "requests": 4,
+      "costUsd": 0.042584
     }
   },
   "lastRun": {
-    "inputTokens": 30492,
-    "outputTokens": 33414,
+    "inputTokens": 30873,
+    "outputTokens": 30341,
     "requests": 4,
-    "costUsd": 0.046195
+    "costUsd": 0.042584
   },
   "totalUsage": {
-    "inputTokens": 2493807,
-    "outputTokens": 2308703,
-    "requests": 493,
-    "costUsd": 3.269202
+    "inputTokens": 2524680,
+    "outputTokens": 2339044,
+    "requests": 497,
+    "costUsd": 3.311786
   }
 }
