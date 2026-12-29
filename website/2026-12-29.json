@@ -1,0 +1,262 @@
+{
+  "newFiles": [],
+  "modifiedFiles": [
+    {
+      "filename": "defender-endpoint/respond-machine-alerts.md",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 7,
+      "changes": 10,
+      "patch": "diff --git a/defender-endpoint/respond-machine-alerts.md b/defender-endpoint/respond-machine-alerts.md\nindex eb4023a..88859f4 100644\n--- a/defender-endpoint/respond-machine-alerts.md\n+++ b/defender-endpoint/respond-machine-alerts.md\n@@ -22,7 +22,7 @@ ms.collection:\n - mde-edr\n ms.topic: how-to\n ai-usage: ai-assisted\n-ms.custom: msecd-doc-authoring-1033\n+ms.custom: msecd-doc-authoring-1034\n document_id: b1f34a64-3009-5ec1-6d42-6067776b4136\n document_version_independent_id: b1f34a64-3009-5ec1-6d42-6067776b4136\n original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-endpoint/respond-machine-alerts.md\n@@ -254,7 +254,7 @@ Depending on the severity of the attack and the sensitivity of the device, you m\n - Exclusions, such as e-mail, messaging application, and other applications for both macOS and Linux isolation aren't supported.\r\n - An isolated device is removed from isolation when an administrator modifies or adds a new `iptable` rule to the isolated device.\r\n - Isolating a server running on Microsoft Hyper-V blocks network traffic to all child virtual machines of the server.\r\n-- Device isolation is automatically lifted after seven days.\r\n+- Device isolation is automatically lifted after seven days only when the isolation was triggered by automatic attack disruption.\r\n \r\n The device isolation feature disconnects the compromised device from the network while retaining connectivity to the Defender for Endpoint service, which continues to monitor the device. On Windows 10, version 1709 or later, you can use selective isolation for more control over the network isolation level. You can also choose to enable Outlook and Microsoft Teams connectivity.\r\n \r\n@@ -281,7 +281,7 @@ When a device in your organization might be compromised, Microsoft Defender for\n \r\n Note\r\n \r\n-Automatic device isolation works only on end-user workstations that are onboarded and managed by Microsoft Defender for Endpoint.\r\n+Automatic attack disruption normally isolates only end-user workstations that are onboarded to and managed by Microsoft Defender for Endpoint. Defender might also isolate servers to stop the attacker's progress, but only if it determines that a compromise involves an agentic offensive framework (AOF).\r\n \r\n To manually isolate a device, see Isolate devices from the network.\r\n \r\n@@ -453,10 +453,6 @@ You can stop containing a device at any time.\n \r\n ## Contain IP addresses of undiscovered devices\r\n \r\n-Important\r\n-\r\n-Some information in this article relates to prereleased product, which might be substantially modified before it's commercially released. Microsoft makes no warranties, express or implied, with respect to the information provided here.\r\n-\r\n Defender for Endpoint can also contain IP addresses linked to devices that are undiscovered or not onboarded. Containing an IP address stops attackers from spreading attacks to other devices. When an IP address is contained, all onboarded devices block incoming and outgoing traffic with devices that use that IP address.\r\n \r\n Note\r\n",
+      "baseCommitSha": "d84e41714f01efab3174ffe44540a391c5f48562",
+      "commitSha": "a986355e2234748be8851f2564b5f83b5fd438a2",
+      "commitMessage": "Mirror Learn: 8 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-29 19:37:40 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-endpoint/respond-machine-alerts.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts",
+      "eventId": "defender-docs:a986355e2234748be8851f2564b5f83b5fd438a2:modified:defender-endpoint/respond-machine-alerts.md",
+      "firstSeenAt": "2026-12-29T20:18:22.993Z",
+      "englishSummary": {
+        "category": "Feature update",
+        "headline": "Automatic attack disruption isolation behavior and scope updated",
+        "summary": "The documentation now specifies that seven-day automatic lifting applies only when isolation was triggered by automatic attack disruption. It also states that servers may be isolated when Defender determines a compromise involves an agentic offensive framework, while normal isolation targets managed end-user workstations.",
+        "adminImpact": "Administrators should account for possible server isolation and the narrower condition for automatic isolation removal.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-endpoint/whats-new-in-microsoft-defender-endpoint.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "patch": "diff --git a/defender-endpoint/whats-new-in-microsoft-defender-endpoint.md b/defender-endpoint/whats-new-in-microsoft-defender-endpoint.md\nindex adb06e9..378fea1 100644\n--- a/defender-endpoint/whats-new-in-microsoft-defender-endpoint.md\n+++ b/defender-endpoint/whats-new-in-microsoft-defender-endpoint.md\n@@ -70,6 +70,7 @@ Learn more about [Preview features](/en-us/defender-xdr/preview).\n \r\n | Type | Feature | Preview/GA | Description |\r\n | --- | --- | --- | --- |\r\n+| Feature | [Contain IP addresses of undiscovered devices](respond-machine-alerts#contain-ip-addresses-of-undiscovered-devices) | GA | IP containment (Contain IP) is now generally available. As part of automatic attack disruption, Defender for Endpoint contains IP addresses associated with devices that are undiscovered or not onboarded. Onboarded devices block incoming and outgoing traffic with the contained IP address to help prevent attackers from spreading attacks to other devices. |\r\n | Feature | [Local AI agent discovery on Windows and macOS](local-agent-discovery-overview) | GA | Discover supported local AI agents and their configured MCP servers on onboarded Windows and macOS devices, and investigate them in the AI agent inventory and advanced hunting. Windows requires Microsoft Defender Antivirus platform version 4.18.26090.9 (2609) or later. macOS requires Microsoft Defender for Endpoint version 101.26072.0017 or later. Discovery in WSL remains in preview. See the [discovery prerequisites](discover-local-ai-agents#prerequisites) and [support matrix](ai-agent-support-matrix). |\r\n | Feature | [Antivirus audit mode for Linux](linux-preferences#antivirus-antimalware-and-edr-settings-in-defender-for-endpoint-on-linux) | GA | Provides real-time malware detection and alerting without automatically quarantining files or terminating processes. This enables organizations to evaluate Defender detection efficacy and performance on sensitive workloads before enabling enforcement.**Available in Microsoft Defender for Endpoint on Linux version 101.26062.0007 or later.** |\r\n | Release - macOS | Build 101.26092.0009 | GA | Release version 20.126092.9.0 released: See [enhancements and features for this release](microsoft-defender-endpoint-releases#macos--october-2026--101260920009). |\r\n",
+      "baseCommitSha": "d84e41714f01efab3174ffe44540a391c5f48562",
+      "commitSha": "a986355e2234748be8851f2564b5f83b5fd438a2",
+      "commitMessage": "Mirror Learn: 8 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-29 19:37:40 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-endpoint/whats-new-in-microsoft-defender-endpoint.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-endpoint/whats-new-in-microsoft-defender-endpoint",
+      "eventId": "defender-docs:a986355e2234748be8851f2564b5f83b5fd438a2:modified:defender-endpoint/whats-new-in-microsoft-defender-endpoint.md",
+      "firstSeenAt": "2026-12-29T20:18:23.004Z",
+      "englishSummary": {
+        "category": "Generally available",
+        "headline": "IP containment for undiscovered devices added to Defender for Endpoint updates",
+        "summary": "The documentation now lists Contain IP addresses of undiscovered devices as part of automatic attack disruption, including containment of IP addresses associated with devices.",
+        "adminImpact": "Administrators can account for this IP containment capability when reviewing automatic attack disruption behavior. No action is specified.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-xdr/autoad-results.md",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 1,
+      "changes": 4,
+      "patch": "diff --git a/defender-xdr/autoad-results.md b/defender-xdr/autoad-results.md\nindex e663b6a..94185ae 100644\n--- a/defender-xdr/autoad-results.md\n+++ b/defender-xdr/autoad-results.md\n@@ -22,7 +22,7 @@ ms.topic: article\n ms.custom:\n - autoir\n - admindeeplinkDEFENDER\n-- msecd-doc-authoring-1012\n+- msecd-doc-authoring-1034\n ai-usage: ai-assisted\n ms.reviewer: evaldm, isco\n document_id: 42131a1f-00c7-b9c9-30fd-0ad8caaecc6c\n@@ -74,6 +74,8 @@ To review the summary card:\n     - **View activities** — navigates to the **Activities** tab where you can see all automated actions.\r\n     - **View related assets** — lists the assets (endpoints, accounts, mailboxes, applications) where automated actions were applied.\r\n \r\n+When the [App compromise](automatic-attack-disruption#app-compromise) action succeeds, Defender disables the application's service principal in Microsoft Entra ID. To review the application's permissions and activity, [investigate the non-human identity](investigate-non-human-identities#investigate-identity-details).\r\n+\r\n ## Track the actions in the Action center\r\n \r\n The Action center (https://security.microsoft.com/action-center) brings together [remediation](m365d-remediation-actions) and response actions across your devices, email and collaboration content, and identities. Actions listed include remediation actions that were taken automatically or manually. You can view automatic attack disruption actions in the Action center.\r\n",
+      "baseCommitSha": "d84e41714f01efab3174ffe44540a391c5f48562",
+      "commitSha": "a986355e2234748be8851f2564b5f83b5fd438a2",
+      "commitMessage": "Mirror Learn: 8 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-29 19:37:40 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-xdr/autoad-results.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-xdr/autoad-results",
+      "eventId": "defender-docs:a986355e2234748be8851f2564b5f83b5fd438a2:modified:defender-xdr/autoad-results.md",
+      "firstSeenAt": "2026-12-29T20:18:23.011Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Documentation adds details about successful App compromise disruption",
+        "summary": "The page now states that a successful App compromise action disables the application’s service principal in Microsoft Entra ID and links to guidance for investigating the non-human identity.",
+        "adminImpact": "Administrators can use this information to understand the disruption’s impact and review the application’s permissions and activity.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-xdr/automatic-attack-disruption-exclusions.md",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 2,
+      "changes": 8,
+      "patch": "diff --git a/defender-xdr/automatic-attack-disruption-exclusions.md b/defender-xdr/automatic-attack-disruption-exclusions.md\nindex 3b43db5..28be5de 100644\n--- a/defender-xdr/automatic-attack-disruption-exclusions.md\n+++ b/defender-xdr/automatic-attack-disruption-exclusions.md\n@@ -22,7 +22,7 @@ ms.collection:\n ms.topic: how-to\n ms.date: 2026-10-04T00:00:00Z\n ai-usage: ai-assisted\n-ms.custom: msecd-doc-authoring-1028\n+ms.custom: msecd-doc-authoring-1034\n document_id: f3006777-871c-e28b-7788-ece7737856a9\n document_version_independent_id: f3006777-871c-e28b-7788-ece7737856a9\n original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-xdr/automatic-attack-disruption-exclusions.md\n@@ -42,7 +42,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/defender-docs/\n \n Use exclusion policies to prevent [automatic attack disruption](automatic-attack-disruption) in Microsoft Defender XDR from applying selected responses to specific assets.\r\n \r\n-Automatic attack disruption and exclusion policies work together to contain active cyber threats. Automatic attack disruption is a built-in, AI-powered capability that analyzes attacker intent and identifies compromised assets. It can isolate devices or disable user accounts to stop an ongoing attack. Exclusion policies let security teams exempt specific assets or actions from these responses. For example, you can prevent critical servers from being isolated or critical accounts from being disabled to avoid unintended business disruption. You can remove exclusions at any time to include assets in automated responses again.\r\n+Automatic attack disruption is a built-in, AI-powered capability that analyzes attacker intent and identifies compromised assets. It can isolate devices or disable user accounts to stop an ongoing attack.\r\n+\r\n+Automatic attack disruption normally isolates only end-user workstations. Defender might also isolate servers to stop the attacker's progress, but only if it determines that a compromise involves an agentic offensive framework (AOF).\r\n+\r\n+For example, you can exclude a critical server from automatic isolation in an AOF incident or prevent a critical account from being disabled. You can remove exclusions at any time to include assets in automated responses again.\r\n \r\n Caution\r\n \r\n",
+      "baseCommitSha": "d84e41714f01efab3174ffe44540a391c5f48562",
+      "commitSha": "a986355e2234748be8851f2564b5f83b5fd438a2",
+      "commitMessage": "Mirror Learn: 8 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-29 19:37:40 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-xdr/automatic-attack-disruption-exclusions.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-xdr/automatic-attack-disruption-exclusions",
+      "eventId": "defender-docs:a986355e2234748be8851f2564b5f83b5fd438a2:modified:defender-xdr/automatic-attack-disruption-exclusions.md",
+      "firstSeenAt": "2026-12-29T20:18:23.018Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Documentation clarifies automatic attack disruption exclusions",
+        "summary": "The page now states that automatic attack disruption normally isolates end-user workstations, but may isolate servers when an agentic offensive framework compromise is detected. It also adds examples of excluding critical servers or accounts and notes that exclusions can be removed.",
+        "adminImpact": "Administrators can better assess when servers may be isolated and how exclusions affect automated isolation or account disabling.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-xdr/automatic-attack-disruption.md",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 2,
+      "changes": 9,
+      "patch": "diff --git a/defender-xdr/automatic-attack-disruption.md b/defender-xdr/automatic-attack-disruption.md\nindex 806f90f..4058be9 100644\n--- a/defender-xdr/automatic-attack-disruption.md\n+++ b/defender-xdr/automatic-attack-disruption.md\n@@ -22,7 +22,7 @@ ms.collection:\n ms.topic: concept-article\n ai-usage: ai-assisted\n ms.date: 2026-12-15T00:00:00Z\n-ms.custom: msecd-doc-authoring-1033\n+ms.custom: msecd-doc-authoring-1034\n document_id: e2a2fcc5-295f-80e4-4192-13023e5f5e67\n document_version_independent_id: e2a2fcc5-295f-80e4-4192-13023e5f5e67\n original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-xdr/automatic-attack-disruption.md\n@@ -102,11 +102,12 @@ For containment actions, Defender for Endpoint applies a containment policy on a\n | --- | --- | --- | --- |\r\n | [Contain device](/en-us/defender-endpoint/respond-machine-alerts#contain-devices-from-the-network) | Attack disruption | Defender for Endpoint | Automatically contains a suspicious device by applying a policy on all Defender for Endpoint onboarded devices to block communication from that device. |\r\n | [Contain IP](/en-us/defender-endpoint/respond-machine-alerts#contain-ip-addresses-of-undiscovered-devices) | Attack disruption | Defender for Endpoint | Contains an IP address associated with undiscovered/not onboarded devices by applying a policy on all Defender for Endpoint onboarded devices to block communication from that IP address. |\r\n-| [Isolate device](/en-us/defender-endpoint/respond-machine-alerts#isolate-device-automatic-attack-disruption) | Attack disruption | Defender for Endpoint | Automatically isolates a compromised device from the network when it's identified as an active foothold. Most network traffic is blocked while the device remains connected to required security services. |\r\n+| [Isolate device](/en-us/defender-endpoint/respond-machine-alerts#isolate-device-automatic-attack-disruption) | Attack disruption | Defender for Endpoint | Automatically isolates a compromised workstation from the network when it's identified as an active foothold. Defender might also isolate servers to stop the attacker's progress, but only if it determines that a compromise involves an agentic offensive framework (AOF). Isolation blocks most network traffic but maintains connectivity to required security services. |\r\n | Disable user | Attack disruption | Defender for Identity | Disables the user account to prevent further sign-in and access. |\r\n | Contain user | Attack disruption, Predictive shielding | Defender for Endpoint | Temporarily contains a suspicious identity by applying a policy on all Defender for Endpoint onboarded devices to block communication from that user and reduce lateral movement and remote encryption risk. |\r\n | [Revoke user session](/en-us/defender-for-identity/remediation-actions#supported-actions) | Attack disruption | Microsoft Entra ID | Revokes active user sessions to interrupt access. |\r\n | [Suspend user in Entra](/en-us/defender-xdr/investigate-users#identity-actions) | Attack disruption | Microsoft Entra ID | Suspends the user account in Microsoft Entra ID to prevent further access. |\r\n+| App compromise | Attack disruption | Microsoft Entra ID | Automatically disables the compromised application's service principal in Microsoft Entra ID to disrupt attacks involving agentic offensive frameworks. |\r\n | [OAuth app compromise](/en-us/defender-cloud-apps/governance-actions) | Attack disruption | Defender for Cloud Apps | Executes protective measures for a potentially compromised OAuth application. |\r\n | [Safeboot hardening](/en-us/defender-endpoint/respond-machine-alerts#safeboot-hardening) | Predictive shielding | Defender for Endpoint | Applies preventive hardening to block potential tampering through Safe Mode reboots. |\r\n | [GPO hardening](/en-us/defender-endpoint/respond-machine-alerts#gpo-hardening) | Predictive shielding | Defender for Endpoint | Applies preventive hardening to block potential Group Policy abuse. |\r\n@@ -116,6 +117,10 @@ For containment actions, Defender for Endpoint applies a containment policy on a\n | [Attach deny policy to AWS user](/en-us/azure/sentinel/aws-disruption) | Attack disruption | Microsoft Sentinel (AWS connector) | Attaches a deny policy to a compromised AWS IAM user or federated role to revoke permissions and block further access to AWS resources. |\r\n | [Suspend user in Okta](okta-attack-disruption) | Attack disruption | Microsoft Sentinel (Okta connector) | Suspends a compromised Okta user account to temporarily deactivate the account and block login and activity until the suspension is lifted. |\r\n \r\n+### App compromise\r\n+\r\n+A service principal is the identity an application uses to access resources in your tenant. If an attacker uses a compromised app with an agentic offensive framework, Defender can disable the app's service principal in Microsoft Entra ID.\r\n+\r\n ### Contain user considerations\r\n \r\n The contain user action enforces user containment at the endpoint layer. Defender for Endpoint applies a containment policy on all onboarded devices to block communication from the compromised user and limits authentication-based access, file system access, and network communication paths.\r\n",
+      "baseCommitSha": "d84e41714f01efab3174ffe44540a391c5f48562",
+      "commitSha": "a986355e2234748be8851f2564b5f83b5fd438a2",
+      "commitMessage": "Mirror Learn: 8 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-29 19:37:40 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-xdr/automatic-attack-disruption.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-xdr/automatic-attack-disruption",
+      "eventId": "defender-docs:a986355e2234748be8851f2564b5f83b5fd438a2:modified:defender-xdr/automatic-attack-disruption.md",
+      "firstSeenAt": "2026-12-29T20:18:23.024Z",
+      "englishSummary": {
+        "category": "New feature",
+        "headline": "Automatic attack disruption adds app compromise response",
+        "summary": "The documentation now describes an App compromise disruption for Microsoft Entra ID that disables a compromised application’s service principal when it is used with an agentic offensive framework. The isolation description also references compromised workstations and possible server isolation.",
+        "adminImpact": "Administrators should account for automatic service-principal disabling and broader device isolation during incident response.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-xdr/configure-attack-disruption.md",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 3,
+      "changes": 8,
+      "patch": "diff --git a/defender-xdr/configure-attack-disruption.md b/defender-xdr/configure-attack-disruption.md\nindex dbb1235..7b4fbc3 100644\n--- a/defender-xdr/configure-attack-disruption.md\n+++ b/defender-xdr/configure-attack-disruption.md\n@@ -20,7 +20,7 @@ ms.collection:\n - m365-security\n - tier2\n ms.custom:\n-- msecd-doc-authoring-1032\n+- msecd-doc-authoring-1034\n - autoir\n - admindeeplinkDEFENDER\n - sfi-ga-nochange\n@@ -47,7 +47,7 @@ Microsoft Defender XDR includes powerful [automated attack disruption](automatic\n \r\n Configure automatic attack disruption capabilities in [Microsoft Defender XDR](https://go.microsoft.com/fwlink/p/?linkid=2077139). Before you begin, review the prerequisites for licensing, permissions, and product-specific setup requirements. After you're all set up, you can view and manage containment actions in Incidents and the Action center. And, if necessary, you can make changes to automatic attack disruption settings.\r\n \r\n-When Microsoft Defender for Endpoint is deployed, automatic attack disruption can contain unmanaged devices and users or automatically isolate a compromised workstation from the network. Automatic device isolation is currently in preview. For details about each response action, see [Automated response actions](automatic-attack-disruption#automated-response-actions).\r\n+When Microsoft Defender for Endpoint is deployed, automatic attack disruption can contain unmanaged devices and users or isolate a compromised device from the network. Automatic device isolation is currently in preview. For details about each response action, see [Automated response actions](automatic-attack-disruption#automated-response-actions).\r\n \r\n ## Prerequisites\r\n \r\n@@ -65,7 +65,9 @@ To support automatic attack disruption, Microsoft Defender for Endpoint requires\n \r\n #### Automatic device isolation prerequisites and safeguards (preview)\r\n \r\n-Automatic device isolation works only on end-user workstations that are onboarded and managed by Microsoft Defender for Endpoint. Isolation blocks most network traffic while maintaining connectivity to required Defender for Endpoint security services. The action is scoped to devices involved in the incident and is automatically undone after a defined time window. Security operators can release the device earlier.\r\n+Automatic attack disruption normally isolates only end-user workstations that are onboarded to and managed by Microsoft Defender for Endpoint. Defender might also isolate servers to stop the attacker's progress, but only if it determines that a compromise involves an agentic offensive framework (AOF).\r\n+\r\n+Isolation blocks most network traffic while maintaining connectivity to required Defender for Endpoint security services. The action is scoped to devices involved in the incident and is automatically undone after a defined time window. Security operators can release the device earlier.\r\n \r\n If isolated devices need access to specific processes or destinations, configure [selective isolation exclusions](/en-us/defender-endpoint/network-isolation-exclusions). To prevent automatic attack disruption from isolating selected devices, configure [automatic attack disruption exclusions](automatic-attack-disruption-exclusions).\r\n \r\n",
+      "baseCommitSha": "d84e41714f01efab3174ffe44540a391c5f48562",
+      "commitSha": "a986355e2234748be8851f2564b5f83b5fd438a2",
+      "commitMessage": "Mirror Learn: 8 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-29 19:37:40 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-xdr/configure-attack-disruption.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-xdr/configure-attack-disruption",
+      "eventId": "defender-docs:a986355e2234748be8851f2564b5f83b5fd438a2:modified:defender-xdr/configure-attack-disruption.md",
+      "firstSeenAt": "2026-12-29T20:18:23.031Z",
+      "englishSummary": {
+        "category": "Feature update",
+        "headline": "Automatic attack disruption may isolate servers in specific incidents",
+        "summary": "The documentation now states that Defender normally isolates managed, onboarded end-user workstations but may also isolate servers when it determines an agentic offensive framework is involved. Isolation preserves connectivity to required Defender for Endpoint services, ends automatically after a defined window, and can be released earlier by security operators.",
+        "adminImpact": "Administrators should account for possible server isolation during qualifying attacks; no configuration change is stated.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-xdr/investigate-non-human-identities.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 2,
+      "changes": 6,
+      "patch": "diff --git a/defender-xdr/investigate-non-human-identities.md b/defender-xdr/investigate-non-human-identities.md\nindex 01a23e8..e912534 100644\n--- a/defender-xdr/investigate-non-human-identities.md\n+++ b/defender-xdr/investigate-non-human-identities.md\n@@ -16,7 +16,7 @@ ms.reviewer: maelgami\n ms.date: 2026-09-28T00:00:00Z\n ms.topic: concept-article\n ms.service: microsoft-defender-for-identity\n-ms.custom: msecd-doc-authoring-1016\n+ms.custom: msecd-doc-authoring-1034\n ai-usage: ai-assisted\n document_id: 06529557-eb8b-ea52-899c-e46895927a54\n document_version_independent_id: 06529557-eb8b-ea52-899c-e46895927a54\n@@ -69,4 +69,6 @@ Microsoft Defender organizes non-human identities into the following categories,\n Each identity type shows different columns, filters, and detail tabs in the inventory. For information about inventory fields and identity details, see the following articles:\r\n \r\n - **Entra ID, Google Workspace, and Salesforce OAuth apps**: For inventory columns, filtering options, and identity details, see [View your app details with app governance](/en-us/defender-cloud-apps/app-governance-visibility-insights-view-apps).\r\n-- **Active Directory service accounts**: For inventory columns, connections, and classification rules, see [Investigate and protect Service Accounts](/en-us/defender-for-identity/service-account-discovery).\n\\ No newline at end of file\n+- **Active Directory service accounts**: For inventory columns, connections, and classification rules, see [Investigate and protect Service Accounts](/en-us/defender-for-identity/service-account-discovery).\r\n+\r\n+If you're investigating a compromised application, see how the [App compromise action](automatic-attack-disruption#app-compromise) disables its service principal in Microsoft Entra ID.\n\\ No newline at end of file\n",
+      "baseCommitSha": "d84e41714f01efab3174ffe44540a391c5f48562",
+      "commitSha": "a986355e2234748be8851f2564b5f83b5fd438a2",
+      "commitMessage": "Mirror Learn: 8 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-29 19:37:40 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-xdr/investigate-non-human-identities.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-xdr/investigate-non-human-identities",
+      "eventId": "defender-docs:a986355e2234748be8851f2564b5f83b5fd438a2:modified:defender-xdr/investigate-non-human-identities.md",
+      "firstSeenAt": "2026-12-29T20:18:23.038Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Added guidance for investigating compromised applications",
+        "summary": "The page now links to the App compromise action and explains that it disables the application's service principal in Microsoft Entra ID. Its authoring metadata was also updated.",
+        "adminImpact": "Administrators can use the new link to understand the service-principal impact when investigating a compromised application.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "defender-xdr/shield-predict-threats.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 5,
+      "changes": 6,
+      "patch": "diff --git a/defender-xdr/shield-predict-threats.md b/defender-xdr/shield-predict-threats.md\nindex 9373336..681d2a1 100644\n--- a/defender-xdr/shield-predict-threats.md\n+++ b/defender-xdr/shield-predict-threats.md\n@@ -40,11 +40,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/defender-docs/\n \n # Predictive shielding in Microsoft Defender - Microsoft Defender XDR\n \n-Important\r\n-\r\n-Some information in this article relates to a prereleased product which may be substantially modified before it's commercially released. Microsoft makes no warranties, expressed or implied, with respect to the information provided here.\r\n-\r\n-Predictive shielding (Preview) is a proactive defense strategy designed to anticipate and mitigate threats as part of an ongoing attack. Predictive shielding expands the Microsoft Defender autonomous protection stack, enhancing automatic attack disruption capabilities with proactive measures.\r\n+Predictive shielding is a proactive defense strategy designed to anticipate and mitigate threats as part of an ongoing attack. Predictive shielding expands the Microsoft Defender autonomous protection stack, enhancing automatic attack disruption capabilities with proactive measures.\r\n \r\n This article provides an overview of predictive shielding so that you can understand its capabilities and how it enhances your security posture.\r\n \r\n",
+      "baseCommitSha": "d84e41714f01efab3174ffe44540a391c5f48562",
+      "commitSha": "a986355e2234748be8851f2564b5f83b5fd438a2",
+      "commitMessage": "Mirror Learn: 8 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-29 19:37:40 +0000",
+      "githubUrl": "https://github.com/merill/defender-docs-mirror/blob/main/defender-xdr/shield-predict-threats.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/defender-xdr/shield-predict-threats",
+      "eventId": "defender-docs:a986355e2234748be8851f2564b5f83b5fd438a2:modified:defender-xdr/shield-predict-threats.md",
+      "firstSeenAt": "2026-12-29T20:18:23.044Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Predictive shielding documentation removes preview wording",
+        "summary": "The article no longer includes the prerelease notice or the “(Preview)” label. The capability description is otherwise unchanged.",
+        "adminImpact": "Administrators should note the updated status wording; no action is required.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    }
+  ],
+  "deletedFiles": [],
+  "messageCenterItems": [],
+  "summary": {
+    "totalCommits": 1,
+    "totalFiles": 8,
+    "authors": [
+      "github-actions[bot]"
+    ]
+  },
+  "englishSummary": {
+    "overview": "Today's report includes 0 new, 8 updated, and 0 removed Microsoft Defender documentation files across 2 documentation areas.",
+    "groups": [
+      {
+        "category": "Feature update",
+        "title": "Defender for Endpoint",
+        "summary": "The documentation now specifies that seven-day automatic lifting applies only when isolation was triggered by automatic attack disruption. It also states that servers may be isolated when Defender determines a compromise involves an agentic offensive framework, while normal isolation targets managed end-user workstations. The documentation now lists Contain IP addresses of undiscovered devices as part of automatic attack disruption, including containment of IP addresses associated with devices.",
+        "sourceFiles": [
+          "defender-endpoint/respond-machine-alerts.md",
+          "defender-endpoint/whats-new-in-microsoft-defender-endpoint.md"
+        ]
+      },
+      {
+        "category": "Doc update",
+        "title": "Defender XDR",
+        "summary": "The page now states that a successful App compromise action disables the application’s service principal in Microsoft Entra ID and links to guidance for investigating the non-human identity. The page now states that automatic attack disruption normally isolates end-user workstations, but may isolate servers when an agentic offensive framework compromise is detected. It also adds examples of excluding critical servers or accounts and notes that exclusions can be removed. The documentation now describes an App compromise disruption for Microsoft Entra ID that disables a compromised application’s service principal when it is used with an agentic offensive framework. The isolation description al",
+        "sourceFiles": [
+          "defender-xdr/autoad-results.md",
+          "defender-xdr/automatic-attack-disruption-exclusions.md",
+          "defender-xdr/automatic-attack-disruption.md",
+          "defender-xdr/configure-attack-disruption.md",
+          "defender-xdr/investigate-non-human-identities.md",
+          "defender-xdr/shield-predict-threats.md"
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "category": "Feature update",
+        "headline": "Defender for Endpoint",
+        "detail": "The documentation now specifies that seven-day automatic lifting applies only when isolation was triggered by automatic attack disruption. It also states that servers may be isolated when Defender determines a compromise involves an agentic offensive framework, while normal isolation targets managed end-user workstations. The documentation now lists Contain IP addresses of undiscovered devices as part of automatic attack disruption, including containment of IP addresses associated with devices."
+      },
+      {
+        "category": "Doc update",
+        "headline": "Defender XDR",
+        "detail": "The page now states that a successful App compromise action disables the application’s service principal in Microsoft Entra ID and links to guidance for investigating the non-human identity. The page now states that automatic attack disruption normally isolates end-user workstations, but may isolate servers when an agentic offensive framework compromise is detected. It also adds examples of excluding critical servers or accounts and notes that exclusions can be removed. The documentation now describes an App compromise disruption for Microsoft Entra ID that disables a compromised application’s service principal when it is used with an agentic offensive framework. The isolation description al"
+      }
+    ],
+    "generatedBy": "fallback"
+  }
+}
