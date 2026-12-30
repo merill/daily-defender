@@ -10179,6 +10179,52 @@
         "outputTokens": 3010,
         "costUsd": 0.003991
       }
+    },
+    "2026-12-30": {
+      "headline": "Defender XDR previews service-principal disablement and server isolation for agentic offensive framework attacks",
+      "overview": "Defender XDR guidance now describes preview response actions that can disable a compromised application's Microsoft Entra service principal and isolate servers when an agentic offensive framework attack is detected. Most of the remaining updates form a coordinated Microsoft Sentinel solution lifecycle: author custom-detection YAML, package Sentinel and Defender XDR content, validate V3.1 solutions, and publish them through the updated workflow.",
+      "adminImpact": "The main impact is on teams building, testing, and publishing Sentinel solutions with Defender XDR content. They should use the maintained V3.1 workflow, current validation and qualification steps, full attribution IDs, consistent package versions, and the updated publishing guidance. Defender XDR operators should understand that the preview response actions can affect compromised application identities and servers during relevant detections.",
+      "keyChanges": [
+        {
+          "title": "Entra service-principal disablement joins server isolation in AOF response guidance",
+          "detail": "The Defender XDR What's New guidance adds preview capabilities to disable a compromised application's service principal in Microsoft Entra ID and isolate servers when Defender determines that an agentic offensive framework attack is involved. These actions may affect compromised application identities and servers during detection.",
+          "product": "Defender XDR",
+          "sourceId": "doc-2026-12-30-whats-new-02"
+        },
+        {
+          "title": "New Sentinel guidance details the custom-detection YAML workflow",
+          "detail": "The new article explains how ISVs can author custom-detection YAML files, meet prerequisites, register and validate the files, package a V3.1 Sentinel solution, and migrate existing analytics rules. It also documents the YAML authoring format.",
+          "product": "Sentinel",
+          "sourceId": "doc-2026-12-30-create-custom-detections-for-microsoft-sentinel-solutions-microsoft-learn-01"
+        },
+        {
+          "title": "Solution-development guidance expands packaging to mixed Sentinel and XDR content",
+          "detail": "Updated guidance now covers packaging Sentinel content, Defender XDR content, or both in one solution. It adds Defender XDR custom detections, authoring and qualification workflows, V3.1 validation, and updated tooling and testing guidance, including permissions and live testing.",
+          "product": "Sentinel",
+          "sourceId": "doc-2026-12-30-develop-a-siem-solution-for-microsoft-sentinel-03"
+        },
+        {
+          "title": "Publishing guidance sets the V3.1 path for Defender XDR content",
+          "detail": "The publishing workflow now covers solutions containing Defender XDR Custom Detections and Defender Workbooks, Azure Application offers, full Partner Center attribution IDs, and XDR Solution Manager assistance. Publishers are directed to use V3.1, maintain consistent versions, and avoid legacy V3/V4 packaging.",
+          "product": "Sentinel",
+          "sourceId": "doc-2026-12-30-publish-siem-solutions-to-microsoft-sentinel-05"
+        },
+        {
+          "title": "V3 instructions are narrowed to legacy Sentinel-only packages",
+          "detail": "The packaging guidance states that V3 instructions apply to legacy Sentinel-only packages. Packages that include Defender XDR content should follow the maintained V3.1 Package and Test workflow instead.",
+          "product": "Sentinel",
+          "sourceId": "doc-2026-12-30-package-a-siem-solution-for-microsoft-sentinel-04"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-30T02:22:11.805Z",
+      "usage": {
+        "inputTokens": 1736,
+        "outputTokens": 3728,
+        "costUsd": 0.004821
+      }
     }
   },
   "weeks": {
@@ -12300,49 +12346,49 @@
       }
     },
     "2026-12-28": {
-      "headline": "Attack Disruption guidance now covers possible server isolation for agentic frameworks",
-      "overview": "The week was dominated by a broad Identity terminology pass and SaaS security navigation changes, with 113 of 132 updates affecting Identity. The most consequential administrator-facing guidance says Attack Disruption may isolate servers when an agentic offensive framework is involved. Other substantive updates record November Defender for Endpoint versions and a Chrome DLP fix, and clarify which Identity alert formats support alert stories and Excel export.",
-      "adminImpact": "Review Attack Disruption runbooks for possible server isolation: required Defender for Endpoint connectivity is preserved, isolation ends after a defined window, and security operators can release it earlier. Use the listed Endpoint versions when validating deployments, update Cloud Apps procedures to the SaaS security and SaaS discovery labels, and use the revised Identity terminology when locating guidance. No configuration action is stated for the terminology updates.",
+      "headline": "Attack Disruption guidance now documents possible server isolation for agentic attacks",
+      "overview": "Identity accounted for 113 of the 138 period entries, mostly consolidating Defender for Identity terminology under Identity security in Microsoft Defender. Cloud Apps guidance similarly moved from Cloud Apps and Cloud Discovery labels to SaaS security and SaaS discovery. The material exceptions with direct operational value were the documented Attack Disruption isolation scope, new Sentinel custom-detection authoring guidance, and refreshed Defender for Endpoint release details.",
+      "adminImpact": "For qualifying Attack Disruption incidents, account for the documented possibility of server isolation; no configuration change is stated. Use the revised SaaS navigation labels, consult the Sentinel workflow when maintaining solutions, validate Endpoint versions where relevant, and check the identity alert format before relying on alert stories or Excel export.",
       "keyChanges": [
         {
-          "title": "Attack Disruption guidance expands isolation scope",
-          "detail": "The Configure Attack Disruption guidance says Defender normally isolates managed, onboarded end-user workstations but may also isolate servers when it determines an agentic offensive framework is involved. Isolation preserves connectivity to required Defender for Endpoint services, ends automatically after a defined window, and can be released earlier by security operators.",
-          "product": "Defender XDR",
+          "title": "Attack Disruption guidance expands the documented isolation scope",
+          "detail": "The updated page says Defender normally isolates managed, onboarded end-user workstations but may also isolate servers when it determines an agentic offensive framework is involved. Isolation preserves connectivity to required Defender for Endpoint services, ends automatically after a defined window, and security operators can release it earlier.",
+          "product": "Microsoft Defender XDR",
           "sourceId": "doc-2026-12-29-configure-attack-disruption-06"
         },
         {
-          "title": "November Defender for Endpoint release data adds a Chrome DLP fix",
-          "detail": "The November 2026 release lists engine 1.1.26110.12 and security intelligence 1.469.1.0, while the platform remains 4.18.26110.10. It also records a fix for DLP paste blocking in Chrome when Defender runs in passive mode. Administrators can use these values when validating deployments.",
-          "product": "Endpoint",
+          "title": "New Sentinel guidance documents custom-detection solution authoring",
+          "detail": "The article explains how ISVs can author custom-detection YAML files, register and validate them, package V3.1 Microsoft Sentinel solutions, and migrate existing analytics rules. It also lists prerequisites and clarifies the YAML format used for authoring.",
+          "product": "Microsoft Sentinel",
+          "sourceId": "doc-2026-12-30-create-custom-detections-for-microsoft-sentinel-solutions-microsoft-learn-01"
+        },
+        {
+          "title": "Endpoint release notes list updated engines and a passive-mode DLP fix",
+          "detail": "The November 2026 entry lists engine version 1.1.26110.12 and security intelligence version 1.469.1.0, while the platform remains at 4.18.26110.10. It records a fix for DLP paste blocking in Chrome when Defender runs in passive mode.",
+          "product": "Microsoft Defender for Endpoint",
           "sourceId": "doc-2026-12-28-microsoft-defender-endpoint-releases-86"
         },
         {
-          "title": "Identity alert guidance separates classic and Defender-format alerts",
-          "detail": "The guidance now distinguishes “Classic identity security alerts” from “Defender-format identity security alerts.” Alert stories and Excel export are available only for alerts using the classic identity security alert format.",
-          "product": "Identity",
-          "sourceId": "doc-2026-12-28-investigate-alerts-in-microsoft-defender-identity-security-in-microsoft-defender-microsoft-learn-41"
-        },
-        {
-          "title": "Cloud Apps procedures adopt SaaS security and SaaS discovery paths",
-          "detail": "The Get Started article replaces Cloud Apps with SaaS security and Cloud Discovery with SaaS discovery in navigation steps covering policies, automatic log upload, score metrics, and continuous reports. Administrators following those procedures should use the revised portal labels.",
-          "product": "Cloud Apps",
+          "title": "Cloud Apps guidance now uses SaaS security navigation labels",
+          "detail": "The Get Started article replaces Cloud Apps with SaaS security and Cloud Discovery with SaaS discovery in navigation steps covering policies, automatic log upload, score metrics, and continuous reports. The screenshot description was updated as well.",
+          "product": "Microsoft Defender for Cloud Apps",
           "sourceId": "doc-2026-12-28-get-started-90"
         },
         {
-          "title": "Identity security guidance adopts broader Microsoft Defender terminology",
-          "detail": "The Identity security overview now uses “Identity security in Microsoft Defender” and broader Microsoft Defender terminology in its title, description, headings, and feature descriptions, while retaining detection, investigation, and response coverage. The revised naming affects how administrators locate and reference the guidance.",
+          "title": "Identity alert guidance clarifies classic-format feature limits",
+          "detail": "The updated Investigate alerts page uses Microsoft Defender and classic identity security alert terminology and states that alert stories and Excel export are available only for alerts using the classic identity security alert format.",
           "product": "Identity",
-          "sourceId": "doc-2026-12-28-identity-security-in-microsoft-defender-overview-identity-security-in-microsoft-defender-microso-82"
+          "sourceId": "doc-2026-12-28-investigate-alerts-in-microsoft-defender-identity-security-in-microsoft-defender-microsoft-learn-41"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-29T20:18:38.664Z",
+      "generatedAt": "2026-12-30T02:22:11.805Z",
       "usage": {
-        "inputTokens": 10688,
-        "outputTokens": 3795,
-        "costUsd": 0.006692
+        "inputTokens": 10735,
+        "outputTokens": 6461,
+        "costUsd": 0.0099
       }
     }
   },
@@ -12812,65 +12858,59 @@
       }
     },
     "2026-12": {
-      "headline": "Defender EDR updates will move to KB5005292, requiring policy coverage",
-      "overview": "December’s most consequential changes are operational rather than a broad product launch. Microsoft Defender for Endpoint EDR updates will no longer be bundled with monthly Windows updates and will instead use KB5005292, while modified Defender for Office 365 threat-protection policies will evaluate recipient conditions with Match any (OR). Sentinel guidance sets March 31, 2027 as the point after which Sentinel will only be available in the Defender portal. Other concrete considerations include automatic SSPM enablement for supported Cloud Apps connectors and an iOS 27 setting that can bypass Web Protection. Much of the remaining supplied material consists of terminology, preview-status, and procedure clarifications.",
-      "adminImpact": "Prioritize KB5005292 coverage in the update policies used with Microsoft Update, WSUS, SCCM, or ADL. Review recipient scope whenever modifying Defender for Office 365 threat-protection policies because Match any can broaden targeting. Connect Sentinel workspaces to the Defender portal before March 31, 2027, and communicate the Connectivity Assist setting to iOS 27 users who rely on Web Protection. No enablement action is required for the SSPM rollout.",
+      "headline": "Defender administrators face KB5005292 EDR delivery, OR recipient targeting, and Sentinel portal deadline",
+      "overview": "December’s highest-impact changes covered update delivery, policy scope, portal access, platform-specific enforcement, and vulnerability protection. Defender for Endpoint EDR updates will move from monthly Windows bundles to KB5005292 delivery; modified Defender for Office 365 policies will use OR recipient matching; and Sentinel access will become Defender-portal-only after March 31, 2027. Microsoft also documented an iOS 27 Web Protection bypass condition and new custom vulnerability-rule guidance for Vulnerability Shielding. Much of the remaining activity was terminology and procedural documentation maintenance.",
+      "adminImpact": "Ensure update policies include KB5005292, and reassess recipient scope whenever threat-protection policies are edited. Connect Sentinel workspaces before the portal deadline. Where Web Protection enforcement is required on iOS 27, have users disable Connectivity Assist. Teams evaluating custom vulnerability rules should verify device onboarding, Advanced Hunting access, and remediation permissions.",
       "keyChanges": [
         {
-          "title": "KB5005292 becomes the Defender for Endpoint EDR update path",
-          "detail": "EDR updates will no longer be bundled with monthly Windows updates. They will be delivered through KB5005292 via Microsoft Update, WSUS, SCCM, and ADL; organizations must include the KB in update policies to continue receiving EDR updates.",
+          "title": "EDR updates leave monthly Windows bundles for KB5005292 delivery",
+          "detail": "Microsoft Defender for Endpoint EDR updates will no longer be bundled with monthly Windows updates. They will instead arrive through Microsoft Update, WSUS, SCCM, and ADL; update policies must include KB5005292 to keep receiving them.",
           "product": "Defender for Endpoint",
           "sourceId": "MC1575673"
         },
         {
-          "title": "Defender for Office 365 recipient matching will change from AND to OR",
-          "detail": "Threat-protection policy recipient inclusion will change from Match all (AND) to Match any (OR), which can expand policy scope. Existing policies retain their current behavior until modified, and warnings are provided during changes.",
+          "title": "Threat-protection edits switch recipient matching from AND to OR",
+          "detail": "Defender for Office 365 changes recipient inclusion from Match all (AND) to Match any (OR), which can expand policy scope. Existing policies retain their current behavior until modified, and warnings appear during changes.",
           "product": "Defender for Office 365",
           "sourceId": "MC1546447"
         },
         {
-          "title": "Sentinel access is scheduled to become Defender-portal only",
-          "detail": "The updated guidance states that Microsoft Sentinel will only be available in the Defender portal after March 31, 2027. Redirection does not change data, workspaces, billing, or costs, and the temporary per-user opt-out lasts two weeks.",
-          "product": "Sentinel",
+          "title": "Sentinel becomes Defender-portal-only after March 31, 2027",
+          "detail": "Updated guidance says Microsoft Sentinel will only be available in the Defender portal after March 31, 2027. Redirection does not change data, workspaces, billing, or costs; per-user opt-out lasts two weeks, and workspaces should be connected to the Defender portal for continued access.",
+          "product": "Microsoft Sentinel",
           "sourceId": "doc-2026-12-15-microsoft-sentinel-in-the-microsoft-defender-portal-microsoft-learn-133"
         },
         {
-          "title": "iOS 27 Connectivity Assist can bypass Defender Web Protection",
-          "detail": "When both Wi-Fi and cellular data are enabled, Apple Connectivity Assist can allow blocked websites to open despite Microsoft Defender for Endpoint Web Protection. Users should disable Connectivity Assist to prevent the bypass; no Microsoft data changes are involved.",
+          "title": "iOS 27 Connectivity Assist can bypass Defender for Endpoint web blocks",
+          "detail": "When Wi-Fi and cellular data are both enabled, Apple Connectivity Assist can allow blocked websites to open despite Defender for Endpoint Web Protection. Users should disable Connectivity Assist in device settings to preserve blocking.",
           "product": "Defender for Endpoint",
           "sourceId": "MC1603750"
         },
         {
-          "title": "Cloud Apps SSPM will enable by default for supported connectors",
-          "detail": "Microsoft Defender for Cloud Apps will enable SaaS Security Posture Management by default for supported app connectors starting in mid-December 2026, including automatic rollout for existing connectors. Recommendations will appear in Microsoft Secure Score and Security Exposure Management; no action is required to enable the rollout.",
-          "product": "Cloud Apps",
-          "sourceId": "MC1578588"
+          "title": "New guidance details custom vulnerability rules for Vulnerability Shielding",
+          "detail": "The new guidance explains how to use KQL over Advanced Hunting data to identify vulnerable devices and executable paths, including flaws without CVEs, for Vulnerability Shielding. Prerequisites include device onboarding, Advanced Hunting access, and remediation permissions.",
+          "product": "Defender XDR",
+          "sourceId": "doc-2026-12-17-create-custom-vulnerability-rules-in-microsoft-defender-microsoft-defender-xdr-microsoft-learn-04"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-29T20:18:38.664Z",
+      "generatedAt": "2026-12-30T02:22:11.805Z",
       "usage": {
-        "inputTokens": 7465,
-        "outputTokens": 5867,
-        "costUsd": 0.008533
+        "inputTokens": 7462,
+        "outputTokens": 9473,
+        "costUsd": 0.01286
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-29T20:18:38.664Z",
+  "generatedAt": "2026-12-30T02:22:11.805Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
   },
   "usageByDay": {
-    "2026-11-24": {
-      "inputTokens": 39487,
-      "outputTokens": 66689,
-      "requests": 9,
-      "costUsd": 0.087924
-    },
     "2026-11-25": {
       "inputTokens": 27459,
       "outputTokens": 31015,
@@ -13020,18 +13060,24 @@
       "outputTokens": 12672,
       "requests": 3,
       "costUsd": 0.019216
+    },
+    "2026-12-30": {
+      "inputTokens": 19933,
+      "outputTokens": 19662,
+      "requests": 3,
+      "costUsd": 0.027581
     }
   },
   "lastRun": {
-    "inputTokens": 20048,
-    "outputTokens": 12672,
+    "inputTokens": 19933,
+    "outputTokens": 19662,
     "requests": 3,
-    "costUsd": 0.019216
+    "costUsd": 0.027581
   },
   "totalUsage": {
-    "inputTokens": 2618253,
-    "outputTokens": 2398926,
-    "requests": 509,
-    "costUsd": 3.40236
+    "inputTokens": 2638186,
+    "outputTokens": 2418588,
+    "requests": 512,
+    "costUsd": 3.429941
   }
 }
